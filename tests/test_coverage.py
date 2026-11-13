@@ -105,6 +105,30 @@ class MembershipTests(unittest.TestCase):
 
 
 @unittest.skipUnless(HAS_DEPS, REASON)
+class ReadmeTests(unittest.TestCase):
+    """The README is the live entry point, not a dated record, so its figures must stay true.
+
+    They had drifted twice before this test existed: a cohort that grew from 48 to 82 and a
+    training set that grew from 43 to 48 left stale numbers in prose that nothing checked.
+    """
+
+    def test_the_readme_states_the_real_cohort_sizes(self):
+        import re
+
+        from egfr_baseline import read_compounds
+        from egfr_gate import load_training
+
+        ledger = LEDGER.read_bytes()
+        text = (ROOT / "README.md").read_text(encoding="utf-8")
+        claimed = re.search(r"cohort now holds (\d+) analogues", text)
+        self.assertIsNotNone(claimed, "the README should state the cohort size")
+        self.assertEqual(int(claimed.group(1)), len(read_compounds(ledger)))
+        training = re.search(r"the (\d+) source-reviewed training analogues", text)
+        self.assertIsNotNone(training, "the README should state the training cohort size")
+        self.assertEqual(int(training.group(1)), len(load_training(ledger)))
+
+
+@unittest.skipUnless(HAS_DEPS, REASON)
 class PromiseTests(unittest.TestCase):
     """Decision D11, clause by clause. Each one is pinned to the artefact that holds it up."""
 

@@ -4,7 +4,9 @@ Ligand is a compound-screening workbench for discovery research.
 
 > **What Ligand promises.** Ligand estimates potency for a compound that belongs to a chemotype it holds, measured under one assay protocol. For anything else it returns the measured analogues it does have, names the chemotypes it holds, and gives no number. It never reports a compound as inactive.
 
-Every clause of that promise is a measurement, checked in the [coverage map](reports/egfr-coverage-map.md). Today the gate can answer for three chemotypes: indazoles, pyrazolopyrimidines and reversible aminopyrimidines. Its first milestone compares public ChEMBL assays for EGFR, BRAF and CDK2 to find a single protein form and assay context suitable for a predictive baseline.
+Every clause of that promise is a measurement, checked in the [coverage map](reports/egfr-coverage-map.md). Today the gate can answer for three chemotypes: indazoles, pyrazolopyrimidines and reversible aminopyrimidines.
+
+The target is wild-type EGFR, chosen in the first milestone by comparing public ChEMBL assays for EGFR, BRAF and CDK2 to find one protein form and assay context that could support a predictive baseline. The cohort now holds 82 analogues across four chemotypes, measured under a single protocol. Each build step has an HTML plan that was approved before any code was written: [01 scope and audit](docs/plans/plan-01-scope-audit.html), [02 the coverage gate](docs/plans/plan-02-abstention.html), [03 censored labels](docs/plans/plan-03-censored-labels.html), [04 chemical coverage](docs/plans/plan-04-coverage.html), [05 the research agent](docs/plans/plan-05-agent.html).
 
 ## Run the pilot audit
 
@@ -43,7 +45,7 @@ uv run --offline python scripts/egfr_coverage.py
 uv run --python 3.12 --script scripts/egfr_baseline.py
 ```
 
-The second command uses the script's pinned RDKit version in an isolated uv environment. Add `--offline` once uv has cached the packages. Each of the 48 analogues receives one prediction from each baseline with its entire chemical series held out. [Benchmark report](reports/egfr-baseline.md) · [Per-compound predictions](reports/egfr-baseline-predictions.csv)
+The second command uses the script's pinned RDKit version in an isolated uv environment. Add `--offline` once uv has cached the packages. Each of the 82 analogues receives one prediction from each baseline with its entire chemical series held out, across four series. [Benchmark report](reports/egfr-baseline.md) · [Per-compound predictions](reports/egfr-baseline-predictions.csv)
 
 The follow-up review traces the predictions to the published compound data. It documents two unresolved Engel potency values, three low Grabe values that warrant a sensitivity check, and the results of rerunning the benchmark without those points. [Benchmark review](reports/egfr-baseline-review.md)
 
@@ -53,7 +55,7 @@ The follow-up review traces the predictions to the published compound data. It d
 uv run --python 3.12 --script scripts/egfr_quinoxaline_holdout.py
 ```
 
-This run uses 43 source-reviewed training analogues and one held-out series. It reports error on the six exact values and checks the seven bounds separately. Add `--offline` once uv has cached the packages. [Holdout report](reports/egfr-quinoxaline-holdout.md) · [Prediction ledger](reports/egfr-quinoxaline-predictions.csv) · [Publication review](data/egfr-cohort/publication-review.csv)
+This run uses the 48 source-reviewed training analogues and one held-out series. It reports error on the six exact values and checks the seven bounds separately. Add `--offline` once uv has cached the packages. [Holdout report](reports/egfr-quinoxaline-holdout.md) · [Prediction ledger](reports/egfr-quinoxaline-predictions.csv) · [Publication review](data/egfr-cohort/publication-review.csv)
 
 ## Run the coverage gate
 
@@ -62,9 +64,9 @@ uv run --python 3.12 --script scripts/egfr_gate.py calibrate
 uv run --python 3.12 --script scripts/egfr_gate.py apply
 ```
 
-The gate decides whether a compound gets a potency estimate at all. `calibrate` reads only the 43 training analogues and writes the error curve; the thresholds are then frozen in `data/egfr-cohort/gate-thresholds.yaml` and `apply` reads that file without refitting. [Plan 02](docs/plans/plan-02-abstention.html) explains why a similarity threshold alone cannot work here.
+The gate decides whether a compound gets a potency estimate at all. `calibrate` reads only the 48 source-reviewed training analogues and writes the error curve; the thresholds are then frozen in `data/egfr-cohort/gate-thresholds.yaml` and `apply` reads that file without refitting. [Plan 02](docs/plans/plan-02-abstention.html) explains why a similarity threshold alone cannot work here.
 
-`apply` exits non-zero when a baseline answers all or none of the held series. That is the pre-registered degeneracy check, not a crash: a gate that never speaks cannot contradict a bound, so the result earns no credit. On the quinoxalines it declines all 13, removing the seven bound contradictions and giving no coverage, while answering 41 of 43 training compounds at the same threshold. [Calibration](reports/egfr-gate-calibration.md) · [Gate report](reports/egfr-gate.md) · [Decisions](reports/egfr-gate-decisions.csv)
+`apply` exits non-zero when a baseline answers all or none of the held series. That is the pre-registered degeneracy check, not a crash: a gate that never speaks cannot contradict a bound, so the result earns no credit. On the quinoxalines it declines all 13, removing the seven bound contradictions and giving no coverage, while answering 46 of 48 training compounds at the same threshold. [Calibration](reports/egfr-gate-calibration.md) · [Gate report](reports/egfr-gate.md) · [Decisions](reports/egfr-gate-decisions.csv)
 
 ## Measured failures
 
@@ -93,4 +95,4 @@ uv run --offline python -m unittest discover -s tests
 uv run --python 3.12 --with rdkit==2026.9.1 --with pyyaml==6.0.3 python -m unittest discover -s tests
 ```
 
-The first command runs the audit tests; the gate and censored-label tests skip, because those scripts pin their dependencies in their own headers. The second runs all 38.
+The first command runs the audit tests; the tests for the gate, censored labels and coverage skip, because those scripts pin their dependencies in their own headers. The second runs them all.
