@@ -172,9 +172,10 @@ def write_calibration(ledger: bytes, train: list, rows: list[dict], curve: list[
         "",
         "## Method",
         "",
-        "Each of the 43 training analogues is hidden in turn and predicted from the other 42, so the",
-        "nearest measured analogue is often in the same chemical series. That spans a much wider",
-        "range of similarity than the series holdouts, where every neighbor is in another series.",
+        f"Each of the {len(rows)} training analogues is hidden in turn and predicted from the "
+        f"other {len(rows) - 1}, so the nearest measured analogue is often in the same chemical",
+        "series. That spans a much wider range of similarity than the series holdouts, where every",
+        "neighbor is in another series.",
         "",
         "The acceptance rule was fixed in Plan 02 before any threshold was computed: take the lowest",
         f"candidate with at least {MIN_SUPPORT} compounds above it whose nearest-neighbor mean",
@@ -522,7 +523,8 @@ def write_gate_report(
         f"Thresholds frozen on {gate['frozen_on']} from the training cohort alone, then applied once",
         "to the 13 quinoxalines. No threshold was refitted after seeing this series.",
         "",
-        f"- Gate A, analogue support: **{shown}** Tanimoto against the 43 measured analogues.",
+        f"- Gate A, analogue support: **{shown}** Tanimoto against the {len(train)} measured "
+        "analogues of the source-reviewed cohort.",
         f"- Gate B, measured range: floor pIC50 **{gate['gate_b']['measured_floor_pic50']:.2f}**.",
         f"- Nearest-analogue similarity across these 13 compounds: "
         f"{min(r['similarity'] for r in rows):.3f} to {max(r['similarity'] for r in rows):.3f}.",

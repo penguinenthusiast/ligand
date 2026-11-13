@@ -7,6 +7,7 @@ project environment and run with the gate's dependencies:
         python -m unittest discover -s tests
 """
 
+import re
 import sys
 import unittest
 from hashlib import sha256
@@ -175,6 +176,20 @@ class FrozenFileTests(unittest.TestCase):
         self.assertAlmostEqual(
             self.gate["gate_b"]["measured_ceiling_pic50"], max(c.pic50 for c in exact)
         )
+
+
+@unittest.skipUnless(HAS_DEPS, REASON)
+class ReportTests(unittest.TestCase):
+    def test_the_reports_do_not_hardcode_a_cohort_size(self):
+        """Both gate reports once said 43 while the cohort held 48, which no test would catch."""
+        from egfr_baseline import REPORTS
+        from egfr_gate import load_training
+
+        size = len(load_training((REPORTS / "egfr-activity-ledger.csv").read_bytes()))
+        for name in ("egfr-gate.md", "egfr-gate-calibration.md"):
+            text = (REPORTS / name).read_text(encoding="utf-8")
+            for claimed in re.findall(r"the (\d+) (?:training|measured) analogues", text):
+                self.assertEqual(int(claimed), size, f"{name} states {claimed}")
 
 
 @unittest.skipUnless(HAS_DEPS, REASON)

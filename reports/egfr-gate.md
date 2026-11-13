@@ -12,7 +12,7 @@ The gate is calibrated on 48 compounds in 3 chemotypes: indazole, pyrazolopyrimi
 Thresholds frozen on 2026-11-13 from the training cohort alone, then applied once
 to the 13 quinoxalines. No threshold was refitted after seeing this series.
 
-- Gate A, analogue support: **0.70** Tanimoto against the 43 measured analogues.
+- Gate A, analogue support: **0.70** Tanimoto against the 48 measured analogues of the source-reviewed cohort.
 - Gate B, measured range: floor pIC50 **5.03**.
 - Nearest-analogue similarity across these 13 compounds: 0.151 to 0.284.
 

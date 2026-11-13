@@ -2,9 +2,9 @@
 
 ## Method
 
-Each of the 43 training analogues is hidden in turn and predicted from the other 42, so the
-nearest measured analogue is often in the same chemical series. That spans a much wider
-range of similarity than the series holdouts, where every neighbor is in another series.
+Each of the 48 training analogues is hidden in turn and predicted from the other 47, so the nearest measured analogue is often in the same chemical
+series. That spans a much wider range of similarity than the series holdouts, where every
+neighbor is in another series.
 
 The acceptance rule was fixed in Plan 02 before any threshold was computed: take the lowest
 candidate with at least 10 compounds above it whose nearest-neighbor mean
