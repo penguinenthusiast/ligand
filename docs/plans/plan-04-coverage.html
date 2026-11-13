@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ligand Plan 04 · How many chemistries does Ligand know?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+/* Layout: sticky table of contents on the left (220px) + one reading column with wide diagram panels.
+   Stacks to a single column under 960px, with the contents list moved above the page.
+   Palette follows Ligand's roadmap colour (#446e4e moss green) with a cool, blue-biased neutral. */
+:root {
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --fg: #1d2a33;
+  --muted: #5a6b78;
+  --line: #cfd8e0;
+  --accent: #446e4e;
+  --accent-wash: #e5ebda;
+  --done: #2f7a5b;
+  --done-wash: #e1f0e8;
+  --warn: #9a6a12;
+  --warn-wash: #f6ecd8;
+  --learn: #6b4f8a;
+  --learn-wash: #efe9f6;
+  --code-bg: #eef2f6;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12181d; --surface: #1a2229; --fg: #e3e9ee; --muted: #9aabb8; --line: #33414c;
+    --accent: #aad0a4; --accent-wash: #22382d; --done: #74c39e; --done-wash: #1d3329;
+    --warn: #e0b45e; --warn-wash: #3a2f1a; --learn: #c3a9e3; --learn-wash: #2b2337;
+    --code-bg: #1f2931; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12181d; --surface: #1a2229; --fg: #e3e9ee; --muted: #9aabb8; --line: #33414c;
+  --accent: #aad0a4; --accent-wash: #22382d; --done: #74c39e; --done-wash: #1d3329;
+  --warn: #e0b45e; --warn-wash: #3a2f1a; --learn: #c3a9e3; --learn-wash: #2b2337;
+  --code-bg: #1f2931; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 24px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 400 16px/1.6 var(--sans);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 80px;
+}
+.shell { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; }
+.page { display: grid; gap: 64px; min-width: 0; }
+.prose { max-width: 70ch; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(2rem, 5vw, 2.75rem); }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.15rem; }
+p { margin: 0; }
+.eyebrow { font: 500 0.75rem/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+code, .mono { font-family: var(--mono); font-size: 0.88em; }
+code { background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a.term { color: inherit; text-decoration: underline dotted var(--learn); text-underline-offset: 3px; }
+a.term:hover { color: var(--learn); }
+
+section { display: grid; gap: 20px; }
+.section-head { display: grid; gap: 8px; }
+.lede { font-size: 1.1rem; color: var(--muted); max-width: 65ch; }
+
+/* Table of contents */
+nav.toc { position: sticky; top: max(24px, env(safe-area-inset-top, 0px)); align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; display: grid; gap: 14px; font-size: 0.9rem; }
+nav.toc .eyebrow { padding-left: 12px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav.toc ol ol { padding-left: 14px; margin-top: 2px; }
+nav.toc a { display: block; padding: 5px 12px; border-left: 2px solid var(--line); color: var(--muted); text-decoration: none; line-height: 1.35; }
+nav.toc a:hover { color: var(--fg); border-left-color: var(--muted); }
+nav.toc a.active { color: var(--accent); border-left-color: var(--accent); font-weight: 500; }
+nav.toc .toc-status { margin-left: 12px; }
+@media (max-width: 960px) {
+  .shell { grid-template-columns: 1fr; gap: 32px; }
+  nav.toc { position: static; max-height: none; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 12px; }
+  nav.toc > ol { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+}
+@media (max-width: 520px) { nav.toc > ol { grid-template-columns: 1fr; } }
+
+/* Header */
+header.top { display: grid; gap: 18px; border-bottom: 1px solid var(--line); padding-bottom: 32px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 24px; font: 400 0.85rem/1.4 var(--mono); color: var(--muted); align-items: center; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font: 500 0.75rem/1 var(--mono); letter-spacing: 0.04em;
+  padding: 6px 10px; border-radius: 999px; border: 1px solid currentColor; }
+.pill.wait { color: var(--warn); background: var(--warn-wash); }
+.pill.approved { color: var(--done); background: var(--done-wash); }
+.pill.later { color: var(--muted); border-style: dashed; }
+
+/* Reading guide */
+.guide { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.guide > div { display: grid; gap: 6px; align-content: start; padding: 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
+.guide b { font-weight: 600; }
+.guide small { color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+@media (max-width: 760px) { .guide { grid-template-columns: 1fr; } }
+
+/* Beginner callout */
+.basics { border: 1px solid var(--learn); background: var(--learn-wash); border-radius: 10px; padding: 16px 18px; display: grid; gap: 8px; max-width: 78ch; }
+.basics .label { font: 500 0.72rem/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--learn); }
+.basics p { font-size: 0.95rem; }
+.basics p + p { margin-top: 2px; }
+
+/* Milestone track */
+.track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.ms { border-top: 3px solid var(--line); padding-top: 12px; display: grid; gap: 6px; align-content: start; }
+.ms.now { border-color: var(--accent); }
+.ms.done { border-color: var(--done); }
+.ms b { font: 500 0.8rem/1.2 var(--mono); color: var(--muted); }
+.ms span { font-weight: 600; }
+.ms small { color: var(--muted); font-size: 0.85rem; line-height: 1.45; }
+@media (max-width: 640px) { .track { grid-template-columns: 1fr 1fr; } }
+
+/* Diagram panels */
+figure { margin: 0; display: grid; gap: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; overflow-x: auto; }
+.panel svg { display: block; width: 100%; min-width: 760px; height: auto; }
+.panel.narrow svg { min-width: 520px; }
+figcaption { color: var(--muted); font-size: 0.9rem; max-width: 75ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.85rem; color: var(--muted); }
+.legend i { display: inline-block; width: 22px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; border: 1.5px solid var(--line); }
+.legend i.done { background: var(--done-wash); border-color: var(--done); }
+.legend i.now { background: var(--accent-wash); border-color: var(--accent); }
+.legend i.later { background: var(--surface); border-style: dashed; border-color: var(--muted); }
+.legend i.ext { background: var(--code-bg); border-color: var(--line); }
+
+/* SVG node styles: every colour comes from tokens */
+svg text { fill: var(--fg); font-family: var(--sans); font-size: 13px; }
+svg .t-title { font-weight: 600; font-size: 13.5px; }
+svg .t-sub { fill: var(--muted); font-size: 11.5px; }
+svg .t-tag { fill: var(--muted); font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.04em; }
+svg .t-edge { fill: var(--muted); font-size: 11.5px; font-style: italic; }
+svg .n rect { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .n.done rect { fill: var(--done-wash); stroke: var(--done); stroke-dasharray: none; }
+svg .n.now rect { fill: var(--accent-wash); stroke: var(--accent); stroke-width: 2; stroke-dasharray: none; }
+svg .n.ext rect { fill: var(--code-bg); stroke: var(--line); stroke-dasharray: none; }
+svg .e { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+svg .e.dash { stroke-dasharray: 4 4; }
+svg .e.accent { stroke: var(--accent); stroke-width: 2; }
+svg .arrow { fill: var(--muted); }
+svg .arrow.accent { fill: var(--accent); }
+svg .zone { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+svg .badge circle { fill: var(--fg); }
+svg .badge text { fill: var(--bg); font-family: var(--mono); font-size: 10.5px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+
+/* Step-by-step walkthrough under each diagram */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; }
+.steps li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: start; }
+.steps .k { width: 22px; height: 22px; border-radius: 50%; background: var(--fg); color: var(--bg); font: 500 0.7rem/22px var(--mono); text-align: center; margin-top: 1px; }
+.steps b { font-weight: 600; }
+.steps p { font-size: 0.93rem; color: var(--fg); }
+.steps p span { color: var(--muted); }
+@media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+
+/* Two-column grid */
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+@media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.card ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+.note { font-size: 0.9rem; color: var(--muted); }
+
+/* Finding ladder */
+.ladder { display: grid; }
+.rung { display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px; align-items: start; padding: 16px 0; border-top: 1px solid var(--line); }
+.rung:last-child { border-bottom: 1px solid var(--line); }
+.rung .num { font: 500 1.6rem/1 var(--serif); color: var(--accent); }
+.rung.later .num { color: var(--muted); }
+.rung h3 { margin-bottom: 4px; }
+.rung p { color: var(--muted); font-size: 0.93rem; }
+.err { font: 400 0.8rem/1.5 var(--mono); background: var(--code-bg); border-radius: 6px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--fg); }
+.err b { color: var(--warn); font-weight: 500; }
+@media (max-width: 720px) { .rung { grid-template-columns: 40px minmax(0, 1fr); } .rung .err { grid-column: 2; } }
+
+/* Tables */
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.92rem; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 0.75rem/1.3 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); background: var(--code-bg); }
+tr:last-child td { border-bottom: none; }
+@media (max-width: 600px) {
+  #evidence table, #rule table { min-width: 0; }
+  #evidence th, #evidence td, #rule th, #rule td { padding: 8px 6px; }
+  #evidence th, #rule th { overflow-wrap: anywhere; }
+}
+td.tag { white-space: nowrap; font-family: var(--mono); font-size: 0.82rem; color: var(--muted); }
+td.num { text-align: right; font-family: var(--mono); font-size: 0.85rem; white-space: nowrap; }
+
+pre { margin: 0; font: 400 0.84rem/1.6 var(--mono); background: var(--code-bg); border-radius: 10px; padding: 16px 18px; overflow-x: auto; color: var(--fg); }
+pre .c { color: var(--muted); }
+pre .new { color: var(--accent); font-weight: 500; }
+
+/* Decisions */
+.decisions { display: grid; gap: 12px; }
+.decision { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; padding: 16px 18px; border: 1px solid var(--line); border-left: 4px solid var(--warn); border-radius: 8px; background: var(--surface); }
+.decision.settled { border-left-color: var(--done); }
+.decision .q { font-weight: 600; }
+.decision .rec { grid-column: 2; color: var(--muted); font-size: 0.93rem; }
+.decision .k { font: 500 0.8rem/1.6 var(--mono); color: var(--warn); }
+.decision.settled .k { color: var(--done); }
+
+/* Glossary */
+dl.glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 0; }
+dl.glossary div { padding: 12px 0; border-top: 1px solid var(--line); scroll-margin-top: 24px; }
+dl.glossary div:target { background: var(--learn-wash); outline: 1px solid var(--learn); border-radius: 6px; padding-inline: 10px; }
+dl.glossary dt { font-weight: 600; }
+dl.glossary dd { margin: 2px 0 0; color: var(--muted); font-size: 0.93rem; }
+@media (max-width: 760px) { dl.glossary { grid-template-columns: 1fr; } }
+
+footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 20px; }
+
+figure > .panel { padding-inline: 14px; }
+.panel[tabindex]:focus-visible { outline-offset: 3px; }
+details.card { display: block; padding: 12px 16px; }
+details.card summary { cursor: pointer; font-weight: 600; }
+details.card[open] summary { margin-bottom: 10px; }
+section li a, td a { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="arrow" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="arrow accent" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="Contents">
+  <div class="eyebrow">Contents</div>
+  <ol><li><a href="#overview">Overview</a></li><li><a href="#reading">How to read this plan</a></li><li><a href="#progress">Where this step sits</a></li><li><a href="#system">System at a glance</a></li><li><a href="#flows">The four flows</a><ol><li><a href="#data-processing">Data processing</a></li><li><a href="#eda">Exploratory analysis</a></li><li><a href="#ai-modeling">ML and AI modeling</a></li><li><a href="#backend-frontend">Backend and frontend</a></li></ol></li><li><a href="#evidence">Two separate worlds</a></li><li><a href="#cost">What coverage costs</a></li><li><a href="#design">What we would build</a></li><li><a href="#build">Project layout</a></li><li><a href="#tests">Checks and review</a></li><li><a href="#decisions">Decisions for you</a></li><li><a href="#boundaries">Not in this plan</a></li><li><a href="#glossary">Glossary</a></li></ol>
+  <span class="pill wait toc-status">Awaiting your approval</span>
+</nav>
+
+<div class="page">
+
+<header class="top" id="overview">
+  <div class="eyebrow">Project 02 · Ligand · Molecular research workbench · Plan 04</div>
+  <h1>How many chemistries does Ligand know?</h1>
+  <p class="lede">Plan 03 ended by naming chemical coverage as the binding constraint. Measuring the cohort first shows why, and makes the constraint sharper than expected: the gate is not grading similarity at all, it is checking membership. This plan counts what Ligand holds, and buys the cheapest chemistry still sitting in the frozen snapshot.</p>
+  <div class="meta"><span class="pill wait">Awaiting your approval</span><span>Revision 1 · 13 Nov 2026</span><span>M2 · Chemical coverage</span></div>
+</header>
+
+<section id="reading">
+  <div class="section-head">
+    <div class="eyebrow">Orientation</div>
+    <h2>How to read this plan</h2>
+  </div>
+  <div class="guide">
+    <div><b>Numbered diagrams</b><small>Match each box to the explanation below it. Green highlights show what this build adds.</small></div>
+    <div><b>Purple “In plain terms” boxes</b><small>Read these for a beginner's explanation of the scientific or engineering choice.</small></div>
+    <div><b>Dotted-underline terms</b><small>Open their definitions in the glossary. Try the worked examples to see what a threshold really decides.</small></div>
+  </div>
+  <div class="basics">
+    <div class="label">In plain terms · what coverage means here</div>
+    <p>Ligand only answers when a new compound resembles something it has measured. So its usefulness is not one number but a question of territory: which families of molecules — <a class="term" href="#g-chemotype">chemotypes</a> — does it hold, and does your compound belong to one of them?</p>
+    <p>This plan measures that territory, finds it is made of sharply separated islands rather than open ground, and adds the one island already sitting unclaimed in the data we collected in November.</p>
+  </div>
+</section>
+
+<section id="progress">
+  <div class="section-head">
+    <div class="eyebrow">Progress</div>
+    <h2>Where this step sits</h2>
+  </div>
+  <div class="track" role="list">
+    <div class="ms done" role="listitem"><b>M1 · complete</b><span>Scope and audit</span><small>Wild-type EGFR chosen, assay protocols reviewed, 54 eligible rows frozen.</small></div>
+    <div class="ms now" role="listitem"><b>M2 · now</b><span>Build the baseline</span><small>Two baselines, a holdout, a coverage gate and measured failures. This plan adds chemistry.</small></div>
+    <div class="ms" role="listitem"><b>M3 · later</b><span>Add the research agent</span><small>Bounded tools, logged calls, compared against a fixed workflow.</small></div>
+    <div class="ms" role="listitem"><b>M4 · later</b><span>Evaluate and demonstrate</span><small>Retrospective shortlist, failure review and an exported handoff.</small></div>
+  </div>
+  <div class="basics">
+    <div class="label">In plain terms · why coverage comes before the agent</div>
+    <p>The agent in M3 is meant to assemble a shortlist from what the models and the gate allow. If the gate declines nearly everything it is shown, the agent has nothing to assemble, and measuring it would mostly measure the silence. Knowing how much chemistry Ligand can speak about decides whether M3 is worth starting.</p>
+  </div>
+</section>
+
+<section id="system">
+  <div class="section-head">
+    <div class="eyebrow">Architecture</div>
+    <h2>The whole system at a glance</h2>
+    <p class="prose">Nothing in the chain changes shape. This plan widens one box and measures the consequence at another.</p>
+  </div>
+  <figure id="system-map">
+    <h3 id="system-map-heading">Coverage decides what the gate can answer</h3>
+    <div class="panel" tabindex="0" role="region" aria-labelledby="system-map-heading">
+      <svg viewBox="0 0 1000 267" role="img" aria-labelledby="system-map-svg-title">
+        <title id="system-map-svg-title">ChEMBL records to Assay review to Curated dataset to Baseline models, then down to Coverage gate, Bounded agent and Research shortlist</title>
+        <path class="e" d="M230,61 H263" marker-end="url(#arr)"/>
+<path class="e accent" d="M476,61 H509" marker-end="url(#arrA)"/>
+<path class="e" d="M722,61 H755" marker-end="url(#arr)"/>
+<path class="e accent" d="M863,94 V135 H371 V166" marker-end="url(#arrA)"/>
+<text class="t-edge" x="385" y="153">more chemistry, more answers</text>
+<path class="e" d="M476,202 H509" marker-end="url(#arr)"/>
+<path class="e" d="M722,202 H755" marker-end="url(#arr)"/>
+<g class="n ext"><rect x="20" y="28" width="210" height="66" rx="8"/><text class="t-title" x="34" y="58">ChEMBL records</text><text class="t-sub" x="34" y="78">Already frozen, unchanged</text></g><g class="badge"><circle cx="20" cy="28" r="10"/><text x="20" y="28">1</text></g>
+<g class="n now"><rect x="266" y="28" width="210" height="66" rx="8"/><text class="t-title" x="280" y="58">Assay review</text><text class="t-sub" x="280" y="78">Settle two held protocols</text></g><g class="badge"><circle cx="266" cy="28" r="10"/><text x="266" y="28">2</text></g>
+<g class="n now"><rect x="512" y="28" width="210" height="66" rx="8"/><text class="t-title" x="526" y="58">Curated dataset</text><text class="t-sub" x="526" y="78">Three chemotypes, maybe five</text></g><g class="badge"><circle cx="512" cy="28" r="10"/><text x="512" y="28">3</text></g>
+<g class="n done"><rect x="758" y="28" width="210" height="66" rx="8"/><text class="t-title" x="772" y="58">Baseline models</text><text class="t-sub" x="772" y="78">Unchanged by this plan</text></g><g class="badge"><circle cx="758" cy="28" r="10"/><text x="758" y="28">4</text></g>
+<g class="n now"><rect x="266" y="169" width="210" height="66" rx="8"/><text class="t-title" x="280" y="199">Coverage gate</text><text class="t-sub" x="280" y="219">Answers inside a held chemotype</text></g><g class="badge"><circle cx="266" cy="169" r="10"/><text x="266" y="169">5</text></g>
+<g class="n"><rect x="512" y="169" width="210" height="66" rx="8"/><text class="t-title" x="526" y="199">Bounded agent</text><text class="t-sub" x="526" y="219">Needs something to assemble</text></g><g class="badge"><circle cx="512" cy="169" r="10"/><text x="512" y="169">6</text></g>
+<g class="n"><rect x="758" y="169" width="210" height="66" rx="8"/><text class="t-title" x="772" y="199">Research shortlist</text><text class="t-sub" x="772" y="219">Review and export</text></g><g class="badge"><circle cx="758" cy="169" r="10"/><text x="758" y="169">7</text></g>
+      </svg>
+    </div>
+    <div class="legend"><span><i class="done"></i>Built</span><span><i class="now"></i>This plan</span><span><i class="later"></i>Planned</span><span><i class="ext"></i>External</span></div>
+    <ol class="steps"><li><span class="k">1</span><p><b>ChEMBL records.</b> No new queries. The activities this plan would admit were retrieved in November and are already in the snapshot. <span>External, unchanged.</span></p></li>
+<li><span class="k">2</span><p><b>Assay review.</b> Two assays are held only because their ATP and substrate concentrations were never confirmed from the source. Read the methods and settle them. <span>M2, this plan.</span></p></li>
+<li><span class="k">3</span><p><b>Curated dataset.</b> If the methods match, the cohort gains two chemotypes it has never held. <span>M2, this plan.</span></p></li>
+<li><span class="k">4</span><p><b>Baseline models.</b> Not touched. This plan changes what they are given, not what they do. <span>Built.</span></p></li>
+<li><span class="k">5</span><p><b>Coverage gate.</b> Its threshold is a membership test, so each new chemotype is one more family it can answer for. <span>M2, measured here.</span></p></li>
+<li><span class="k">6</span><p><b>Bounded agent.</b> Starting it is worth deciding only once the gate answers something. <span>M3.</span></p></li>
+<li><span class="k">7</span><p><b>Research shortlist.</b> Measured analogues, estimates and limits in distinct fields. <span>M4.</span></p></li></ol>
+    <div class="basics">
+      <div class="label">In plain terms · widening the mouth, not the pipe</div>
+      <p>No part of the machinery changes here. The gate, the baselines and the audit rules all stay exactly as they are. The only change is how much chemistry goes in at the front, and the point of the plan is to measure precisely how far that carries.</p>
+    </div>
+    <figcaption>Boxes 2, 3 and 5 are the work. The models are deliberately untouched, so any change in what Ligand can answer comes from the data alone.</figcaption>
+  </figure>
+</section>
+
+<section id="flows">
+  <div class="section-head">
+    <div class="eyebrow">Process</div>
+    <h2>The four flows</h2>
+  </div>
+
+  <figure id="data-processing">
+    <h3 id="data-processing-heading">Data processing · M2</h3>
+    <div class="panel" tabindex="0" role="region" aria-labelledby="data-processing-heading">
+      <svg viewBox="0 0 1000 126" role="img" aria-labelledby="data-processing-svg-title">
+        <title id="data-processing-svg-title">Held assays to Read the methods to Admit or hold to Enlarged cohort</title>
+        <path class="e" d="M230,61 H263" marker-end="url(#arr)"/>
+<path class="e" d="M476,61 H509" marker-end="url(#arr)"/>
+<path class="e" d="M722,61 H755" marker-end="url(#arr)"/>
+<g class="n done"><rect x="20" y="28" width="210" height="66" rx="8"/><text class="t-title" x="34" y="58">Held assays</text><text class="t-sub" x="34" y="78">36 rows, already retrieved</text></g><g class="badge"><circle cx="20" cy="28" r="10"/><text x="20" y="28">1</text></g>
+<g class="n now"><rect x="266" y="28" width="210" height="66" rx="8"/><text class="t-title" x="280" y="58">Read the methods</text><text class="t-sub" x="280" y="78">ATP and substrate, from source</text></g><g class="badge"><circle cx="266" cy="28" r="10"/><text x="266" y="28">2</text></g>
+<g class="n now"><rect x="512" y="28" width="210" height="66" rx="8"/><text class="t-title" x="526" y="58">Admit or hold</text><text class="t-sub" x="526" y="78">Same group, or its own group</text></g><g class="badge"><circle cx="512" cy="28" r="10"/><text x="512" y="28">3</text></g>
+<g class="n now"><rect x="758" y="28" width="210" height="66" rx="8"/><text class="t-title" x="772" y="58">Enlarged cohort</text><text class="t-sub" x="772" y="78">Each chemotype tagged</text></g><g class="badge"><circle cx="758" cy="28" r="10"/><text x="758" y="28">4</text></g>
+      </svg>
+    </div>
+    <div class="legend"><span><i class="done"></i>Built</span><span><i class="now"></i>This plan</span><span><i class="later"></i>Planned</span><span><i class="ext"></i>External</span></div>
+    <ol class="steps"><li><span class="k">1</span><p><b>Held assays.</b> Their every activity row is already in the frozen snapshot, reviewed and recorded with a reason. <span>Built.</span></p></li>
+<li><span class="k">2</span><p><b>Read the methods.</b> Find the ATP and substrate concentrations in each paper, the one fact the audit lacked. <span>M2.</span></p></li>
+<li><span class="k">3</span><p><b>Admit or hold.</b> Matching settings join the reference group. Different settings become their own protocol group, never pooled. <span>M2, decision D17.</span></p></li>
+<li><span class="k">4</span><p><b>Enlarged cohort.</b> Every compound carries its chemotype and its protocol group, so neither can be lost downstream. <span>M2.</span></p></li></ol>
+    <div class="basics">
+      <div class="label">In plain terms · one missing fact, thirty-six rows</div>
+      <p>These experiments already matched the reference on every detail the database records: the same protein fragment, the same tag, the same thirty-minute preincubation, the same twenty-five-minute readout. The audit held them because the amount of ATP was not stated in the fields we had, and ATP competes with the drug, so it changes the number you measure. The answer is in the papers' methods sections.</p>
+    </div>
+    <figcaption>No ChEMBL query runs in this plan. The only new input is two methods sections.</figcaption>
+  </figure>
+
+  <figure id="eda">
+    <h3 id="eda-heading">Exploratory analysis · M2</h3>
+    <div class="panel" tabindex="0" role="region" aria-labelledby="eda-heading">
+      <svg viewBox="0 0 1000 126" role="img" aria-labelledby="eda-svg-title">
+        <title id="eda-svg-title">Similarity within a series to Similarity across series to The gap between them to Count the chemotypes</title>
+        <path class="e" d="M230,61 H263" marker-end="url(#arr)"/>
+<path class="e" d="M476,61 H509" marker-end="url(#arr)"/>
+<path class="e accent" d="M722,61 H755" marker-end="url(#arrA)"/>
+<g class="n now"><rect x="20" y="28" width="210" height="66" rx="8"/><text class="t-title" x="34" y="58">Within a series</text><text class="t-sub" x="34" y="78">How close are relatives?</text></g><g class="badge"><circle cx="20" cy="28" r="10"/><text x="20" y="28">1</text></g>
+<g class="n now"><rect x="266" y="28" width="210" height="66" rx="8"/><text class="t-title" x="280" y="58">Across series</text><text class="t-sub" x="280" y="78">How close are strangers?</text></g><g class="badge"><circle cx="266" cy="28" r="10"/><text x="266" y="28">2</text></g>
+<g class="n now"><rect x="512" y="28" width="210" height="66" rx="8"/><text class="t-title" x="526" y="58">The gap</text><text class="t-sub" x="526" y="78">Do the two ever overlap?</text></g><g class="badge"><circle cx="512" cy="28" r="10"/><text x="512" y="28">3</text></g>
+<g class="n now"><rect x="758" y="28" width="210" height="66" rx="8"/><text class="t-title" x="772" y="58">Count chemotypes</text><text class="t-sub" x="772" y="78">Coverage as a tally</text></g><g class="badge"><circle cx="758" cy="28" r="10"/><text x="758" y="28">4</text></g>
+      </svg>
+    </div>
+    <div class="legend"><span><i class="done"></i>Built</span><span><i class="now"></i>This plan</span><span><i class="later"></i>Planned</span><span><i class="ext"></i>External</span></div>
+    <ol class="steps"><li><span class="k">1</span><p><b>Within a series.</b> Every pair of compounds from the same published series. <span>Run, results below.</span></p></li>
+<li><span class="k">2</span><p><b>Across series.</b> Every pair drawn from two different series. <span>Run, results below.</span></p></li>
+<li><span class="k">3</span><p><b>The gap.</b> Compare the two ranges and see whether any threshold sits inside both. <span>Run, results below.</span></p></li>
+<li><span class="k">4</span><p><b>Count chemotypes.</b> If the ranges do not overlap, coverage is a count, and the report should say so. <span>M2.</span></p></li></ol>
+    <div class="basics">
+      <div class="label">In plain terms · a ruler that only reads two values</div>
+      <p>You would expect structural similarity to come in degrees: some compounds a little alike, some very alike. In this cohort it does not. Compounds from one published series are all fairly alike, compounds from different series are all fairly unalike, and nothing lands in between. A threshold set anywhere in the empty middle is really answering a yes-or-no question about which series a compound came from.</p>
+    </div>
+    <figcaption>These four checks ran against the committed ledger before this plan was written.</figcaption>
+  </figure>
+
+  <figure id="ai-modeling">
+    <h3 id="ai-modeling-heading">ML and AI modeling · M2</h3>
+    <div class="panel" tabindex="0" role="region" aria-labelledby="ai-modeling-heading">
+      <svg viewBox="0 0 1000 126" role="img" aria-labelledby="ai-modeling-svg-title">
+        <title id="ai-modeling-svg-title">No model change to Re-run the baselines to Re-run the gate to Report coverage</title>
+        <path class="e" d="M230,61 H263" marker-end="url(#arr)"/>
+<path class="e" d="M476,61 H509" marker-end="url(#arr)"/>
+<path class="e" d="M722,61 H755" marker-end="url(#arr)"/>
+<g class="n done"><rect x="20" y="28" width="210" height="66" rx="8"/><text class="t-title" x="34" y="58">No model change</text><text class="t-sub" x="34" y="78">Same two rules as Plan 02</text></g><g class="badge"><circle cx="20" cy="28" r="10"/><text x="20" y="28">1</text></g>
+<g class="n now"><rect x="266" y="28" width="210" height="66" rx="8"/><text class="t-title" x="280" y="58">Re-run the baselines</text><text class="t-sub" x="280" y="78">New series, new holdout folds</text></g><g class="badge"><circle cx="266" cy="28" r="10"/><text x="266" y="28">2</text></g>
+<g class="n now"><rect x="512" y="28" width="210" height="66" rx="8"/><text class="t-title" x="526" y="58">Re-run the gate</text><text class="t-sub" x="526" y="78">Recalibrate, refreeze, reapply</text></g><g class="badge"><circle cx="512" cy="28" r="10"/><text x="512" y="28">3</text></g>
+<g class="n now"><rect x="758" y="28" width="210" height="66" rx="8"/><text class="t-title" x="772" y="58">Report coverage</text><text class="t-sub" x="772" y="78">Chemotypes held, and the gap</text></g><g class="badge"><circle cx="758" cy="28" r="10"/><text x="758" y="28">4</text></g>
+      </svg>
+    </div>
+    <div class="legend"><span><i class="done"></i>Built</span><span><i class="now"></i>This plan</span><span><i class="later"></i>Planned</span><span><i class="ext"></i>External</span></div>
+    <ol class="steps"><li><span class="k">1</span><p><b>No model change.</b> Neither baseline is touched, so every difference traces to the chemistry added. <span>Built.</span></p></li>
+<li><span class="k">2</span><p><b>Re-run the baselines.</b> A new series means a new holdout fold, and a fourth and fifth chance to see whether anything transfers between chemotypes. <span>M2.</span></p></li>
+<li><span class="k">3</span><p><b>Re-run the gate.</b> Calibrate on the enlarged training cohort, refreeze the thresholds, apply once. <span>M2.</span></p></li>
+<li><span class="k">4</span><p><b>Report coverage.</b> State the chemotype count, the gap between the two similarity ranges, and what the gate would now answer. <span>M2.</span></p></li></ol>
+    <div class="basics">
+      <div class="label">In plain terms · a free extra experiment</div>
+      <p>Adding a chemotype does more than widen coverage. It gives the series holdout another fold, which is another independent test of whether knowledge transfers between families of molecules. So far three folds have said it does not. A fourth and fifth are worth having before anyone concludes that from three.</p>
+    </div>
+    <figcaption>If the new series behaves like the three before it, that is five independent demonstrations rather than three.</figcaption>
+  </figure>
+
+  <figure id="backend-frontend">
+    <h3 id="backend-frontend-heading">Backend and frontend · M2–M4</h3>
+    <div class="panel" tabindex="0" role="region" aria-labelledby="backend-frontend-heading">
+      <svg viewBox="0 0 1000 126" role="img" aria-labelledby="backend-frontend-svg-title">
+        <title id="backend-frontend-svg-title">Coverage command to Coverage report to Screening service to Review workspace</title>
+        <path class="e" d="M230,61 H263" marker-end="url(#arr)"/>
+<path class="e" d="M476,61 H509" marker-end="url(#arr)"/>
+<path class="e" d="M722,61 H755" marker-end="url(#arr)"/>
+<g class="n now"><rect x="20" y="28" width="210" height="66" rx="8"/><text class="t-title" x="34" y="58">Coverage command</text><text class="t-sub" x="34" y="78">Count and compare chemotypes</text></g><g class="badge"><circle cx="20" cy="28" r="10"/><text x="20" y="28">1</text></g>
+<g class="n now"><rect x="266" y="28" width="210" height="66" rx="8"/><text class="t-title" x="280" y="58">Coverage report</text><text class="t-sub" x="280" y="78">What Ligand can speak about</text></g><g class="badge"><circle cx="266" cy="28" r="10"/><text x="266" y="28">2</text></g>
+<g class="n"><rect x="512" y="28" width="210" height="66" rx="8"/><text class="t-title" x="526" y="58">Screening service</text><text class="t-sub" x="526" y="78">Names the matching chemotype</text></g><g class="badge"><circle cx="512" cy="28" r="10"/><text x="512" y="28">3</text></g>
+<g class="n"><rect x="758" y="28" width="210" height="66" rx="8"/><text class="t-title" x="772" y="58">Review workspace</text><text class="t-sub" x="772" y="78">Shows the territory, not a score</text></g><g class="badge"><circle cx="758" cy="28" r="10"/><text x="758" y="28">4</text></g>
+      </svg>
+    </div>
+    <div class="legend"><span><i class="done"></i>Built</span><span><i class="now"></i>This plan</span><span><i class="later"></i>Planned</span><span><i class="ext"></i>External</span></div>
+    <ol class="steps"><li><span class="k">1</span><p><b>Coverage command.</b> One local command reporting the chemotypes held, the similarity gap and what each would answer. <span>M2.</span></p></li>
+<li><span class="k">2</span><p><b>Coverage report.</b> The page a reader opens to find out what Ligand is for and what it cannot touch. <span>M2.</span></p></li>
+<li><span class="k">3</span><p><b>Screening service.</b> A declined compound should say which chemotypes exist, not merely that it missed. <span>M3–M4.</span></p></li>
+<li><span class="k">4</span><p><b>Review workspace.</b> Presents coverage as a map of what is known. <span>M4.</span></p></li></ol>
+    <div class="basics">
+      <div class="label">In plain terms · “no” is more useful with a map</div>
+      <p>Telling a chemist “no estimate” tells them nothing they can act on. Telling them “this compound is not in any family we hold, and here are the four we do” lets them decide whether to send a different compound, or to go and measure this one.</p>
+    </div>
+    <figcaption>This plan builds boxes 1 and 2. The service and the workspace inherit the wording later.</figcaption>
+  </figure>
+</section>
+
+<section id="evidence">
+  <div class="section-head">
+    <div class="eyebrow">13 November 2026 · Findings</div>
+    <h2>Two separate worlds</h2>
+    <p class="prose">Computed from the committed activity ledger over all 1,431 pairs in the 54-compound cohort. No query was run and no system was re-run.</p>
+  </div>
+
+  <div class="ladder">
+    <div class="rung">
+      <div class="num">1</div>
+      <div>
+        <h3>The two distributions do not touch</h3>
+        <p>Compounds from one published series resemble each other; compounds from different series do not. The ranges do not merely differ, they are <em><a class="term" href="#g-disjoint">disjoint</a></em>. The most alike pair drawn from two different series is less alike than the least alike pair drawn from the same one.</p>
+      </div>
+      <div class="err">pairwise <a class="term" href="#g-tanimoto">Tanimoto</a> similarity
+  within a series   n=523
+    0.375 … <b>0.632</b> … 0.893
+  across series     n=908
+    0.058 … <b>0.142</b> … 0.311
+
+highest across  0.311
+lowest  within  0.375</div>
+    </div>
+    <div class="rung">
+      <div class="num">2</div>
+      <div>
+        <h3>So the gate is a membership test</h3>
+        <p>Gate A's threshold sits at 0.70, inside the empty middle. Every pair that clears it comes from one series; not one cross-series pair does, out of 908. The threshold is not grading closeness on a scale. It is a <a class="term" href="#g-membership">membership test</a>, asking whether a compound belongs to a family already in the cohort.</p>
+      </div>
+      <div class="err">pairs clearing 0.70
+  within a series   180 / 523
+  across series     <b>0 / 908</b>
+
+compounds whose best match in
+another series clears 0.70
+  <b>0 / 54</b>   (best seen: 0.311)
+
+quinoxaline series: <b>0 / 13</b></div>
+    </div>
+    <div class="rung">
+      <div class="num">3</div>
+      <div>
+        <h3>Coverage is therefore a count, not a dial</h3>
+        <p>Adding compounds to a family Ligand already holds changes nothing about a stranger. Only adding a <em>new</em> family makes future members of that family answerable. Ligand holds three, and the series it was tested on was a fourth it did not hold.</p>
+      </div>
+      <div class="err">chemotypes in the cohort
+  indazoles              18
+  pyrazolopyrimidines    26
+  reversible aminopyr.   10
+
+held out and unanswerable
+  quinoxalines           13</div>
+    </div>
+  </div>
+
+  <div class="basics">
+    <div class="label">In plain terms · islands, not a coastline</div>
+    <p>If chemical similarity were a smooth landscape, you could improve coverage a little at a time, and a threshold would be a reasonable place to stand. What the data shows instead is islands with open sea between them: you are either on one or you are not.</p>
+    <p>That is partly real and partly an artefact of where the data came from. Each series is one paper, and a medicinal chemistry paper explores variations on a single idea. A cohort assembled from papers inherits that shape, which is worth remembering before concluding anything about chemistry in general.</p>
+  </div>
+
+  <details class="card">
+    <summary>Try it · Would a lower threshold let the quinoxalines in?</summary>
+    <p>It would let them in, but not usefully. Their best match in the cohort is 0.284, so a threshold below that admits them, and Plan 02 already measured what happens at that range: similarity carries no information about error, and the nearest-neighbor rule's predictions were no better than the training median's.</p>
+    <p>Plan 03 then showed the sharper version. At 0.2 the ranking is so unstable that adding five compounds flipped twelve of thirteen nearest neighbors. Lowering the threshold does not buy coverage, it buys arbitrary answers with a confident face.</p>
+  </details>
+</section>
+
+<section id="cost">
+  <div class="section-head">
+    <div class="eyebrow">Options</div>
+    <h2>What coverage costs</h2>
+    <p class="prose">Three ways to add a chemotype, in rising order of cost and falling order of certainty.</p>
+  </div>
+
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Routes to more chemical coverage">
+    <table>
+      <thead><tr><th>Route</th><th>What it yields</th><th>What it costs</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="tag">Two held assays<br>in the snapshot</td>
+          <td><b>36 rows, 34 compounds new to the cohort</b>, in one or two chemotypes neither of which Ligand holds. Günther's 29 are trisubstituted pyridinylimidazoles; their best match in the current cohort has a median of 0.244, and none clears 0.70.</td>
+          <td><b>Two methods sections.</b> The activities are already retrieved and reviewed. Both assays match the reference construct, GST tag, 30-minute preincubation and 25-minute readout exactly; only the <a class="term" href="#g-atp">ATP</a> and substrate concentrations were never confirmed.</td>
+        </tr>
+        <tr>
+          <td class="tag">The rest of the<br>discovered assays</td>
+          <td>Unknown. 200 of the 503 assays the November searches found are unreviewed and pass a crude screen, across 166 documents.</td>
+          <td>New activity retrieval for each, plus a protocol review. Of the first 13 reviewed, 3 were admitted, so most of this is reading to reach a no.</td>
+        </tr>
+        <tr>
+          <td class="tag">Other laboratories</td>
+          <td>Independent measurements, which the cohort has never had, and chemotypes beyond one research group.</td>
+          <td><b>Protocol variation larger than the signal.</b> Plan 01 measured shared controls shifting 4.8× to 176× between labs, which is 0.7 to 2.3 in pIC50. The models' own error within a series is about 0.65.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="basics">
+    <div class="label">In plain terms · why the third route is not simply the best one</div>
+    <p>More labs sounds like better science, and in the long run it is. But the same compound measured in two labs under different conditions can differ by more than a hundredfold, and that difference is bigger than the thing we are trying to predict. Pooling them would add more noise than chemistry.</p>
+    <p>The way through is to keep each laboratory's protocol as its own group and never average across them, which is what this plan proposes and what decision D18 asks you to confirm.</p>
+  </div>
+
+  <p class="prose">This plan takes the first route only. It is the one where the evidence is already on disk, and it answers the question the other two routes depend on: does a new chemotype actually make the gate answer, and does anything transfer between chemotypes once there are five of them?</p>
+</section>
+
+<section id="design">
+  <div class="section-head">
+    <div class="eyebrow">Design</div>
+    <h2>What we would build</h2>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>A chemotype is recorded, not inferred</h3>
+      <p>Every compound already carries a series from the assay review. This plan makes that a first-class field with its protocol group beside it, so the gate and the reports can count families rather than guess at them.</p>
+      <ul>
+        <li>Series stays what the published paper defines, reviewed by hand.</li>
+        <li><a class="term" href="#g-protocol">Protocol group</a> records which assay settings produced the number.</li>
+        <li>Neither is ever inferred from structure.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>The gate names what it holds</h3>
+      <p>A declined compound currently returns its nearest analogues and a reason. It would also return the chemotypes Ligand holds, so a refusal carries a map rather than a shrug.</p>
+      <ul>
+        <li>No threshold change: Gate A stays where the calibration put it.</li>
+        <li>Gate B is unchanged.</li>
+        <li>An answer names the chemotype it came from, which is the honest statement of why it was allowed.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="basics">
+    <div class="label">In plain terms · saying which island you are on</div>
+    <p>When the gate answers, it is really saying “this compound belongs to a family I have measured, and here is that family”. Printing the family turns a bare number into something a chemist can check against their own judgement in a second.</p>
+  </div>
+</section>
+
+<section id="build">
+  <div class="section-head">
+    <div class="eyebrow">Implementation</div>
+    <h2>Project layout</h2>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>What changes</h3>
+      <pre>ligand/
+├── data/egfr-coverage/
+│   └── assay-review.csv         <span class="c"># two decisions settled, with sources</span>
+├── data/egfr-cohort/
+│   ├── publication-review.csv   <span class="c"># + rows for whatever is admitted</span>
+│   └── gate-thresholds.yaml     <span class="c"># recalibrated and refrozen</span>
+├── scripts/
+│   └── <span class="new">egfr_coverage_map.py</span>      <span class="c"># chemotypes, the gap, what answers</span>
+├── reports/
+│   ├── <span class="new">egfr-coverage-map.md</span>      <span class="c"># what Ligand can speak about</span>
+│   └── <span class="new">egfr-similarity-pairs.csv</span> <span class="c"># every pair, within and across</span>
+└── tests/
+    └── <span class="new">test_coverage.py</span>          <span class="c"># offline fixtures</span></pre>
+    </div>
+    <div class="card">
+      <h3>Discipline</h3>
+      <ul>
+        <li><b>No new dependency</b> and no new ChEMBL query.</li>
+        <li><b>The snapshot is not touched.</b> Its checksums must still verify.</li>
+        <li><b>Every report regenerates</b>, and each number that moves is accounted for.</li>
+        <li><b>The quinoxalines stay frozen.</b> They were used twice already; a third run is a disclosed third look at best, and decision D19 covers it.</li>
+      </ul>
+      <p class="note">Admitting a new series changes the benchmark's folds, the gate's calibration and both prediction ledgers. As in Plan 03, nothing is edited by hand and superseded figures get dated notes rather than rewrites.</p>
+    </div>
+  </div>
+</section>
+
+<section id="tests">
+  <div class="section-head">
+    <div class="eyebrow">Implementation review</div>
+    <h2>Checks and review</h2>
+  </div>
+  <div class="card">
+    <h3>What we check</h3>
+    <ol>
+      <li>Read both methods sections together and agree what ATP and substrate concentrations each used, before anything is admitted.</li>
+      <li>If the settings differ from the reference, check that the admitted rows carry their own protocol group and that nothing averages across groups.</li>
+      <li>Check that every admitted compound is new: distinct <a class="term" href="#g-parent">parent ID</a> and distinct standardized structure against all 54 already held.</li>
+      <li>Check the chemotype count is read from the review file and never inferred from structure.</li>
+      <li>Check the similarity gap is recomputed from the enlarged cohort, and that the report states it rather than assuming it still holds.</li>
+      <li>Re-run every existing script and account for each changed number, with nothing edited by hand.</li>
+      <li>Rebuild twice and confirm every report reproduces byte for byte.</li>
+    </ol>
+  </div>
+  <div class="basics">
+    <div class="label">In plain terms · the check that could end the plan</div>
+    <p>Check 1 comes first for a reason. If the two papers used a different amount of ATP, the honest outcome is a separate protocol group with few compounds in it, which is worth much less than it looks. We should know that before writing any code, not after.</p>
+  </div>
+</section>
+
+<section id="decisions">
+  <div class="section-head">
+    <div class="eyebrow">Your checkpoint</div>
+    <h2>Decisions for you</h2>
+  </div>
+  <div class="decisions">
+    <div class="decision settled"><span class="k">D16</span><div class="q">Answered by this plan · Failures, or coverage?</div>
+      <p class="rec">Coverage, and the measurement sharpens it. The two similarity ranges are disjoint, so the gate is a membership test and <a class="term" href="#g-coverage">coverage</a> is a count of chemotypes rather than a quantity to improve gradually. The cheapest new chemotype is already in the snapshot.</p>
+    </div>
+    <div class="decision"><span class="k">D11</span><div class="q">Still open · What does Ligand promise for an unfamiliar series?</div>
+      <p class="rec">Recommendation, now measurable: promise chemistry, not compounds. Ligand estimates potency for a compound belonging to a chemotype it holds, lists those chemotypes, and for anything else returns measured analogues and no number. That is exactly what the gate does today, and the coverage report makes the promise checkable.</p>
+    </div>
+    <div class="decision"><span class="k">D17</span><div class="q">Open · If the ATP concentrations differ, do we still admit the rows?</div>
+      <p class="rec">Recommendation: admit them as their own protocol group, never pooled with the reference. Plan 01 measured 4.8× to 176× shifts between protocols, so pooling would import noise larger than the models' error. A separate group keeps the chemistry and stays honest about the comparison, at the cost of a smaller group.</p>
+    </div>
+    <div class="decision"><span class="k">D18</span><div class="q">Open · Should the gate require the analogue to share a protocol group?</div>
+      <p class="rec">Recommendation: yes. Once more than one protocol group exists, an estimate borrowed from a different one carries that group's offset. Requiring the match costs coverage and buys a number that means what it says.</p>
+    </div>
+    <div class="decision"><span class="k">D19</span><div class="q">Open · May the quinoxalines be used again?</div>
+      <p class="rec">Recommendation: no. They have now been scored twice, once frozen and once disclosed. A third run would measure a system shaped by two previous looks. If we want to know whether a fifth chemotype helps on unseen chemistry, that needs a new held series, which is how set 2 was handled.</p>
+    </div>
+  </div>
+  <p class="prose"><a href="plan-03-censored-labels.html">Plan 03</a> · <a href="plan-02-abstention.html">Plan 02</a> · <a href="../research-brief.md">Research brief</a> · <a href="../../reports/egfr-coverage.md">Coverage report</a></p>
+</section>
+
+<section id="boundaries">
+  <div class="section-head">
+    <div class="eyebrow">Scope</div>
+    <h2>Not in this plan</h2>
+  </div>
+  <p class="prose">No new ChEMBL queries, and no review of the 200 unreviewed assays. No other laboratory, and so no independent validation. No learned model and no change to either baseline: if a new chemotype is admitted, the point is to see what the existing rules do with it. No agent, screening API or interface, and no third run against the quinoxalines.</p>
+  <p class="prose note">Ligand supports experimental prioritisation for research. Holding a chemotype means Ligand has published measurements of similar compounds under one protocol; it is not evidence that a prediction will hold in another assay, cell or patient.</p>
+</section>
+
+<section id="glossary">
+  <div class="section-head">
+    <div class="eyebrow">Reference</div>
+    <h2>Glossary</h2>
+  </div>
+  <dl class="glossary">
+    <div id="g-chemotype"><dt>Chemotype</dt><dd>A family of compounds built around one structural idea. Here, the series a published paper explored.</dd></div>
+    <div id="g-tanimoto"><dt>Tanimoto similarity</dt><dd>A score from 0 to 1 comparing two molecules by the structural features they share, divided by the features either one has.</dd></div>
+    <div id="g-protocol"><dt>Protocol group</dt><dd>A set of measurements made under the same assay conditions, which can be compared with each other but not safely pooled with another group.</dd></div>
+    <div id="g-atp"><dt>ATP concentration</dt><dd>How much ATP the assay contains. These inhibitors compete with ATP, so more of it makes a compound look weaker.</dd></div>
+    <div id="g-disjoint"><dt>Disjoint ranges</dt><dd>Two sets of numbers with no overlap at all, so a single cut-off can separate them perfectly.</dd></div>
+    <div id="g-membership"><dt>Membership test</dt><dd>A check that answers whether something belongs to a known group, rather than scoring how much it resembles one.</dd></div>
+    <div id="g-coverage"><dt>Coverage</dt><dd>The share of compounds a system is willing to give an estimate for, which here depends on how many chemotypes it holds.</dd></div>
+    <div id="g-parent"><dt>Parent compound</dt><dd>The ChEMBL identifier for a structure with salts and counter-ions stripped, used to tell distinct compounds apart.</dd></div>
+  </dl>
+</section>
+
+<footer>
+  Ligand · Plan 04 · revision 1 · how many chemistries does Ligand know. Similarity computed from the committed activity ledger at <code>8a2368a</code> over all 1,431 pairs; no query was run and no system was re-run.
+</footer>
+
+</div>
+</div>
+
+<script>
+// Highlight the contents entry for the section currently in view.
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  var targets = Object.keys(byId).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+  var visible = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    var current = targets.filter(function (t) { return visible[t.id]; }).pop();
+    if (!current) return;
+    links.forEach(function (a) { a.classList.remove('active'); });
+    byId[current.id].classList.add('active');
+  }, { rootMargin: '0px 0px -65% 0px' });
+  targets.forEach(function (t) { io.observe(t); });
+})();
+</script>
+</body>
+</html>
