@@ -244,8 +244,8 @@ section li a, td a { overflow-wrap: anywhere; }
 <div class="shell">
 <nav class="toc" aria-label="Contents">
   <div class="eyebrow">Contents</div>
-  <ol><li><a href="#overview">Overview</a></li><li><a href="#reading">How to read this plan</a></li><li><a href="#progress">Where this step sits</a></li><li><a href="#system">System at a glance</a></li><li><a href="#flows">The four flows</a><ol><li><a href="#data-processing">Data processing</a></li><li><a href="#eda">Exploratory analysis</a></li><li><a href="#ai-modeling">ML and AI modeling</a></li><li><a href="#backend-frontend">Backend and frontend</a></li></ol></li><li><a href="#evidence">What the snapshot already holds</a></li><li><a href="#design">Writing down a limit</a></li><li><a href="#expect">What to expect</a></li><li><a href="#build">What gets built</a></li><li><a href="#tests">Checks and review</a></li><li><a href="#decisions">Decisions for you</a></li><li><a href="#boundaries">Not in this plan</a></li><li><a href="#glossary">Glossary</a></li></ol>
-  <span class="pill wait toc-status">Awaiting your approval</span>
+  <ol><li><a href="#overview">Overview</a></li><li><a href="#reading">How to read this plan</a></li><li><a href="#progress">Where this step sits</a></li><li><a href="#system">System at a glance</a></li><li><a href="#flows">The four flows</a><ol><li><a href="#data-processing">Data processing</a></li><li><a href="#eda">Exploratory analysis</a></li><li><a href="#ai-modeling">ML and AI modeling</a></li><li><a href="#backend-frontend">Backend and frontend</a></li></ol></li><li><a href="#evidence">What the snapshot already holds</a></li><li><a href="#design">Writing down a limit</a></li><li><a href="#expect">What to expect</a></li><li><a href="#build">What gets built</a></li><li><a href="#results">What it bought</a></li><li><a href="#tests">Checks and review</a></li><li><a href="#decisions">Decisions for you</a></li><li><a href="#boundaries">Not in this plan</a></li><li><a href="#glossary">Glossary</a></li></ol>
+  <span class="pill approved toc-status">Built and measured</span>
 </nav>
 
 <div class="page">
@@ -254,7 +254,7 @@ section li a, td a { overflow-wrap: anywhere; }
   <div class="eyebrow">Project 02 · Ligand · Molecular research workbench · Plan 03</div>
   <h1>Learning what inactive looks like</h1>
   <p class="lede">Plan 02 ended with one measured blind spot: the cohort contains no compound that failed, so nothing Ligand builds can recognise failure. Decision D9 proposed fixing that with a new source review. Checking the frozen snapshot first shows most of that review is unnecessary, and that the real work is a change to what counts as a measurement.</p>
-  <div class="meta"><span class="pill wait">Awaiting your approval</span><span>Revision 1 · 13 Nov 2026</span><span>M2 · Censored labels</span></div>
+  <div class="meta"><span class="pill approved">Built and measured</span><span>Revision 2 · 13 Nov 2026</span><span>M2 · Censored labels</span></div>
 </header>
 
 <section id="reading">
@@ -620,6 +620,72 @@ protocol: 3 rows, <b>2 compounds</b>
   </div>
 </section>
 
+<section id="results">
+  <div class="section-head">
+    <div class="eyebrow">13 November 2026 · Built</div>
+    <h2>What it bought</h2>
+    <p class="prose">The rule changed, the six limits went through the same source review as every other row, and every report was regenerated rather than edited. Three of the four expectations written above held. The one that failed is the interesting one.</p>
+  </div>
+
+  <h3 style="margin:8px 0 0">The source review admitted five, not six</h3>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Source review of the seven censored rows">
+    <table>
+      <thead><tr><th>Row</th><th>Paper</th><th>Compound</th><th>Reported</th><th>Outcome</th></tr></thead>
+      <tbody>
+        <tr><td class="tag">18039998</td><td>Tomassi</td><td>31b</td><td class="num">&gt; 10,000 nM</td><td>Trains</td></tr>
+        <tr><td class="tag">18040000</td><td>Tomassi</td><td>30b</td><td class="num">&gt; 10,000 nM</td><td>Trains</td></tr>
+        <tr><td class="tag">18040001</td><td>Tomassi</td><td>30a</td><td class="num">&gt; 10,000 nM</td><td>Trains</td></tr>
+        <tr><td class="tag">18189782</td><td>Engel</td><td>1j</td><td class="num">&gt; 10 µM</td><td>Trains</td></tr>
+        <tr><td class="tag">18189784</td><td>Engel</td><td>1l</td><td class="num">&gt; 10 µM</td><td>Trains</td></tr>
+        <tr><td class="tag">18189780</td><td>Engel</td><td>—</td><td class="num">&gt; 10,000 nM</td><td><b>Held.</b> The 3-fluorophenyl propionamide is not among the 48 rows of the authors' table, though its 4-fluoro and trifluoromethyl analogues are.</td></tr>
+        <tr><td class="tag">18039983</td><td>Tomassi</td><td>6l</td><td class="num">&lt; 1 nM</td><td>Recorded, never trained: a result below the assay's floor is not a failure.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose">So the cohort went from 43 exact values to <b>48</b>: the same 43 plus five measured failures. Engel reports in micromolar, so its “&gt; 10 µM” is the same bound ChEMBL stores as 10,000 nM.</p>
+
+  <h3 style="margin:8px 0 0">One rule gained a word, the other could not</h3>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Effect on each baseline">
+    <table>
+      <thead><tr><th>Baseline</th><th>Series benchmark, pooled MAE</th><th>On the six failures</th></tr></thead>
+      <tbody>
+        <tr><td class="tag">Training median</td><td class="num">1.400 → <b>1.400</b></td><td>0 agree, 6 contradict</td></tr>
+        <tr><td class="tag">Nearest neighbor</td><td class="num">1.801 → 1.738 (47 scored)</td><td>0 agree, 7 contradict</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose">The median is unchanged <em>to the digit</em>, as decision D13 said it would be: it averages exact values only, and one number cannot be both a potency and a limit. The neighbor's figure moved only because one test compound's closest analogue became a failure, which removes it from the mean rather than changing it. On the development benchmark the new vocabulary fired once and was wrong.</p>
+
+  <div class="basics">
+    <div class="label">In plain terms · a change that improves a number without improving anything</div>
+    <p>Watch the neighbor's pooled error fall from 1.801 to 1.738 and it looks like progress. It is not. The compound that left the average did not get predicted better; it stopped being scored, because the rule now answers it with a limit instead of a number. Averages shrink when you take hard cases out of them.</p>
+    <p>This is why the report counts scored pairs beside the mean, and why agreements and contradictions are reported separately rather than folded in.</p>
+  </div>
+
+  <h3 style="margin:8px 0 0">The expectation that failed: reach</h3>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="How often a failure is the nearest analogue">
+    <table>
+      <thead><tr><th>Query set</th><th>Compounds</th><th>Nearest analogue changed</th><th>Nearest is a failure</th></tr></thead>
+      <tbody>
+        <tr><td class="tag">Training, leave-one-out</td><td class="num">43</td><td class="num">2</td><td class="num">2</td></tr>
+        <tr><td class="tag">Quinoxaline series</td><td class="num">13</td><td class="num">12</td><td class="num"><b>12</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose">This plan predicted the five failures would be nearest to almost nothing. That held inside the cohort and failed completely outside it. Every training compound already has a relative at about 0.83 Tanimoto, so five distant additions change nothing. The quinoxalines have no relative at all: their nearest analogue sits near 0.2 before and after. <b>At that distance the ranking is close to arbitrary</b>, and five new compounds were enough to flip twelve of thirteen.</p>
+  <p class="prose">Reach turned out not to be a property of the failures. It is a symptom of having nothing similar to compare against.</p>
+
+  <details class="card">
+    <summary>Try it · The bound contradictions went from 7 of 7 to 0 of 7. Why is that not a win?</summary>
+    <p>On the disclosed rerun of the quinoxaline series, the nearest-neighbor rule agrees with all seven bounds it used to contradict. It also now calls five of the six measurable compounds inactive, including one measured at 25 nM and one at 101 nM.</p>
+    <p>The rule did not learn where the weak compounds are. It has one guess to give, that guess moved to the weak end, and half the series happens to be weak. A system judged only on bound contradictions would record this as a fix.</p>
+  </details>
+
+  <h3 style="margin:8px 0 0">What the gate did with it</h3>
+  <p class="prose">Gate A's threshold is unchanged at 0.70, and at that level the gate would answer 46 of the 48 training compounds. It declines all thirteen quinoxalines exactly as before, because 0.2 is nowhere near 0.70, so none of the neighbor rule's new confidence reaches a shortlist. Gate B stopped claiming the weak end is unmeasured and now states that five failures are all the evidence there is, which is too little to tell weak from inactive.</p>
+  <p class="prose note">Writing the floor cost one caught bug: the first run set it to pIC50 5.00, the failures' own bound, which would have recorded “weaker than 10 µM” as “exactly 10 µM”. The floor is the weakest exact value, 5.03, and a test now pins it above the bound.</p>
+</section>
+
 <section id="tests">
   <div class="section-head">
     <div class="eyebrow">Implementation review</div>
@@ -637,6 +703,7 @@ protocol: 3 rows, <b>2 compounds</b>
       <li>Confirm the gate still declines what it declined before, or explain precisely why its behaviour moved.</li>
       <li>Rebuild twice and confirm the reports and ledgers reproduce byte for byte, as the audit, benchmark, holdout and gate already do.</li>
     </ol>
+    <p class="note">All of these ran. <code>tests/test_censored.py</code> adds 12 checks covering the comparison rule, the cohort's shape and the three places a bound could leak into an average; the suite is 31 tests and passes, skipping to the 5 audit tests under the plain environment. Two gate tests and one audit test had to change, each because this plan changed the behaviour they pinned. Every report regenerates byte for byte on a second run, the figures that moved are accounted for in the cohort comparison, and the two pages this superseded carry dated notes.</p>
   </div>
   <div class="basics">
     <div class="label">In plain terms · the test that matters most</div>
@@ -653,17 +720,20 @@ protocol: 3 rows, <b>2 compounds</b>
     <div class="decision settled"><span class="k">D9</span><div class="q">Narrowed by this plan · Should we add measured inactive compounds?</div>
       <p class="rec">Yes, and the first six need no new sources. Plan 02 recommended a fresh assay and publication review; the snapshot already holds six failures under the reviewed protocol, excluded only by the exact-value rule. The literature search D9 described is still the way to get more, and it moves to D15.</p>
     </div>
-    <div class="decision"><span class="k">D12</span><div class="q">Open · How should a censored label be stored?</div>
-      <p class="rec">Recommendation: keep the relation beside the value everywhere and never impute a point value, even though that means touching the label type in the benchmark and holdout scripts. Storing <code>5.0</code> for “weaker than 10 µM” is the one change that would let a limit contaminate an average silently, and it would flatter exactly the compounds we most want to catch.</p>
+    <div class="decision settled"><span class="k">D12</span><div class="q">Settled · How should a censored label be stored?</div>
+      <p class="rec">Relation beside value, everywhere, never <a class="term" href="#g-impute">imputed</a>. It earned its keep immediately: the first calibration run set Gate B's floor to pIC50 5.00 by taking the failures' bound as a measurement, which is exactly the contamination this decision forbids. The floor is the weakest exact value, 5.03, and a test now pins it strictly above the bound.</p>
     </div>
-    <div class="decision"><span class="k">D13</span><div class="q">Open · Should the median baseline be able to predict a failure?</div>
-      <p class="rec">Recommendation: no. Giving it a rule for when to answer “inactive” would make it a different and more elaborate baseline, and the comparison with the neighbor rule would stop being like for like. The honest result is to report that one rule can express a failure and the other structurally cannot.</p>
+    <div class="decision settled"><span class="k">D13</span><div class="q">Settled · Should the median baseline be able to predict a failure?</div>
+      <p class="rec">No, and the run shows why the asymmetry is worth reporting rather than engineering away. The median is unchanged to the digit on every set. The neighbor rule gained the vocabulary and immediately over-applied it, calling five of six measurable quinoxalines inactive. Expressive range is not skill.</p>
     </div>
-    <div class="decision"><span class="k">D14</span><div class="q">Open · May the enlarged cohort be run against the quinoxalines?</div>
-      <p class="rec">Recommendation: yes, once, and labelled a disclosed second look rather than a held-out result. D10 froze that series and it has now been used, so a number from it measures a system partly shaped by having seen it. The project has twice answered this by writing a fresh series, and that remains the only clean test.</p>
+    <div class="decision settled"><span class="k">D14</span><div class="q">Followed · May the enlarged cohort be run against the quinoxalines?</div>
+      <p class="rec">Run once and labelled. The holdout report now carries both runs: the frozen result of 12 November and the disclosed second look, with a banner saying which is which. No threshold or rule was changed after seeing it.</p>
     </div>
-    <div class="decision"><span class="k">D15</span><div class="q">Open · Do we pursue the thirteen held upper limits?</div>
-      <p class="rec">Recommendation: not in this plan, and only if the <a class="term" href="#g-reach">reach</a> number comes back near zero. They need a reaction-time and units review before they are comparable, which is a source review of the kind D9 first described. Deciding after we have measured the reach means spending that effort against a known gap rather than a guess.</p>
+    <div class="decision settled"><span class="k">D15</span><div class="q">Answered by the run · Do we pursue the thirteen held upper limits?</div>
+      <p class="rec">No. The test was whether <a class="term" href="#g-reach">reach</a> came back near zero, and it did not, but not for a reason more failures would fix: twelve of thirteen, only because nothing in the cohort resembles a quinoxaline at all. Thirteen more failures from a single assay, needing a reaction-time and units review first, would not change that.</p>
+    </div>
+    <div class="decision"><span class="k">D16</span><div class="q">Open · Is the next source review about failures, or about coverage?</div>
+      <p class="rec">Recommendation: coverage. The binding constraint this run exposed is that a new chemical series has no close analogue in the cohort, which is what makes the nearest-neighbor rule unstable and the gate silent. More compounds from the same two papers do not help; compounds from more series would. That is larger source work than D9 described, and it is the one thing that would let Ligand answer anything about unfamiliar chemistry.</p>
     </div>
   </div>
   <p class="prose"><a href="plan-02-abstention.html">Plan 02</a> · <a href="plan-01-scope-audit.html">Plan 01</a> · <a href="../research-brief.md">Research brief</a> · <a href="../../reports/egfr-coverage.md">Coverage report</a></p>
@@ -696,7 +766,7 @@ protocol: 3 rows, <b>2 compounds</b>
 </section>
 
 <footer>
-  Ligand · Plan 03 · revision 1 · learning what inactive looks like. Counts computed from the committed activity ledger at <code>46062a6</code>; no query was run and no system was re-run.
+  Ligand · Plan 03 · revision 2 · learning what inactive looks like. Counts computed from the committed activity ledger at <code>46062a6</code>. The build added no data: the six limits were already in the frozen snapshot, and five of them survived the source review.
 </footer>
 
 </div>

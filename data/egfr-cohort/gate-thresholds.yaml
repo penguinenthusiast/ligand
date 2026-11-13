@@ -1,35 +1,45 @@
-# Frozen thresholds for Ligand's coverage gate (Plan 02).
+# Frozen thresholds for Ligand's coverage gate (Plan 02, refrozen under Plan 03).
 #
-# Written from reports/egfr-gate-calibration.md, which reads the 43 training analogues and nothing
-# else. Frozen before the gate was applied to any test compound. `apply` reads this file and never
+# Written from reports/egfr-gate-calibration.md, which reads the training cohort and nothing else.
+# Frozen before the gate was applied to any test compound. `apply` reads this file and never
 # refits; changing a number here is a reviewable edit with a date and a reason, not a quiet one.
+#
+# Refrozen 2026-11-13: the cohort now carries five compounds measured as inactive (Plan 03), so the
+# activity ledger's checksum changed and Gate B's wording had to stop claiming the weak end is
+# unmeasured. Gate A's threshold is unchanged.
 schema_version: 1
 frozen_on: 2026-11-13
 
 fitted_from:
-  cohort: 43 training analogues with publication provenance
-  ledger_sha256: 5cbfceb6535d6daddfed9b1e889d0673017dce51e64a561bfa2ddc4e2a828ffc
+  cohort: 48 training analogues with publication provenance (43 exact values, 5 measured limits)
+  ledger_sha256: ccfb22cf5fd41ac857759c741e8d047248216cb4a2d809549ed2212cba09c2d0
   method: leave-one-out, Morgan radius 2 at 2048 bits, Tanimoto, nearest measured analogue
   rule: >-
     Pre-registered in Plan 02: the lowest candidate on the 0.20 to 0.95 grid with at least 10
     compounds above it and a nearest-neighbor mean absolute error of at most 1.0 pIC50. Amended
     during calibration, on training data alone, to skip candidates below the lowest similarity
     leave-one-out actually produced; see the calibration report. The amendment changes no decision
-    on the held quinoxaline series.
+    on the held quinoxaline series. Only pairs of exact values carry an error, so the curve is
+    fitted on the 41 leave-one-out rows that produced one.
   observed_similarity_range: [0.655, 0.893]
 
 gate_a:
-  # 41 of 43 leave-one-out compounds sit at or above 0.70, with a mean absolute error of 0.640
-  # pIC50 against 0.646 for the whole cohort. This is the edge of the evidence, not an optimum:
-  # inside the range the cohort covers, error does not fall as similarity rises. Below 0.655 the
-  # cohort says nothing at all, so a compound without an analogue this close gets no number.
+  # 39 of the 41 scored leave-one-out compounds sit at or above 0.70, with a mean absolute error of
+  # 0.670 pIC50 against 0.675 for the whole cohort. This is the edge of the evidence, not an
+  # optimum: inside the range the cohort covers, error does not fall as similarity rises. Below
+  # 0.655 the cohort says nothing at all, so a compound without an analogue this close gets no
+  # number. Unchanged by the five added limits.
   analogue_similarity: 0.70
   decline_reason: no_close_analogue
 
 gate_b:
-  # The cohort spans 0.35 nM to 9,272 nM and contains no compound measured as inactive, so Ligand
-  # cannot tell a weak compound from an inactive one at the bottom of that range. An estimate at or
-  # below the weakest measurement is reported as being at or below the measured range. No fitting.
+  # The cohort's 43 exact values span 0.35 nM to 9,272 nM. Beneath them sit five compounds measured
+  # as inactive up to 10 uM, which is all the evidence there is about the weak end: too little to
+  # tell a weak compound from an inactive one. An estimate at or below the weakest exact value, and
+  # any prediction that is itself a limit, is reported as being at or below the measured range
+  # rather than as a figure. No fitting.
   measured_floor_pic50: 5.03282658
   measured_ceiling_pic50: 9.45593196
+  measured_failures: 5
+  failure_bound_pic50: 5.0
   decline_reason: below_measured_range

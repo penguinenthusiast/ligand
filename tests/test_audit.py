@@ -14,8 +14,15 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(len(rows), 64)
         by_id = {row["activity_id"]: row for row in rows}
         self.assertEqual(by_id[18039980]["disposition"], "include")
-        self.assertEqual(by_id[18039983]["disposition"], "exclude")
+        # 18039983 reports "< 1 nM". Since Plan 03 that is a measured limit in its own class,
+        # because the relation was the only check it failed.
+        self.assertEqual(by_id[18039983]["disposition"], "include_limit")
         self.assertIn("non_exact_relation", by_id[18039983]["reasons"])
+        # A limit from an assay that is out of scope stays excluded: 17669017 is a CDK2 cyclin
+        # complex and 18114697 ran a different protocol.
+        for activity_id in (17669017, 18114697):
+            self.assertEqual(by_id[activity_id]["disposition"], "exclude")
+            self.assertIn("non_exact_relation", by_id[activity_id]["reasons"])
         for activity_id in (6230435, 6230436):
             self.assertEqual(by_id[activity_id]["disposition"], "needs_review")
             self.assertIn(
@@ -45,6 +52,29 @@ class AuditTests(unittest.TestCase):
         )
         self.assertEqual(disposition, "needs_review")
         self.assertIn("potential_duplicate", reasons)
+
+    def test_a_censored_row_is_kept_only_when_nothing_else_failed(self):
+        _, payloads = read_snapshot(PILOT)
+        good = payloads["activity-4009506"]["activities"][0]
+        assay = payloads["egfr-pilot-assays"]["assays"][0]
+        review = AssayReview("include", "reference_protocol", "Reviewed assay")
+        for relation in (">", "<"):
+            with self.subTest(relation=relation):
+                disposition, reasons = classify(
+                    {**good, "standard_relation": relation}, assay, review
+                )
+                self.assertEqual(disposition, "include_limit")
+                self.assertIn("non_exact_relation", reasons)
+        censored = {**good, "standard_relation": ">"}
+        # A second failed check, a possible repeat citation, or an assay that is not in scope each
+        # send the same row back to the exclusions.
+        for activity, assay_review in (
+            ({**censored, "standard_units": "uM"}, review),
+            ({**censored, "potential_duplicate": 1}, review),
+            (censored, AssayReview("exclude", "different_protocol", "Out of scope")),
+        ):
+            disposition, _ = classify(activity, assay, assay_review)
+            self.assertEqual(disposition, "exclude")
 
     def test_duplicate_activity_ids_must_agree(self):
         row = {"activity_id": 1, "standard_value": "10"}

@@ -62,6 +62,16 @@ The gate decides whether a compound gets a potency estimate at all. `calibrate` 
 
 `apply` exits non-zero when a baseline answers all or none of the held series. That is the pre-registered degeneracy check, not a crash: a gate that never speaks cannot contradict a bound, so the result earns no credit. On the quinoxalines it declines all 13, removing the seven bound contradictions and giving no coverage, while answering 41 of 43 training compounds at the same threshold. [Calibration](reports/egfr-gate-calibration.md) · [Gate report](reports/egfr-gate.md) · [Decisions](reports/egfr-gate-decisions.csv)
 
+## Measured failures
+
+```sh
+uv run --python 3.12 --script scripts/egfr_censored.py
+```
+
+Since [Plan 03](docs/plans/plan-03-censored-labels.html) the audit keeps censored measurements instead of discarding them. Seven rows in the frozen snapshot report a limit and pass every other check; the source review traced five failures into the training cohort, which now holds 43 exact values and 5 compounds measured as inactive up to 10 µM. A label carries its relation everywhere and never enters a mean: against a bound a prediction can only agree or contradict.
+
+This script compares the cohort before and after and measures reach, the only route by which a failure changes a prediction. Inside the cohort the five failures are nearest for 2 of 43 compounds; on the quinoxaline series they are nearest for 12 of 13, because nothing there has a close analogue either way. [Cohort comparison](reports/egfr-censored-cohort.md) · [Per-compound reach](reports/egfr-censored-reach.csv)
+
 ## Tests
 
 ```sh
@@ -69,4 +79,4 @@ uv run --offline python -m unittest discover -s tests
 uv run --python 3.12 --with rdkit==2026.9.1 --with pyyaml==6.0.3 python -m unittest discover -s tests
 ```
 
-The first command runs the audit tests; the gate tests skip, because the gate pins its dependencies in its own script header. The second runs all of them.
+The first command runs the audit tests; the gate and censored-label tests skip, because those scripts pin their dependencies in their own headers. The second runs all 31.

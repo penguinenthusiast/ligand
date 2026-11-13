@@ -16,11 +16,11 @@ These counts cover the full activity queries before assay, protein form, quality
 
 Assays were selected to probe comparability and failure cases. The snapshot keeps the first eight activity rows per selected assay by activity ID, or all rows if fewer. Sample counts describe these pages only.
 
-| Target | Assays | Documents | Rows | Reported structures | Include | Exclude | Needs review |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| EGFR | 4 | 4 | 25 | 25 | 7 | 10 | 8 |
-| BRAF | 4 | 4 | 12 | 12 | 0 | 1 | 11 |
-| CDK2 | 6 | 5 | 27 | 25 | 0 | 19 | 8 |
+| Target | Assays | Documents | Rows | Reported structures | Include | Limits | Exclude | Needs review |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| EGFR | 4 | 4 | 25 | 25 | 7 | 1 | 9 | 8 |
+| BRAF | 4 | 4 | 12 | 12 | 0 | 0 | 1 | 11 |
+| CDK2 | 6 | 5 | 27 | 25 | 0 | 0 | 19 | 8 |
 
 Reported structure counts use distinct source SMILES strings. Chemical identity and scaffold coverage are separate checks for the next stage.
 

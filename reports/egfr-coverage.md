@@ -6,6 +6,18 @@ The three description searches returned **503 distinct assays**. The audit revie
 
 **54 eligible measurements** represent **54 ChEMBL parent compounds** and **54 distinct reported SMILES** from **3 publications**.
 
+A further **7 measurements** report a limit rather than a value and passed every other check (Plan 03). They are counted separately because a bound cannot be averaged with exact values, and they are listed below.
+
+| Activity | Assay | Result | Parent compound |
+| --- | --- | ---: | --- |
+| 18039983 | [CHEMBL4009506](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4009506) | < 1 nM | CHEMBL4068763 |
+| 18039998 | [CHEMBL4009506](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4009506) | > 10,000 nM | CHEMBL4065517 |
+| 18040000 | [CHEMBL4009506](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4009506) | > 10,000 nM | CHEMBL4069284 |
+| 18040001 | [CHEMBL4009506](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4009506) | > 10,000 nM | CHEMBL4090330 |
+| 18189780 | [CHEMBL4041412](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4041412) | > 10,000 nM | CHEMBL4084214 |
+| 18189782 | [CHEMBL4041412](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4041412) | > 10,000 nM | CHEMBL4103121 |
+| 18189784 | [CHEMBL4041412](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4041412) | > 10,000 nM | CHEMBL4083739 |
+
 | Chemistry group | Distinct parent compounds |
 | --- | ---: |
 | Indazole analogues | 15 |
@@ -15,21 +27,21 @@ The three description searches returned **503 distinct assays**. The audit revie
 
 The analogue groups follow the published series and a review of the structures. Reference controls form a separate row.
 
-| Assay | Source | Reviewed | Eligible | Excluded | Held for review |
-| --- | --- | ---: | ---: | ---: | ---: |
-| [CHEMBL4009506](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4009506) | [10.1021/acs.jmedchem.6b01626](https://doi.org/10.1021/acs.jmedchem.6b01626) | 22 | 16 | 5 | 1 |
-| [CHEMBL4013156](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4013156) | [10.1021/acs.jmedchem.7b00316](https://doi.org/10.1021/acs.jmedchem.7b00316) | 44 | 0 | 15 | 29 |
-| [CHEMBL4013166](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4013166) | [10.1021/acs.jmedchem.7b00316](https://doi.org/10.1021/acs.jmedchem.7b00316) | 8 | 0 | 8 | 0 |
-| [CHEMBL4041412](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4041412) | [10.1021/acs.jmedchem.7b00515](https://doi.org/10.1021/acs.jmedchem.7b00515) | 31 | 25 | 4 | 2 |
-| [CHEMBL4186280](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4186280) | [10.1021/acs.jmedchem.7b01310](https://doi.org/10.1021/acs.jmedchem.7b01310) | 3 | 0 | 3 | 0 |
-| [CHEMBL4670931](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4670931) | [10.1021/acs.jmedchem.0c00870](https://doi.org/10.1021/acs.jmedchem.0c00870) | 8 | 0 | 1 | 7 |
-| [CHEMBL4707737](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4707737) | [10.1016/j.ejmech.2019.111966](https://doi.org/10.1016/j.ejmech.2019.111966) | 20 | 0 | 20 | 0 |
-| [CHEMBL4707739](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4707739) | [10.1016/j.ejmech.2019.111966](https://doi.org/10.1016/j.ejmech.2019.111966) | 9 | 0 | 9 | 0 |
-| [CHEMBL5162303](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL5162303) | [10.1021/acs.jmedchem.1c00710](https://doi.org/10.1021/acs.jmedchem.1c00710) | 22 | 0 | 22 | 0 |
-| [CHEMBL5215199](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL5215199) | [10.1016/j.ejmech.2020.112995](https://doi.org/10.1016/j.ejmech.2020.112995) | 5 | 0 | 5 | 0 |
-| [CHEMBL5260455](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL5260455) | [10.1021/acsmedchemlett.2c00514](https://doi.org/10.1021/acsmedchemlett.2c00514) | 15 | 13 | 2 | 0 |
-| [CHEMBL5511074](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL5511074) | [10.1021/acs.jmedchem.4c00128](https://doi.org/10.1021/acs.jmedchem.4c00128) | 29 | 0 | 29 | 0 |
-| [CHEMBL5511075](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL5511075) | [10.1021/acs.jmedchem.4c00128](https://doi.org/10.1021/acs.jmedchem.4c00128) | 29 | 0 | 29 | 0 |
+| Assay | Source | Reviewed | Eligible | Limits | Excluded | Held for review |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| [CHEMBL4009506](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4009506) | [10.1021/acs.jmedchem.6b01626](https://doi.org/10.1021/acs.jmedchem.6b01626) | 22 | 16 | 4 | 1 | 1 |
+| [CHEMBL4013156](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4013156) | [10.1021/acs.jmedchem.7b00316](https://doi.org/10.1021/acs.jmedchem.7b00316) | 44 | 0 | 0 | 15 | 29 |
+| [CHEMBL4013166](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4013166) | [10.1021/acs.jmedchem.7b00316](https://doi.org/10.1021/acs.jmedchem.7b00316) | 8 | 0 | 0 | 8 | 0 |
+| [CHEMBL4041412](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4041412) | [10.1021/acs.jmedchem.7b00515](https://doi.org/10.1021/acs.jmedchem.7b00515) | 31 | 25 | 3 | 1 | 2 |
+| [CHEMBL4186280](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4186280) | [10.1021/acs.jmedchem.7b01310](https://doi.org/10.1021/acs.jmedchem.7b01310) | 3 | 0 | 0 | 3 | 0 |
+| [CHEMBL4670931](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4670931) | [10.1021/acs.jmedchem.0c00870](https://doi.org/10.1021/acs.jmedchem.0c00870) | 8 | 0 | 0 | 1 | 7 |
+| [CHEMBL4707737](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4707737) | [10.1016/j.ejmech.2019.111966](https://doi.org/10.1016/j.ejmech.2019.111966) | 20 | 0 | 0 | 20 | 0 |
+| [CHEMBL4707739](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4707739) | [10.1016/j.ejmech.2019.111966](https://doi.org/10.1016/j.ejmech.2019.111966) | 9 | 0 | 0 | 9 | 0 |
+| [CHEMBL5162303](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL5162303) | [10.1021/acs.jmedchem.1c00710](https://doi.org/10.1021/acs.jmedchem.1c00710) | 22 | 0 | 0 | 22 | 0 |
+| [CHEMBL5215199](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL5215199) | [10.1016/j.ejmech.2020.112995](https://doi.org/10.1016/j.ejmech.2020.112995) | 5 | 0 | 0 | 5 | 0 |
+| [CHEMBL5260455](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL5260455) | [10.1021/acsmedchemlett.2c00514](https://doi.org/10.1021/acsmedchemlett.2c00514) | 15 | 13 | 0 | 2 | 0 |
+| [CHEMBL5511074](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL5511074) | [10.1021/acs.jmedchem.4c00128](https://doi.org/10.1021/acs.jmedchem.4c00128) | 29 | 0 | 0 | 29 | 0 |
+| [CHEMBL5511075](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL5511075) | [10.1021/acs.jmedchem.4c00128](https://doi.org/10.1021/acs.jmedchem.4c00128) | 29 | 0 | 0 | 29 | 0 |
 
 ## Review annotations
 

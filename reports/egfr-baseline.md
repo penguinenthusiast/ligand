@@ -20,12 +20,26 @@ canonical isomeric SMILES for duplicates. The settings are fixed across folds.
 Mean absolute error (MAE) is in pIC50 units. An absolute error of 1.0 corresponds
 to a tenfold difference in IC50 for an individual compound.
 
-| Held-out series | Train | Test | Median MAE | Neighbor MAE | Median Tanimoto |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Indazole analogues | 33 | 15 | 0.812 | 2.200 | 0.235 |
-| Pyrazolopyrimidine analogues | 25 | 23 | 1.562 | 1.665 | 0.170 |
-| Reversible aminopyrimidine analogues | 38 | 10 | 1.909 | 1.516 | 0.302 |
-| Pooled | — | 48 | 1.400 | 1.801 | 0.226 |
+A limit never enters a mean. Where the label or the prediction is a bound, the pair can
+only agree or contradict, and those counts are reported separately below.
+
+| Held-out series | Train | Test | Exact pairs | Median MAE | Neighbor MAE | Median Tanimoto |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Indazole analogues | 36 | 18 | 15 | 0.812 | 2.200 | 0.232 |
+| Pyrazolopyrimidine analogues | 28 | 26 | 23 | 1.562 | 1.665 | 0.172 |
+| Reversible aminopyrimidine analogues | 44 | 10 | 10 | 1.909 | 1.156 | 0.302 |
+| Pooled | — | 54 | 48 | 1.400 | 1.738 | 0.222 |
+
+### Measured failures
+
+Pairs where the label, the prediction or both is a limit. The median rule emits one
+number and so can never predict a failure; the nearest-neighbor rule predicts one
+whenever its closest measured analogue is itself a failure.
+
+| Baseline | Exact pairs | Agrees | Contradicts |
+| --- | ---: | ---: | ---: |
+| Training median | 48 | 0 | 6 |
+| Nearest neighbor | 47 | 0 | 7 |
 
 ### Largest nearest-neighbor miss per series
 
@@ -33,7 +47,7 @@ to a tenfold difference in IC50 for an individual compound.
 | --- | ---: | --- | ---: | ---: | ---: |
 | CHEMBL4074766 | 9272.0 | CHEMBL5289859 | 0.16 | 0.267 | 4.763 |
 | CHEMBL4094527 | 6900.0 | CHEMBL5287229 | 0.35 | 0.155 | 4.295 |
-| CHEMBL5289859 | 0.16 | CHEMBL4074766 | 9272.0 | 0.267 | 4.763 |
+| CHEMBL5284924 | 0.053 | CHEMBL4098444 | 9.3 | 0.297 | 2.244 |
 
 Each series also identifies its source publication in this dataset, so the results
 combine chemistry and study effects. Performance in an independent lab remains
@@ -41,4 +55,4 @@ untested.
 
 [Audit ledger](egfr-activity-ledger.csv) · [Per-compound predictions](egfr-baseline-predictions.csv) · [Benchmark script](../scripts/egfr_baseline.py)
 
-Input ledger SHA-256 `5cbfceb6535d6daddfed9b1e889d0673017dce51e64a561bfa2ddc4e2a828ffc`
+Input ledger SHA-256 `ccfb22cf5fd41ac857759c741e8d047248216cb4a2d809549ed2212cba09c2d0`

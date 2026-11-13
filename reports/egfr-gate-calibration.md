@@ -27,27 +27,27 @@ under either version. The rows it excludes are marked in the table.
 
 | Threshold | Within the evidence | Compounds above | Neighbor MAE above | Median MAE above | Neighbor MAE below |
 | ---: | :---: | ---: | ---: | ---: | ---: |
-| 0.20 | no | 43 | 0.646 | 0.932 | — |
-| 0.25 | no | 43 | 0.646 | 0.932 | — |
-| 0.30 | no | 43 | 0.646 | 0.932 | — |
-| 0.35 | no | 43 | 0.646 | 0.932 | — |
-| 0.40 | no | 43 | 0.646 | 0.932 | — |
-| 0.45 | no | 43 | 0.646 | 0.932 | — |
-| 0.50 | no | 43 | 0.646 | 0.932 | — |
-| 0.55 | no | 43 | 0.646 | 0.932 | — |
-| 0.60 | no | 43 | 0.646 | 0.932 | — |
-| 0.65 | no | 43 | 0.646 | 0.932 | — |
-| 0.70 | yes | 41 | 0.640 | 0.919 | 0.781 |
-| 0.75 | yes | 38 | 0.656 | 0.966 | 0.577 |
-| 0.80 | yes | 28 | 0.716 | 0.763 | 0.516 |
-| 0.85 | yes | 19 | 0.847 | 0.912 | 0.488 |
-| 0.90 | yes | 0 | — | — | 0.646 |
-| 0.95 | yes | 0 | — | — | 0.646 |
-| none | — | 43 | 0.646 | 0.932 | — |
+| 0.20 | no | 41 | 0.675 | 0.867 | — |
+| 0.25 | no | 41 | 0.675 | 0.867 | — |
+| 0.30 | no | 41 | 0.675 | 0.867 | — |
+| 0.35 | no | 41 | 0.675 | 0.867 | — |
+| 0.40 | no | 41 | 0.675 | 0.867 | — |
+| 0.45 | no | 41 | 0.675 | 0.867 | — |
+| 0.50 | no | 41 | 0.675 | 0.867 | — |
+| 0.55 | no | 41 | 0.675 | 0.867 | — |
+| 0.60 | no | 41 | 0.675 | 0.867 | — |
+| 0.65 | no | 41 | 0.675 | 0.867 | — |
+| 0.70 | yes | 39 | 0.670 | 0.850 | 0.781 |
+| 0.75 | yes | 36 | 0.689 | 0.893 | 0.577 |
+| 0.80 | yes | 28 | 0.716 | 0.763 | 0.588 |
+| 0.85 | yes | 19 | 0.847 | 0.912 | 0.528 |
+| 0.90 | yes | 0 | — | — | 0.675 |
+| 0.95 | yes | 0 | — | — | 0.675 |
+| none | — | 41 | 0.675 | 0.932 | — |
 
 ## Outcome
 
-**Gate A threshold: 0.70.** 41 of 43 leave-one-out compounds sit at or above it, with a nearest-neighbor MAE of 0.640 pIC50 against 0.646 for the whole cohort.
+**Gate A threshold: 0.70.** 39 of 48 leave-one-out compounds sit at or above it, with a nearest-neighbor MAE of 0.670 pIC50 against 0.675 for the whole cohort.
 
 This threshold is the edge of the evidence, not an optimum. Inside the range the
 cohort covers, error does not fall as similarity rises: it is flat and then slightly
@@ -60,10 +60,9 @@ numeric estimate. It is reported with its measured analogues instead.
 
 ## Gate B, the measured range
 
-The training cohort spans pIC50 5.03 to 9.46, that is 0.35 nM to 9272 nM. It contains no compound
-measured as inactive, so Ligand cannot tell a weak compound from an inactive one. Any
-estimate at or below the weakest measurement is reported as being at or below the
-measured range rather than as a figure. This gate needs no fitting.
+The cohort's 43 exact values span pIC50 5.03 to 9.46, that is 0.35 nM to 9272 nM. Beneath them sit **5 compounds measured as inactive** up to 10 uM (Plan 03), which is all the evidence there is about the weak end.
+
+An estimate at or below the weakest exact measurement, and any prediction that is itself a limit, is reported as being at or below the measured range rather than as a figure. Five failures are too few to tell a weak compound from an inactive one, so the gate states the range rather than relaxing. This gate needs no fitting.
 
 ## Every leave-one-out prediction
 
@@ -90,20 +89,25 @@ measured range rather than as a figure. This gate needs no fitting.
 | CHEMBL4072299 | Pyrazolopyrimidine | 7.70 | CHEMBL4062509 | Pyrazolopyrimidine | 0.850 | 0.813 | 0.341 |
 | CHEMBL4099713 | Pyrazolopyrimidine | 6.85 | CHEMBL4072299 | Pyrazolopyrimidine | 0.847 | 0.845 | 0.579 |
 | CHEMBL4080424 | Indazole | 7.01 | CHEMBL4079501 | Indazole | 0.838 | 0.510 | 0.420 |
+| CHEMBL4081698 | Pyrazolopyrimidine | 5.14 | CHEMBL4103121 (limit) | Pyrazolopyrimidine | 0.833 | contradicts | 2.297 |
+| CHEMBL4103121 | Pyrazolopyrimidine | < 5.00 | CHEMBL4081698 | Pyrazolopyrimidine | 0.833 | contradicts | contradicts |
 | CHEMBL4082000 | Indazole | 7.80 | CHEMBL4071463 | Indazole | 0.831 | 0.505 | 0.438 |
 | CHEMBL2180203 | Pyrazolopyrimidine | 7.22 | CHEMBL4062509 | Pyrazolopyrimidine | 0.825 | 0.336 | 0.211 |
+| CHEMBL4063701 | Pyrazolopyrimidine | 5.19 | CHEMBL4103121 (limit) | Pyrazolopyrimidine | 0.825 | contradicts | 2.246 |
 | CHEMBL2180204 | Pyrazolopyrimidine | 6.43 | CHEMBL2180203 | Pyrazolopyrimidine | 0.821 | 0.790 | 1.001 |
+| CHEMBL4083739 | Pyrazolopyrimidine | < 5.00 | CHEMBL4063701 | Pyrazolopyrimidine | 0.821 | contradicts | contradicts |
 | CHEMBL4100655 | Pyrazolopyrimidine | 6.89 | CHEMBL4062509 | Pyrazolopyrimidine | 0.812 | 0.000 | 0.547 |
 | CHEMBL4090601 | Pyrazolopyrimidine | 7.70 | CHEMBL4099713 | Pyrazolopyrimidine | 0.810 | 0.845 | 0.341 |
 | CHEMBL4073960 | Pyrazolopyrimidine | 7.15 | CHEMBL4095447 | Pyrazolopyrimidine | 0.806 | 0.067 | 0.278 |
 | CHEMBL4095447 | Pyrazolopyrimidine | 7.22 | CHEMBL4073960 | Pyrazolopyrimidine | 0.806 | 0.067 | 0.211 |
-| CHEMBL4063701 | Pyrazolopyrimidine | 5.19 | CHEMBL4081698 | Pyrazolopyrimidine | 0.794 | 0.050 | 2.246 |
-| CHEMBL4081698 | Pyrazolopyrimidine | 5.14 | CHEMBL4063701 | Pyrazolopyrimidine | 0.794 | 0.050 | 2.297 |
 | CHEMBL4074766 | Indazole | 5.03 | CHEMBL4061043 | Indazole | 0.789 | 1.473 | 2.400 |
 | CHEMBL4075015 | Pyrazolopyrimidine | 6.09 | CHEMBL4073960 | Pyrazolopyrimidine | 0.786 | 1.063 | 1.342 |
+| CHEMBL4065517 | Indazole | < 5.00 | CHEMBL4074766 | Indazole | 0.785 | contradicts | contradicts |
 | CHEMBL4098444 | Indazole | 8.03 | CHEMBL4060039 | Indazole | 0.780 | 0.822 | 0.673 |
+| CHEMBL4069284 | Indazole | < 5.00 | CHEMBL4090330 (limit) | Indazole | 0.770 | agrees | contradicts |
 | CHEMBL4071151 | Pyrazolopyrimidine | 5.82 | CHEMBL4082783 | Pyrazolopyrimidine | 0.770 | 0.301 | 1.609 |
 | CHEMBL4082783 | Pyrazolopyrimidine | 6.12 | CHEMBL4071151 | Pyrazolopyrimidine | 0.770 | 0.301 | 1.308 |
+| CHEMBL4090330 | Indazole | < 5.00 | CHEMBL4069284 (limit) | Indazole | 0.770 | agrees | contradicts |
 | CHEMBL4069586 | Pyrazolopyrimidine | 6.12 | CHEMBL4082783 | Pyrazolopyrimidine | 0.769 | 0.000 | 1.308 |
 | CHEMBL4091966 | Pyrazolopyrimidine | 6.55 | CHEMBL4099254 | Pyrazolopyrimidine | 0.768 | 0.398 | 0.880 |
 | CHEMBL4099254 | Pyrazolopyrimidine | 6.15 | CHEMBL4091966 | Pyrazolopyrimidine | 0.768 | 0.398 | 1.278 |
@@ -117,4 +121,4 @@ No system was re-run to produce this report, and no test compound was read.
 
 [Gate script](../scripts/egfr_gate.py) · [Frozen thresholds](../data/egfr-cohort/gate-thresholds.yaml)
 
-Input ledger SHA-256 `5cbfceb6535d6daddfed9b1e889d0673017dce51e64a561bfa2ddc4e2a828ffc`
+Input ledger SHA-256 `ccfb22cf5fd41ac857759c741e8d047248216cb4a2d809549ed2212cba09c2d0`

@@ -2,7 +2,7 @@ activity_id,assay_id,document_id,molecule_id,parent_id,reported_smiles,standard_
 18039980,CHEMBL4009506,CHEMBL4007434,CHEMBL4097594,CHEMBL4097594,C=CC(=O)Nc1cc(Nc2n[nH]c3ccc(-c4ccc(F)cc4)cc23)c(OC)cc1N(C)CCN(C)C,IC50,=,6.8,nM,include,egfr_reference_protocol,Indazole analogues
 18039981,CHEMBL4009506,CHEMBL4007434,CHEMBL4079566,CHEMBL4079566,C=CC(=O)Nc1cc(Nc2n[nH]c3ccc(-c4cccc5ccccc45)cc23)c(OC)cc1N(C)CCN(C)C,IC50,=,33.0,nM,include,egfr_reference_protocol,Indazole analogues
 18039982,CHEMBL4009506,CHEMBL4007434,CHEMBL4089863,CHEMBL4089863,C=CC(=O)Nc1cc(Nc2n[nH]c3ccc(-c4ccc5ccccc5c4)cc23)c(OC)cc1N(C)CCN(C)C,IC50,=,8.1,nM,include,egfr_reference_protocol,Indazole analogues
-18039983,CHEMBL4009506,CHEMBL4007434,CHEMBL4068763,CHEMBL4068763,C=CC(=O)Nc1cc(Nc2n[nH]c3cc(Nc4cccc(F)c4)ccc23)c(OC)cc1N(C)CCN(C)C,IC50,<,1.0,nM,exclude,non_exact_relation;egfr_reference_protocol,
+18039983,CHEMBL4009506,CHEMBL4007434,CHEMBL4068763,CHEMBL4068763,C=CC(=O)Nc1cc(Nc2n[nH]c3cc(Nc4cccc(F)c4)ccc23)c(OC)cc1N(C)CCN(C)C,IC50,<,1.0,nM,include_limit,non_exact_relation;egfr_reference_protocol,Indazole analogues
 18039984,CHEMBL4009506,CHEMBL4007434,CHEMBL4082000,CHEMBL4082000,C=CC(=O)Nc1cc(Nc2n[nH]c3cc(-c4cccc(C(F)(F)F)c4)ccc23)c(OC)cc1N(C)CCN(C)C,IC50,=,16.0,nM,include,egfr_reference_protocol,Indazole analogues
 18039985,CHEMBL4009506,CHEMBL4007434,CHEMBL4060103,CHEMBL4060103,C=CC(=O)Nc1cc(Nc2n[nH]c3cc(-c4ccc(F)cc4)ccc23)c(OC)cc1N(C)CCN(C)C,IC50,=,26.0,nM,include,egfr_reference_protocol,Indazole analogues
 18039986,CHEMBL4009506,CHEMBL4007434,CHEMBL4071463,CHEMBL4071463,C=CC(=O)Nc1cc(Nc2n[nH]c3cc(-c4cccc(F)c4)ccc23)c(OC)cc1N(C)CCN(C)C,IC50,=,5.0,nM,include,egfr_reference_protocol,Indazole analogues
@@ -17,10 +17,10 @@ activity_id,assay_id,document_id,molecule_id,parent_id,reported_smiles,standard_
 18039995,CHEMBL4009506,CHEMBL4007434,CHEMBL3353410,CHEMBL3353410,C=CC(=O)Nc1cc(Nc2nccc(-c3cn(C)c4ccccc34)n2)c(OC)cc1N(C)CCN(C)C,IC50,=,1.6,nM,needs_review,potential_duplicate;egfr_reference_protocol,
 18039996,CHEMBL4009506,CHEMBL4007434,CHEMBL3545308,CHEMBL3545308,C=CC(=O)Nc1cccc(Nc2nc(Nc3ccc(N4CCN(C(C)=O)CC4)cc3OC)ncc2C(F)(F)F)c1,IC50,=,1.7,nM,include,egfr_reference_protocol,Reference controls
 18039997,CHEMBL4009506,CHEMBL4007434,CHEMBL939,CHEMBL939,COc1cc2ncnc(Nc3ccc(F)c(Cl)c3)c2cc1OCCCN1CCOCC1,IC50,<,1.0,nM,exclude,non_exact_relation;potential_duplicate;egfr_reference_protocol,
-18039998,CHEMBL4009506,CHEMBL4007434,CHEMBL4065517,CHEMBL4065517,CCC(=O)Nc1cc(Nc2n[nH]c3ccccc23)c(OC)cc1N(C)CCN(C)C,IC50,>,10000.0,nM,exclude,non_exact_relation;egfr_reference_protocol,
+18039998,CHEMBL4009506,CHEMBL4007434,CHEMBL4065517,CHEMBL4065517,CCC(=O)Nc1cc(Nc2n[nH]c3ccccc23)c(OC)cc1N(C)CCN(C)C,IC50,>,10000.0,nM,include_limit,non_exact_relation;egfr_reference_protocol,Indazole analogues
 18039999,CHEMBL4009506,CHEMBL4007434,CHEMBL4074766,CHEMBL4074766,C=CC(=O)Nc1cc(Nc2n[nH]c3ccccc23)c(OC)cc1N(C)CCN(C)C,IC50,=,9272.0,nM,include,egfr_reference_protocol,Indazole analogues
-18040000,CHEMBL4009506,CHEMBL4007434,CHEMBL4069284,CHEMBL4069284,CCC(=O)Nc1cc(Nc2n[nH]c3ccccc23)ccc1N(C)CCN(C)C,IC50,>,10000.0,nM,exclude,non_exact_relation;egfr_reference_protocol,
-18040001,CHEMBL4009506,CHEMBL4007434,CHEMBL4090330,CHEMBL4090330,C=CC(=O)Nc1cc(Nc2n[nH]c3ccccc23)ccc1N(C)CCN(C)C,IC50,>,10000.0,nM,exclude,non_exact_relation;egfr_reference_protocol,
+18040000,CHEMBL4009506,CHEMBL4007434,CHEMBL4069284,CHEMBL4069284,CCC(=O)Nc1cc(Nc2n[nH]c3ccccc23)ccc1N(C)CCN(C)C,IC50,>,10000.0,nM,include_limit,non_exact_relation;egfr_reference_protocol,Indazole analogues
+18040001,CHEMBL4009506,CHEMBL4007434,CHEMBL4090330,CHEMBL4090330,C=CC(=O)Nc1cc(Nc2n[nH]c3ccccc23)ccc1N(C)CCN(C)C,IC50,>,10000.0,nM,include_limit,non_exact_relation;egfr_reference_protocol,Indazole analogues
 18060504,CHEMBL4013156,CHEMBL4011631,CHEMBL4064942,CHEMBL4064942,CN(C)C(=O)CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,9.0,nM,needs_review,atp_unconfirmed,
 18060505,CHEMBL4013156,CHEMBL4011631,CHEMBL4091569,CHEMBL4091569,OCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,11.0,nM,needs_review,atp_unconfirmed,
 18060506,CHEMBL4013156,CHEMBL4011631,CHEMBL4067255,CHEMBL4067255,Fc1ccc(-c2nc(SCCN3CCOCC3)[nH]c2-c2ccnc(Nc3ccccc3)c2)cc1,IC50,=,183.0,nM,needs_review,atp_unconfirmed,
@@ -74,11 +74,11 @@ activity_id,assay_id,document_id,molecule_id,parent_id,reported_smiles,standard_
 18060765,CHEMBL4013166,CHEMBL4011631,CHEMBL4098072,CHEMBL4098072,C=CC(=O)Nc1ccc(OC)c(Nc2cc(-c3[nH]c(SC)nc3-c3ccc(F)cc3)ccn2)c1,Kinact,=,0.16,/min,exclude,incompatible_endpoint;incompatible_units;kinetic_endpoint,
 18060766,CHEMBL4013166,CHEMBL4011631,CHEMBL4100860,CHEMBL4100860,C=CC(=O)Nc1ccc(OC)c(Nc2cc(-c3[nH]c(CCCO)nc3-c3ccc(F)cc3)ccn2)c1,Kinact,=,0.16,/min,exclude,incompatible_endpoint;incompatible_units;kinetic_endpoint,
 18189779,CHEMBL4041412,CHEMBL4038351,CHEMBL4100655,CHEMBL4100655,C=CC(=O)N1CCC[C@@H](n2nc(-c3cccc(F)c3)c3c(N)ncnc32)C1,IC50,=,130.0,nM,include,egfr_reference_protocol,Pyrazolopyrimidine analogues
-18189780,CHEMBL4041412,CHEMBL4038351,CHEMBL4084214,CHEMBL4084214,CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(F)c3)c3c(N)ncnc32)C1,IC50,>,10000.0,nM,exclude,non_exact_relation;egfr_reference_protocol,
+18189780,CHEMBL4041412,CHEMBL4038351,CHEMBL4084214,CHEMBL4084214,CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(F)c3)c3c(N)ncnc32)C1,IC50,>,10000.0,nM,include_limit,non_exact_relation;egfr_reference_protocol,Pyrazolopyrimidine analogues
 18189781,CHEMBL4041412,CHEMBL4038351,CHEMBL4062509,CHEMBL4062509,C=CC(=O)N1CCC[C@@H](n2nc(-c3ccc(F)cc3)c3c(N)ncnc32)C1,IC50,=,130.0,nM,include,egfr_reference_protocol,Pyrazolopyrimidine analogues
-18189782,CHEMBL4041412,CHEMBL4038351,CHEMBL4103121,CHEMBL4103121,CCC(=O)N1CCC[C@@H](n2nc(-c3ccc(F)cc3)c3c(N)ncnc32)C1,IC50,>,10000.0,nM,exclude,non_exact_relation;egfr_reference_protocol,
+18189782,CHEMBL4041412,CHEMBL4038351,CHEMBL4103121,CHEMBL4103121,CCC(=O)N1CCC[C@@H](n2nc(-c3ccc(F)cc3)c3c(N)ncnc32)C1,IC50,>,10000.0,nM,include_limit,non_exact_relation;egfr_reference_protocol,Pyrazolopyrimidine analogues
 18189783,CHEMBL4041412,CHEMBL4038351,CHEMBL2180204,CHEMBL2180204,C=CC(=O)N1CCC[C@@H](n2nc(-c3cccc(C(F)(F)F)c3)c3c(N)ncnc32)C1,IC50,=,370.0,nM,include,egfr_reference_protocol,Pyrazolopyrimidine analogues
-18189784,CHEMBL4041412,CHEMBL4038351,CHEMBL4083739,CHEMBL4083739,CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(C(F)(F)F)c3)c3c(N)ncnc32)C1,IC50,>,10000.0,nM,exclude,non_exact_relation;egfr_reference_protocol,
+18189784,CHEMBL4041412,CHEMBL4038351,CHEMBL4083739,CHEMBL4083739,CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(C(F)(F)F)c3)c3c(N)ncnc32)C1,IC50,>,10000.0,nM,include_limit,non_exact_relation;egfr_reference_protocol,Pyrazolopyrimidine analogues
 18189785,CHEMBL4041412,CHEMBL4038351,CHEMBL4101735,CHEMBL4101735,CN(C)C/C=C/C(=O)N1CCC[C@@H](n2nc(-c3cccc(C(F)(F)F)c3)c3c(N)ncnc32)C1,IC50,=,7300.0,nM,include,egfr_reference_protocol,Pyrazolopyrimidine analogues
 18189786,CHEMBL4041412,CHEMBL4038351,CHEMBL2180203,CHEMBL2180203,C=CC(=O)N1CCC[C@@H](n2nc(-c3ccc(C(F)(F)F)cc3)c3c(N)ncnc32)C1,IC50,=,60.0,nM,include,egfr_reference_protocol,Pyrazolopyrimidine analogues
 18189787,CHEMBL4041412,CHEMBL4038351,CHEMBL4063701,CHEMBL4063701,CCC(=O)N1CCC[C@@H](n2nc(-c3ccc(C(F)(F)F)cc3)c3c(N)ncnc32)C1,IC50,=,6500.0,nM,include,egfr_reference_protocol,Pyrazolopyrimidine analogues

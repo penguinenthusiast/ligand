@@ -40,7 +40,7 @@ activity_id,target_id,assay_id,document_id,molecule_id,standard_type,relation,va
 18039980,CHEMBL203,CHEMBL4009506,CHEMBL4007434,CHEMBL4097594,IC50,=,6.8,nM,C=CC(=O)Nc1cc(Nc2n[nH]c3ccc(-c4ccc(F)cc4)cc23)c(OC)cc1N(C)CCN(C)C,include,egfr_reference_protocol
 18039981,CHEMBL203,CHEMBL4009506,CHEMBL4007434,CHEMBL4079566,IC50,=,33.0,nM,C=CC(=O)Nc1cc(Nc2n[nH]c3ccc(-c4cccc5ccccc45)cc23)c(OC)cc1N(C)CCN(C)C,include,egfr_reference_protocol
 18039982,CHEMBL203,CHEMBL4009506,CHEMBL4007434,CHEMBL4089863,IC50,=,8.1,nM,C=CC(=O)Nc1cc(Nc2n[nH]c3ccc(-c4ccc5ccccc5c4)cc23)c(OC)cc1N(C)CCN(C)C,include,egfr_reference_protocol
-18039983,CHEMBL203,CHEMBL4009506,CHEMBL4007434,CHEMBL4068763,IC50,<,1.0,nM,C=CC(=O)Nc1cc(Nc2n[nH]c3cc(Nc4cccc(F)c4)ccc23)c(OC)cc1N(C)CCN(C)C,exclude,non_exact_relation;egfr_reference_protocol
+18039983,CHEMBL203,CHEMBL4009506,CHEMBL4007434,CHEMBL4068763,IC50,<,1.0,nM,C=CC(=O)Nc1cc(Nc2n[nH]c3cc(Nc4cccc(F)c4)ccc23)c(OC)cc1N(C)CCN(C)C,include_limit,non_exact_relation;egfr_reference_protocol
 18039984,CHEMBL203,CHEMBL4009506,CHEMBL4007434,CHEMBL4082000,IC50,=,16.0,nM,C=CC(=O)Nc1cc(Nc2n[nH]c3cc(-c4cccc(C(F)(F)F)c4)ccc23)c(OC)cc1N(C)CCN(C)C,include,egfr_reference_protocol
 18039985,CHEMBL203,CHEMBL4009506,CHEMBL4007434,CHEMBL4060103,IC50,=,26.0,nM,C=CC(=O)Nc1cc(Nc2n[nH]c3cc(-c4ccc(F)cc4)ccc23)c(OC)cc1N(C)CCN(C)C,include,egfr_reference_protocol
 18039986,CHEMBL203,CHEMBL4009506,CHEMBL4007434,CHEMBL4071463,IC50,=,5.0,nM,C=CC(=O)Nc1cc(Nc2n[nH]c3cc(-c4cccc(F)c4)ccc23)c(OC)cc1N(C)CCN(C)C,include,egfr_reference_protocol

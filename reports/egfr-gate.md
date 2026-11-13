@@ -5,7 +5,7 @@ to the 13 quinoxalines. No threshold was refitted after seeing this series.
 
 - Gate A, analogue support: **0.70** Tanimoto against the 43 measured analogues.
 - Gate B, measured range: floor pIC50 **5.03**.
-- Nearest-analogue similarity across these 13 compounds: 0.135 to 0.284.
+- Nearest-analogue similarity across these 13 compounds: 0.151 to 0.284.
 
 ## Results
 
@@ -14,7 +14,7 @@ to the 13 quinoxalines. No threshold was refitted after seeing this series.
 | median | 0 / 13 | 0 / 0 | — | 7 / 7 contradictions, MAE 0.905 |
 | neighbor | 0 / 13 | 0 / 0 | — | 7 / 7 contradictions, MAE 1.988 |
 
-At the same threshold, 41 of 43 training compounds would have been
+At the same threshold, 46 of 48 training compounds would have been
 answered on leave-one-out, so the gate is not silent everywhere; it is silent on this
 series, whose compounds have no close measured analogue.
 
@@ -29,18 +29,18 @@ this reason, and the script exits non-zero.
 
 | Compound | Reported | Tanimoto | Median | Nearest neighbor |
 | --- | ---: | ---: | --- | --- |
-| 7a | > 10000 nM | 0.206 | analogues only | analogues only |
-| 7b | > 10000 nM | 0.168 | analogues only | analogues only |
-| 7c | > 10000 nM | 0.140 | analogues only | analogues only |
-| 7d | > 10000 nM | 0.135 | analogues only | analogues only |
-| 7e | > 10000 nM | 0.193 | analogues only | analogues only |
+| 7a | > 10000 nM | 0.218 | analogues only | analogues only |
+| 7b | > 10000 nM | 0.174 | analogues only | analogues only |
+| 7c | > 10000 nM | 0.157 | analogues only | analogues only |
+| 7d | > 10000 nM | 0.151 | analogues only | analogues only |
+| 7e | > 10000 nM | 0.202 | analogues only | analogues only |
 | 7f | 2499 nM | 0.284 | analogues only | analogues only |
-| 7g | 179 nM | 0.208 | analogues only | analogues only |
-| 7h | 25 nM | 0.229 | analogues only | analogues only |
-| 7i | > 10000 nM | 0.182 | analogues only | analogues only |
-| 7j | 123 nM | 0.167 | analogues only | analogues only |
-| 7k | 3117 nM | 0.162 | analogues only | analogues only |
-| 7l | 101 nM | 0.211 | analogues only | analogues only |
-| 7m | > 10000 nM | 0.200 | analogues only | analogues only |
+| 7g | 179 nM | 0.215 | analogues only | analogues only |
+| 7h | 25 nM | 0.273 | analogues only | analogues only |
+| 7i | > 10000 nM | 0.220 | analogues only | analogues only |
+| 7j | 123 nM | 0.200 | analogues only | analogues only |
+| 7k | 3117 nM | 0.193 | analogues only | analogues only |
+| 7l | 101 nM | 0.250 | analogues only | analogues only |
+| 7m | > 10000 nM | 0.226 | analogues only | analogues only |
 
 [Per-compound decisions](egfr-gate-decisions.csv) · [Calibration](egfr-gate-calibration.md) · [Fourth-series holdout](egfr-quinoxaline-holdout.md)

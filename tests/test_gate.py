@@ -25,13 +25,17 @@ GATE = {
 }
 
 
-def row(similarity, relation="=", reference=7.0, median=7.4, neighbor=7.4):
+def row(similarity, relation="=", reference=7.0, median=7.4, neighbor=7.4, neighbor_censored=False):
     return {
         "similarity": similarity,
         "relation": relation,
         "reference_pic50": reference,
+        # Since Plan 03 either side of a comparison may be a limit rather than a value.
+        "censored": relation != "=",
         "median_pic50": median,
+        "median_censored": False,
         "neighbor_pic50": neighbor,
+        "neighbor_censored": neighbor_censored,
     }
 
 
@@ -162,11 +166,14 @@ class FrozenFileTests(unittest.TestCase):
         from egfr_gate import load_training
 
         train = load_training((REPORTS / "egfr-activity-ledger.csv").read_bytes())
+        # The range describes measured values. A limit lies below its bound, so it cannot set an
+        # end of the range (Plan 03, decision D12).
+        exact = [compound for compound in train if not compound.censored]
         self.assertAlmostEqual(
-            self.gate["gate_b"]["measured_floor_pic50"], min(c.pic50 for c in train)
+            self.gate["gate_b"]["measured_floor_pic50"], min(c.pic50 for c in exact)
         )
         self.assertAlmostEqual(
-            self.gate["gate_b"]["measured_ceiling_pic50"], max(c.pic50 for c in train)
+            self.gate["gate_b"]["measured_ceiling_pic50"], max(c.pic50 for c in exact)
         )
 
 
@@ -178,7 +185,8 @@ class CalibrationTests(unittest.TestCase):
 
         train = load_training((REPORTS / "egfr-activity-ledger.csv").read_bytes())
         rows = leave_one_out(train)
-        self.assertEqual(len(rows), 43)
+        # 43 exact values and the five measured failures Plan 03 added.
+        self.assertEqual(len(rows), 48)
         self.assertEqual(rows, leave_one_out(train))
         for record in rows:
             self.assertNotEqual(record["parent_id"], record["neighbor_parent_id"])

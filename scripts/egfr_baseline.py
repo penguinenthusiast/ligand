@@ -18,11 +18,14 @@ from rdkit import Chem, DataStructs, rdBase
 from rdkit.Chem import rdFingerprintGenerator
 
 REPORTS = Path(__file__).resolve().parents[1] / "reports"
+# Exact values and measured limits per series (Plan 03). A limit is an upper bound on potency:
+# "IC50 > 10,000 nM" means the pIC50 is below 5.0, so it is a measured failure, not a value.
 SERIES_COUNTS = {
-    "Indazole analogues": 15,
-    "Pyrazolopyrimidine analogues": 23,
-    "Reversible aminopyrimidine analogues": 10,
+    "Indazole analogues": (15, 3),
+    "Pyrazolopyrimidine analogues": (23, 3),
+    "Reversible aminopyrimidine analogues": (10, 0),
 }
+CONTROL_COUNTS = (6, 0)
 MORGAN_GENERATOR = rdFingerprintGenerator.GetMorganGenerator(
     radius=2, fpSize=2048, includeChirality=True
 )
@@ -38,6 +41,31 @@ class Compound:
     ic50_nm: str
     pic50: float
     fingerprint: DataStructs.ExplicitBitVect
+    # "=" for an exact value, ">" for a measured failure, where pic50 is the bound rather than a
+    # measurement and the true pIC50 lies below it. A limit is never averaged with exact values.
+    relation: str = "="
+
+    @property
+    def censored(self) -> bool:
+        return self.relation != "="
+
+
+def compare(
+    predicted: float, predicted_censored: bool, observed: float, observed_censored: bool
+) -> tuple[str, float | None]:
+    """Score a prediction against a label when either may be a limit rather than a value.
+
+    A censored quantity asserts that the true pIC50 lies strictly below its bound. Only two exact
+    numbers produce an absolute error; every other pairing can agree or contradict, and never
+    contributes to a mean (Plan 03).
+    """
+    if not predicted_censored and not observed_censored:
+        return "error", abs(predicted - observed)
+    if predicted_censored and observed_censored:
+        return "agrees", None
+    if observed_censored:
+        return ("agrees" if predicted < observed else "contradicts"), None
+    return ("agrees" if observed < predicted else "contradicts"), None
 
 
 @dataclass(frozen=True)
@@ -48,27 +76,41 @@ class Prediction:
     similarity: float
 
     @property
-    def median_error(self) -> float:
-        return abs(self.compound.pic50 - self.training_median)
+    def median_outcome(self) -> tuple[str, float | None]:
+        return compare(
+            self.training_median, False, self.compound.pic50, self.compound.censored
+        )
 
     @property
-    def neighbor_error(self) -> float:
-        return abs(self.compound.pic50 - self.neighbor.pic50)
+    def neighbor_outcome(self) -> tuple[str, float | None]:
+        return compare(
+            self.neighbor.pic50,
+            self.neighbor.censored,
+            self.compound.pic50,
+            self.compound.censored,
+        )
 
 
 def read_compounds(ledger: bytes) -> list[Compound]:
     rows = [
         row
         for row in csv.DictReader(StringIO(ledger.decode("utf-8"), newline=""))
-        if row["disposition"] == "include"
+        if row["disposition"] in ("include", "include_limit")
+        # A "<" row says the compound is more potent than the assay can resolve. That is neither a
+        # value to average nor a failure to learn from, so it is recorded but not modelled.
+        and row["relation"] != "<"
     ]
-    if Counter(row["series"] for row in rows) != {
-        **SERIES_COUNTS,
-        "Reference controls": 6,
-    }:
-        raise ValueError(
-            "eligible rows differ from the approved 48 analogues and six controls"
-        )
+    counts = Counter(
+        (row["series"], "limit" if row["relation"] == ">" else "exact") for row in rows
+    )
+    expected = {
+        (series, kind): n
+        for series, pair in {**SERIES_COUNTS, "Reference controls": CONTROL_COUNTS}.items()
+        for kind, n in zip(("exact", "limit"), pair, strict=True)
+        if n
+    }
+    if counts != expected:
+        raise ValueError(f"cohort differs from the approved one: {dict(counts)}")
 
     parents, structures = set(), set()
     compounds = []
@@ -78,11 +120,17 @@ def read_compounds(ledger: bytes) -> list[Compound]:
         activity_id = row["activity_id"]
         parent = row["parent_id"]
         ic50 = float(row["value"])
+        reasons = (
+            "non_exact_relation;egfr_reference_protocol"
+            if row["relation"] == ">"
+            else "egfr_reference_protocol"
+        )
         if (
-            (row["standard_type"], row["relation"], row["units"]) != ("IC50", "=", "nM")
+            (row["standard_type"], row["units"]) != ("IC50", "nM")
+            or row["relation"] not in ("=", ">")
             or not isfinite(ic50)
             or ic50 <= 0
-            or row["reason_codes"] != "egfr_reference_protocol"
+            or row["reason_codes"] != reasons
         ):
             raise ValueError(f"invalid reference label for activity {activity_id}")
         molecule = Chem.MolFromSmiles(row["reported_smiles"])
@@ -111,6 +159,7 @@ def read_compounds(ledger: bytes) -> list[Compound]:
                 row["value"],
                 9 - log10(ic50),
                 MORGAN_GENERATOR.GetFingerprint(molecule),
+                row["relation"],
             )
         )
     return sorted(compounds, key=lambda compound: compound.parent_id)
@@ -121,7 +170,9 @@ def predict_potency(
 ) -> Iterator[tuple[float, Compound, float]]:
     # Sorting makes the lexicographically first training ID win similarity ties.
     ordered = sorted(train, key=lambda compound: compound.parent_id)
-    training_median = median(compound.pic50 for compound in ordered)
+    # The median is taken over exact values only. A limit has no position on the scale to average,
+    # and the median rule emits one number, so it can never express a failure (decision D13).
+    training_median = median(c.pic50 for c in ordered if not c.censored)
     train_fingerprints = [compound.fingerprint for compound in ordered]
     for fingerprint in fingerprints:
         similarities = DataStructs.BulkTanimotoSimilarity(
@@ -161,19 +212,25 @@ def write_predictions(predictions: list[Prediction]) -> None:
                 "assay_id",
                 "document_id",
                 "parent_id",
+                "relation",
                 "ic50_nm",
                 "observed_pic50",
                 "training_median_pic50",
-                "neighbor_pic50",
+                "median_outcome",
                 "median_abs_error",
-                "neighbor_abs_error",
                 "neighbor_parent_id",
                 "neighbor_series",
+                "neighbor_relation",
+                "neighbor_pic50",
                 "neighbor_tanimoto",
+                "neighbor_outcome",
+                "neighbor_abs_error",
             )
         )
         for p in predictions:
             c = p.compound
+            median_outcome, median_error = p.median_outcome
+            neighbor_outcome, neighbor_error = p.neighbor_outcome
             writer.writerow(
                 (
                     c.series,
@@ -181,17 +238,30 @@ def write_predictions(predictions: list[Prediction]) -> None:
                     c.assay_id,
                     c.document_id,
                     c.parent_id,
+                    c.relation,
                     c.ic50_nm,
                     f"{c.pic50:.8f}",
                     f"{p.training_median:.8f}",
-                    f"{p.neighbor.pic50:.8f}",
-                    f"{p.median_error:.8f}",
-                    f"{p.neighbor_error:.8f}",
+                    median_outcome,
+                    "" if median_error is None else f"{median_error:.8f}",
                     p.neighbor.parent_id,
                     p.neighbor.series,
+                    p.neighbor.relation,
+                    f"{p.neighbor.pic50:.8f}",
                     f"{p.similarity:.8f}",
+                    neighbor_outcome,
+                    "" if neighbor_error is None else f"{neighbor_error:.8f}",
                 )
             )
+
+
+def split(predictions: list[Prediction], which: str) -> tuple[list[float], Counter]:
+    """Absolute errors from exact-against-exact pairs, and a tally of every outcome."""
+    outcomes = [getattr(p, f"{which}_outcome") for p in predictions]
+    return (
+        [value for outcome, value in outcomes if outcome == "error"],
+        Counter(outcome for outcome, _ in outcomes),
+    )
 
 
 def write_report(ledger: bytes, folds: dict[str, list[Prediction]]) -> None:
@@ -219,22 +289,43 @@ def write_report(ledger: bytes, folds: dict[str, list[Prediction]]) -> None:
         "Mean absolute error (MAE) is in pIC50 units. An absolute error of 1.0 corresponds",
         "to a tenfold difference in IC50 for an individual compound.",
         "",
-        "| Held-out series | Train | Test | Median MAE | Neighbor MAE | Median Tanimoto |",
-        "| --- | ---: | ---: | ---: | ---: | ---: |",
+        "A limit never enters a mean. Where the label or the prediction is a bound, the pair can",
+        "only agree or contradict, and those counts are reported separately below.",
+        "",
+        "| Held-out series | Train | Test | Exact pairs | Median MAE | Neighbor MAE | Median Tanimoto |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for series, predictions in folds.items():
+        median_errors, _ = split(predictions, "median")
+        neighbor_errors, _ = split(predictions, "neighbor")
         lines.append(
             f"| {series} | {len(all_predictions) - len(predictions)} | {len(predictions)} | "
-            f"{mean(p.median_error for p in predictions):.3f} | "
-            f"{mean(p.neighbor_error for p in predictions):.3f} | "
+            f"{len(median_errors)} | "
+            f"{mean(median_errors):.3f} | "
+            f"{mean(neighbor_errors):.3f} | "
             f"{median(p.similarity for p in predictions):.3f} |"
         )
+    pooled_median, median_tally = split(all_predictions, "median")
+    pooled_neighbor, neighbor_tally = split(all_predictions, "neighbor")
     lines.extend(
         [
-            f"| Pooled | — | {len(all_predictions)} | "
-            f"{mean(p.median_error for p in all_predictions):.3f} | "
-            f"{mean(p.neighbor_error for p in all_predictions):.3f} | "
+            f"| Pooled | — | {len(all_predictions)} | {len(pooled_median)} | "
+            f"{mean(pooled_median):.3f} | "
+            f"{mean(pooled_neighbor):.3f} | "
             f"{median(p.similarity for p in all_predictions):.3f} |",
+            "",
+            "### Measured failures",
+            "",
+            "Pairs where the label, the prediction or both is a limit. The median rule emits one",
+            "number and so can never predict a failure; the nearest-neighbor rule predicts one",
+            "whenever its closest measured analogue is itself a failure.",
+            "",
+            "| Baseline | Exact pairs | Agrees | Contradicts |",
+            "| --- | ---: | ---: | ---: |",
+            f"| Training median | {median_tally['error']} | {median_tally['agrees']} "
+            f"| {median_tally['contradicts']} |",
+            f"| Nearest neighbor | {neighbor_tally['error']} | {neighbor_tally['agrees']} "
+            f"| {neighbor_tally['contradicts']} |",
             "",
             "### Largest nearest-neighbor miss per series",
             "",
@@ -244,10 +335,13 @@ def write_report(ledger: bytes, folds: dict[str, list[Prediction]]) -> None:
         ]
     )
     for predictions in folds.values():
-        p = max(predictions, key=lambda prediction: prediction.neighbor_error)
+        scored = [p for p in predictions if p.neighbor_outcome[0] == "error"]
+        if not scored:
+            continue
+        p = max(scored, key=lambda prediction: prediction.neighbor_outcome[1])
         lines.append(
             f"| {p.compound.parent_id} | {p.compound.ic50_nm} | {p.neighbor.parent_id} | "
-            f"{p.neighbor.ic50_nm} | {p.similarity:.3f} | {p.neighbor_error:.3f} |"
+            f"{p.neighbor.ic50_nm} | {p.similarity:.3f} | {p.neighbor_outcome[1]:.3f} |"
         )
     lines.extend(
         [

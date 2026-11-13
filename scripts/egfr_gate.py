@@ -33,7 +33,13 @@ from pathlib import Path
 from statistics import mean
 
 import yaml
-from egfr_baseline import MORGAN_GENERATOR, REPORTS, predict_potency, read_compounds
+from egfr_baseline import (
+    MORGAN_GENERATOR,
+    REPORTS,
+    compare,
+    predict_potency,
+    read_compounds,
+)
 from egfr_quinoxaline_holdout import DATA, HOLDOUT_DOI
 from rdkit import Chem
 
@@ -57,8 +63,12 @@ def load_training(ledger: bytes) -> list:
     if missing:
         raise ValueError(f"no publication review for {', '.join(sorted(missing))}")
     train = [c for c in compounds if roles[c.activity_id] == "training"]
-    if len(train) != 43:
-        raise ValueError(f"expected 43 training analogues, found {len(train)}")
+    exact = sum(1 for compound in train if not compound.censored)
+    if (len(train), exact) != (48, 43):
+        raise ValueError(
+            f"expected 43 exact analogues and 5 measured limits, found {exact} and "
+            f"{len(train) - exact}"
+        )
     return train
 
 
@@ -70,18 +80,28 @@ def leave_one_out(train: list) -> list[dict]:
         ((training_median, neighbor, similarity),) = predict_potency(
             others, [compound.fingerprint]
         )
+        median_outcome, median_error = compare(
+            training_median, False, compound.pic50, compound.censored
+        )
+        neighbor_outcome, neighbor_error = compare(
+            neighbor.pic50, neighbor.censored, compound.pic50, compound.censored
+        )
         rows.append(
             {
                 "parent_id": compound.parent_id,
                 "series": compound.series,
+                "censored": compound.censored,
                 "observed_pic50": compound.pic50,
                 "median_pic50": training_median,
                 "neighbor_pic50": neighbor.pic50,
                 "neighbor_parent_id": neighbor.parent_id,
                 "neighbor_series": neighbor.series,
+                "neighbor_censored": neighbor.censored,
                 "similarity": similarity,
-                "median_error": abs(compound.pic50 - training_median),
-                "neighbor_error": abs(compound.pic50 - neighbor.pic50),
+                "median_outcome": median_outcome,
+                "neighbor_outcome": neighbor_outcome,
+                "median_error": median_error,
+                "neighbor_error": neighbor_error,
             }
         )
     return rows
@@ -89,16 +109,23 @@ def leave_one_out(train: list) -> list[dict]:
 
 def sweep(rows: list[dict]) -> list[dict]:
     """Error above and below each candidate threshold."""
+    # Only pairs of exact values carry an error, so the curve is fitted on those. A limit in the
+    # cohort can still become someone's nearest analogue, which removes that row from the curve.
+    scored = [row for row in rows if row["neighbor_error"] is not None]
     results = []
     for threshold in GRID:
-        above = [row for row in rows if row["similarity"] >= threshold]
-        below = [row for row in rows if row["similarity"] < threshold]
+        above = [row for row in scored if row["similarity"] >= threshold]
+        below = [row for row in scored if row["similarity"] < threshold]
         results.append(
             {
                 "threshold": threshold,
                 "n_above": len(above),
                 "neighbor_mae_above": mean(r["neighbor_error"] for r in above) if above else None,
-                "median_mae_above": mean(r["median_error"] for r in above) if above else None,
+                "median_mae_above": (
+                    mean(r["median_error"] for r in above if r["median_error"] is not None)
+                    if any(r["median_error"] is not None for r in above)
+                    else None
+                ),
                 "neighbor_mae_below": mean(r["neighbor_error"] for r in below) if below else None,
             }
         )
@@ -127,12 +154,19 @@ def choose_threshold(curve: list[dict], support_floor: float) -> dict | None:
 
 
 def write_calibration(ledger: bytes, train: list, rows: list[dict], curve: list[dict]) -> None:
-    support_floor = min(row["similarity"] for row in rows)
+    scored = [row for row in rows if row["neighbor_error"] is not None]
+    support_floor = min(row["similarity"] for row in scored)
     chosen = choose_threshold(curve, support_floor)
-    pooled_neighbor = mean(row["neighbor_error"] for row in rows)
-    pooled_median = mean(row["median_error"] for row in rows)
-    floor = min(compound.pic50 for compound in train)
-    ceiling = max(compound.pic50 for compound in train)
+    pooled_neighbor = mean(row["neighbor_error"] for row in scored)
+    pooled_median = mean(
+        row["median_error"] for row in rows if row["median_error"] is not None
+    )
+    # The floor is the weakest measured VALUE. A limit sits below its bound rather than at it,
+    # so letting one set the floor would read "weaker than 10 uM" as "exactly 10 uM" (D12).
+    exact = [compound for compound in train if not compound.censored]
+    failures = [compound for compound in train if compound.censored]
+    floor = min(compound.pic50 for compound in exact)
+    ceiling = max(compound.pic50 for compound in exact)
     lines = [
         "# Coverage gate calibration",
         "",
@@ -176,7 +210,7 @@ def write_calibration(ledger: bytes, train: list, rows: list[dict], curve: list[
         )
     lines.extend(
         [
-            f"| none | — | {len(rows)} | {pooled_neighbor:.3f} | {pooled_median:.3f} | — |",
+            f"| none | — | {len(scored)} | {pooled_neighbor:.3f} | {pooled_median:.3f} | — |",
             "",
             "## Outcome",
             "",
@@ -214,11 +248,15 @@ def write_calibration(ledger: bytes, train: list, rows: list[dict], curve: list[
             "",
             "## Gate B, the measured range",
             "",
-            f"The training cohort spans pIC50 {floor:.2f} to {ceiling:.2f}, that is "
-            f"{10 ** (9 - ceiling):.3g} nM to {10 ** (9 - floor):.0f} nM. It contains no compound",
-            "measured as inactive, so Ligand cannot tell a weak compound from an inactive one. Any",
-            "estimate at or below the weakest measurement is reported as being at or below the",
-            "measured range rather than as a figure. This gate needs no fitting.",
+            f"The cohort's {len(exact)} exact values span pIC50 {floor:.2f} to {ceiling:.2f}, "
+            f"that is {10 ** (9 - ceiling):.3g} nM to {10 ** (9 - floor):.0f} nM. Beneath them sit "
+            f"**{len(failures)} compounds measured as inactive** up to 10 uM (Plan 03), which is "
+            "all the evidence there is about the weak end.",
+            "",
+            "An estimate at or below the weakest exact measurement, and any prediction that is "
+            "itself a limit, is reported as being at or below the measured range rather than as a "
+            "figure. Five failures are too few to tell a weak compound from an inactive one, so "
+            "the gate states the range rather than relaxing. This gate needs no fitting.",
             "",
             "## Every leave-one-out prediction",
             "",
@@ -227,11 +265,18 @@ def write_calibration(ledger: bytes, train: list, rows: list[dict], curve: list[
         ]
     )
     for row in sorted(rows, key=lambda r: -r["similarity"]):
+        observed = ("< " if row["censored"] else "") + f"{row['observed_pic50']:.2f}"
+        neighbor = row["neighbor_parent_id"] + (" (limit)" if row["neighbor_censored"] else "")
+
+        def cell(value: float | None, outcome: str) -> str:
+            return f"{value:.3f}" if value is not None else outcome
+
         lines.append(
             f"| {row['parent_id']} | {row['series'].replace(' analogues', '')} "
-            f"| {row['observed_pic50']:.2f} | {row['neighbor_parent_id']} "
+            f"| {observed} | {neighbor} "
             f"| {row['neighbor_series'].replace(' analogues', '')} | {row['similarity']:.3f} "
-            f"| {row['neighbor_error']:.3f} | {row['median_error']:.3f} |"
+            f"| {cell(row['neighbor_error'], row['neighbor_outcome'])} "
+            f"| {cell(row['median_error'], row['median_outcome'])} |"
         )
     lines.extend(
         [
@@ -253,10 +298,17 @@ def calibrate() -> int:
     rows = leave_one_out(train)
     curve = sweep(rows)
     write_calibration(ledger, train, rows, curve)
-    chosen = choose_threshold(curve, min(row["similarity"] for row in rows))
-    print(f"Leave-one-out predictions: {len(rows)}")
-    print(f"Similarity range: {min(r['similarity'] for r in rows):.3f} to {max(r['similarity'] for r in rows):.3f}")
-    print(f"Pooled neighbor MAE: {mean(r['neighbor_error'] for r in rows):.3f}")
+    chosen = choose_threshold(
+        curve,
+        min(row["similarity"] for row in rows if row["neighbor_error"] is not None),
+    )
+    scored = [row for row in rows if row["neighbor_error"] is not None]
+    print(f"Leave-one-out predictions: {len(rows)} ({len(scored)} scored as an error)")
+    print(
+        f"Similarity range: {min(r['similarity'] for r in scored):.3f} "
+        f"to {max(r['similarity'] for r in scored):.3f}"
+    )
+    print(f"Pooled neighbor MAE: {mean(r['neighbor_error'] for r in scored):.3f}")
     if chosen:
         print(
             f"Proposed Gate A threshold: {chosen['threshold']:.2f} "
@@ -264,7 +316,12 @@ def calibrate() -> int:
         )
     else:
         print("Proposed Gate A threshold: none met the pre-registered rule")
-    print(f"Measured range: pIC50 {min(c.pic50 for c in train):.2f} to {max(c.pic50 for c in train):.2f}")
+    exact = [compound for compound in train if not compound.censored]
+    print(
+        f"Measured range (exact values): pIC50 {min(c.pic50 for c in exact):.2f} to "
+        f"{max(c.pic50 for c in exact):.2f}; "
+        f"{len(train) - len(exact)} compounds measured as inactive below it"
+    )
     print("Wrote reports/egfr-gate-calibration.md")
     return 0
 
@@ -304,8 +361,11 @@ def load_holdout(train: list) -> list[dict]:
                 "relation": source["relation"],
                 "reported_ic50_nm": source["ic50_nm"],
                 "reference_pic50": 9 - log10(reported),
+                "censored": source["relation"] != "=",
                 "median_pic50": training_median,
+                "median_censored": False,
                 "neighbor_pic50": neighbor.pic50,
+                "neighbor_censored": neighbor.censored,
                 "neighbor_parent_id": neighbor.parent_id,
                 "similarity": similarity,
             }
@@ -318,25 +378,33 @@ def decide(row: dict, baseline: str, gate: dict) -> tuple[str, str]:
     threshold = gate["gate_a"]["analogue_similarity"]
     if threshold is None or row["similarity"] < threshold:
         return "analogues_only", gate["gate_a"]["decline_reason"]
-    if row[f"{baseline}_pic50"] <= gate["gate_b"]["measured_floor_pic50"]:
+    if (
+        row.get(f"{baseline}_censored", False)
+        or row[f"{baseline}_pic50"] <= gate["gate_b"]["measured_floor_pic50"]
+    ):
         return "below_measured_range", gate["gate_b"]["decline_reason"]
     return "estimate", "analogue_support"
 
 
 def score(rows: list[dict], baseline: str, gate: dict) -> dict:
     answered = [r for r in rows if decide(r, baseline, gate)[0] == "estimate"]
-    exact = [r for r in answered if r["relation"] == "="]
-    bounds = [r for r in answered if r["relation"] != "="]
+    outcomes = [
+        compare(
+            r[f"{baseline}_pic50"],
+            r[f"{baseline}_censored"],
+            r["reference_pic50"],
+            r["censored"],
+        )
+        for r in answered
+    ]
+    errors = [value for outcome, value in outcomes if outcome == "error"]
     return {
         "answered": len(answered),
         "total": len(rows),
-        # IC50 > bound means the true pIC50 is strictly below that limit.
-        "contradictions": sum(r[f"{baseline}_pic50"] >= r["reference_pic50"] for r in bounds),
-        "bounds_answered": len(bounds),
-        "mae": mean(abs(r[f"{baseline}_pic50"] - r["reference_pic50"]) for r in exact)
-        if exact
-        else None,
-        "exact_answered": len(exact),
+        "contradictions": sum(1 for outcome, _ in outcomes if outcome == "contradicts"),
+        "bounds_answered": sum(1 for r in answered if r["censored"]),
+        "mae": mean(errors) if errors else None,
+        "exact_answered": len(errors),
     }
 
 

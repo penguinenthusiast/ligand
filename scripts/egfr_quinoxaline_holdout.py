@@ -10,7 +10,13 @@ from io import StringIO
 from math import isfinite, log10
 from statistics import mean, median
 
-from egfr_baseline import MORGAN_GENERATOR, REPORTS, predict_potency, read_compounds
+from egfr_baseline import (
+    MORGAN_GENERATOR,
+    REPORTS,
+    compare,
+    predict_potency,
+    read_compounds,
+)
 from rdkit import Chem
 from rdkit.Chem.MolStandardize import rdMolStandardize
 from rdkit.Chem.rdMolDescriptors import CalcExactMolWt
@@ -31,7 +37,7 @@ def main() -> None:
     eligible = {
         row["activity_id"]: row
         for row in csv.DictReader(StringIO(ledger.decode("utf-8"), newline=""))
-        if row["disposition"] == "include"
+        if row["disposition"] in ("include", "include_limit")
     }
     with (DATA / "publication-review.csv").open(encoding="utf-8", newline="") as stream:
         reviews = list(csv.DictReader(stream))
@@ -39,26 +45,36 @@ def main() -> None:
     if by_activity.keys() != eligible.keys() or len(by_activity) != len(reviews):
         raise ValueError("publication review must cover every eligible activity once")
     if Counter(row["cohort_role"] for row in reviews) != {
-        "training": 43,
+        "training": 48,
         "hold_source_conflict": 2,
         "sensitivity_only": 3,
         "control": 4,
         "control_unverified": 2,
+        # Plan 03: a measured failure ChEMBL records but the paper's table does not list, and a
+        # result below the assay's floor that is kept for the range but never trained on.
+        "limit_unverified": 1,
+        "potent_limit": 1,
     }:
         raise ValueError("publication review differs from the frozen cohort")
     for activity_id, row in by_activity.items():
         record = eligible[activity_id]
         role = row["cohort_role"]
-        if not all(
-            row[key]
-            for key in ("publication_compound", "source_location", "source_url")
-        ):
+        # Every row says where it came from. A row whose role ends in "_unverified" is one the
+        # source does not list, so it has no publication compound to name, and it never trains.
+        required = ["source_location", "source_url"]
+        if not role.endswith("_unverified"):
+            required.append("publication_compound")
+        if not all(row[key] for key in required):
             raise ValueError(
                 f"incomplete publication provenance for activity {activity_id}"
             )
         if role.startswith("control") != (record["series"] == "Reference controls"):
             raise ValueError(f"inconsistent control role for activity {activity_id}")
-        if role != "control_unverified":
+        if role not in ("control_unverified", "limit_unverified"):
+            if row["published_relation"] != record["relation"]:
+                raise ValueError(
+                    f"publication and ChEMBL disagree on the relation for {activity_id}"
+                )
             published = float(row["published_ic50_nm"])
             if not isfinite(published) or published <= 0:
                 raise ValueError(
@@ -114,7 +130,11 @@ def main() -> None:
         structures.add(key)
         fingerprints.append(MORGAN_GENERATOR.GetFingerprint(molecule))
 
-    results, exact_errors, bound_conflicts, exact_similarities = [], [], [], []
+    results, similarities = [], []
+    tally = {"median": Counter(), "neighbor": Counter()}
+    # Each baseline is averaged over the pairs it actually scored. They differ now, because a
+    # censored prediction has no error, so one shared list would silently drop the other's rows.
+    errors_by_baseline = {"median": [], "neighbor": []}
     for row, (median_pred, neighbor, similarity) in zip(
         test, predict_potency(train, fingerprints), strict=True
     ):
@@ -123,23 +143,24 @@ def main() -> None:
         if not isfinite(reported_nm) or reported_nm <= 0:
             raise ValueError(f"invalid source concentration for {label}")
         reference_pic50 = 9 - log10(reported_nm)
-        errors = ("", "")
-        conflicts = ("", "")
-        if row["relation"] == "=":
-            errors = (
-                abs(median_pred - reference_pic50),
-                abs(neighbor.pic50 - reference_pic50),
-            )
-            exact_errors.append(errors)
-            exact_similarities.append(similarity)
-            errors = tuple(f"{error:.8f}" for error in errors)
-        else:
-            # IC50 > bound means the actual pIC50 must be strictly below this limit.
-            conflicts = (
-                median_pred >= reference_pic50,
-                neighbor.pic50 >= reference_pic50,
-            )
-            bound_conflicts.append(conflicts)
+        # A reported bound means the true pIC50 lies strictly below it, and the nearest analogue
+        # may itself be a measured failure, so both sides go through the shared comparison.
+        censored = row["relation"] != "="
+        outcomes = {
+            "median": compare(median_pred, False, reference_pic50, censored),
+            "neighbor": compare(
+                neighbor.pic50, neighbor.censored, reference_pic50, censored
+            ),
+        }
+        for baseline, (outcome, value) in outcomes.items():
+            tally[baseline][outcome] += 1
+            if outcome == "error":
+                errors_by_baseline[baseline].append(value)
+        similarities.append(similarity)
+        errors = tuple(
+            "" if value is None else f"{value:.8f}" for _, value in outcomes.values()
+        )
+        conflicts = tuple(outcome for outcome, _ in outcomes.values())
         results.append(
             (
                 row["publication_doi"],
@@ -153,6 +174,7 @@ def main() -> None:
                 neighbor.parent_id,
                 neighbor.activity_id,
                 f"{similarity:.8f}",
+                neighbor.relation,
                 *errors,
                 *conflicts,
             )
@@ -175,23 +197,27 @@ def main() -> None:
                 "neighbor_parent_id",
                 "neighbor_activity_id",
                 "neighbor_tanimoto",
+                "neighbor_relation",
                 "median_abs_error_pic50",
                 "neighbor_abs_error_pic50",
-                "median_conflicts_with_bound",
-                "neighbor_conflicts_with_bound",
+                "median_outcome",
+                "neighbor_outcome",
             )
         )
         writer.writerows(results)
-    print(f"Training compounds: {len(train)}")
+    exact_train = sum(1 for compound in train if not compound.censored)
     print(
-        "Exact-label MAE (median, neighbor):",
-        *(f"{mean(col):.3f}" for col in zip(*exact_errors, strict=True)),
+        f"Training compounds: {len(train)} "
+        f"({exact_train} exact, {len(train) - exact_train} limits)"
     )
-    print(f"Exact-label median nearest similarity: {median(exact_similarities):.3f}")
-    print(
-        "Bound conflicts (median, neighbor):",
-        *(sum(col) for col in zip(*bound_conflicts, strict=True)),
-    )
+    print(f"Median nearest similarity across the series: {median(similarities):.3f}")
+    for baseline, counts in tally.items():
+        scored = errors_by_baseline[baseline]
+        mae = f"{mean(scored):.3f}" if scored else "—"
+        print(
+            f"{baseline:>8}: {counts['error']} scored (MAE {mae}), "
+            f"{counts['agrees']} agree with a limit, {counts['contradicts']} contradict one"
+        )
 
 
 if __name__ == "__main__":

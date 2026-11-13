@@ -2,6 +2,11 @@
 
 12 November 2026 · M2
 
+> **This page records two runs.** Everything up to “Reproduce” is the frozen holdout of 12 November,
+> when the series had never been used. Plan 03 later added five measured failures to the training
+> cohort, so the script now prints different numbers; that run is a disclosed second look, reported
+> at the end, and it is not a held-out result. Decision D14 explains why.
+
 I froze a source-reviewed training set of 43 analogues and tested the two existing baselines on the quinoxalines from do Amaral et al. The training median was closer on the six compounds with exact IC50 values. Both baselines contradicted the reported bounds for the other seven compounds.
 
 ## Freeze the reference cohort
@@ -30,3 +35,22 @@ The exact-value score alone leaves out more than half the series, including all 
 ## Reproduce
 
 From the Ligand folder, run `uv run --offline --python 3.12 --script scripts/egfr_quinoxaline_holdout.py` after uv has cached the pinned RDKit environment. The script joins the published review to the frozen activity ledger, checks compound identities, regenerates the prediction CSV and prints both scores. I independently recomputed all 13 predictions from the fingerprint bits and verified that the original exploratory outputs still regenerate byte for byte. [Holdout script](../scripts/egfr_quinoxaline_holdout.py)
+
+## 13 November 2026 · Disclosed second look
+
+Plan 03 kept the censored rows the audit used to discard, so the training cohort grew from 43 exact values to 48: the same 43 plus five compounds measured as inactive up to 10 µM, three from Tomassi and two from Engel. Rerunning this script against that cohort is not a second holdout. The series was already used on 12 November, and decision D14 allows one disclosed rerun rather than a fresh claim of generalization. A clean test needs a new series, as this one was.
+
+| Check | Training median | Nearest neighbor |
+| --- | ---: | ---: |
+| Pairs scored as an error | 6 | 1 |
+| MAE across those pairs, pIC50 | **0.905** | 2.194 |
+| Agrees with a reported bound | 0 | **7** |
+| Contradicts a reported bound | 7 | 5 |
+
+The training median is unchanged, to the digit. It averages exact values only, so five limits leave it where it was, and one number can never express a failure. That was decision D13, and the run confirms the rule rather than testing it.
+
+The nearest neighbor changed completely. Twelve of the thirteen quinoxalines now have a measured failure as their closest analogue, so the rule predicts "inactive" for nearly the whole series. Every one of the seven bounds it previously contradicted is now an agreement. It also calls five of the six measurable compounds inactive, including 7h at 25 nM and 7l at 101 nM. The rule did not learn where the weak compounds are; it moved its one guess to the weak end and was right about the half of the series that is weak.
+
+The reason is distance, not chemistry. Inside the training cohort, where every compound has a relative at about 0.83 Tanimoto, the five failures become the nearest analogue for only 2 of 43 compounds. The quinoxalines have nothing close at all: their nearest analogue sits near 0.2 before and after. At that range the ranking is close to arbitrary, and five additions were enough to flip twelve of thirteen. [Cohort comparison and reach](egfr-censored-cohort.md)
+
+The coverage gate declines all thirteen either way, because 0.2 is far below its 0.70 threshold. None of this reaches a shortlist, which is the gate working as intended. [Gate report](egfr-gate.md)

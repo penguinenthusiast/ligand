@@ -10,6 +10,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 DISPOSITIONS = ("include", "exclude", "needs_review")
+# Row dispositions. `include_limit` is a censored measurement that passed every other check: a real
+# result reported as a bound rather than a value (Plan 03). Assay reviews still use DISPOSITIONS.
+ROW_DISPOSITIONS = ("include", "include_limit", "exclude", "needs_review")
 ASSAY_URL = "https://www.ebi.ac.uk/chembl/explore/assay/"
 
 
@@ -81,8 +84,18 @@ def activity_reasons(activity: dict, assay: dict) -> list[str]:
 
 def classify(activity: dict, assay: dict, review: AssayReview) -> tuple[str, list[str]]:
     reasons = activity_reasons(activity, assay)
+    # When the relation is the only thing standing against a row, the experiment succeeded and
+    # reported a limit. Keep it in its own class instead of discarding it (Plan 03). A row that
+    # failed any other check, or sits in an assay not reviewed as in scope, is unaffected.
+    only_censored = set(reasons) == {"non_exact_relation"}
     if reasons or review.disposition == "exclude":
         disposition = "exclude"
+        if (
+            only_censored
+            and review.disposition == "include"
+            and not activity["potential_duplicate"]
+        ):
+            disposition = "include_limit"
     elif review.disposition == "needs_review" or activity["potential_duplicate"]:
         disposition = "needs_review"
     else:
@@ -197,8 +210,8 @@ def render_report(
             "Sample counts describe these pages only.",
             "",
             "| Target | Assays | Documents | Rows | Reported structures | "
-            "Include | Exclude | Needs review |",
-            "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+            "Include | Limits | Exclude | Needs review |",
+            "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
         ]
     )
     for target in manifest["targets"]:
@@ -209,7 +222,7 @@ def render_report(
             row["reported_smiles"] for row in sample if row["reported_smiles"]
         }
         documents = {assay["document_chembl_id"] for assay in assays.values()}
-        results = " | ".join(str(counts[key]) for key in DISPOSITIONS)
+        results = " | ".join(str(counts[key]) for key in ROW_DISPOSITIONS)
         lines.append(
             f"| {target['gene']} | {len(assays)} | {len(documents)} | {len(sample)} | "
             f"{len(structures)} | {results} |"

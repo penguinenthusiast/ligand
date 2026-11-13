@@ -77,9 +77,10 @@ def main() -> None:
         counts[assay_id][disposition] += 1
         parent = row["parent_molecule_chembl_id"] or row["molecule_chembl_id"]
         series = ""
-        if disposition == "include":
+        if disposition in ("include", "include_limit"):
             series = "Reference controls" if parent in CONTROLS else SERIES[assay_id]
-            series_members[series].add(parent)
+            if disposition == "include":
+                series_members[series].add(parent)
         rows.append(
             {
                 "activity_id": activity_id,
@@ -101,6 +102,7 @@ def main() -> None:
         raise ValueError("assay reviews and activity pages disagree")
 
     eligible = [row for row in rows if row["disposition"] == "include"]
+    limits = [row for row in rows if row["disposition"] == "include_limit"]
     parents = {row["parent_id"] for row in eligible}
     smiles = {row["reported_smiles"] for row in eligible}
     source_documents = {row["document_id"] for row in eligible}
@@ -118,6 +120,18 @@ def main() -> None:
         f"parent compounds** and **{len(smiles)} distinct reported SMILES** from "
         f"**{len(source_documents)} publications**.",
         "",
+        f"A further **{len(limits)} measurements** report a limit rather than a value and passed "
+        "every other check (Plan 03). They are counted separately because a bound cannot be "
+        "averaged with exact values, and they are listed below.",
+        "",
+        "| Activity | Assay | Result | Parent compound |",
+        "| --- | --- | ---: | --- |",
+        *(
+            f"| {row['activity_id']} | [{row['assay_id']}]({ASSAY_URL}{row['assay_id']}) "
+            f"| {row['relation']} {float(row['value']):,.0f} {row['units']} | {row['parent_id']} |"
+            for row in sorted(limits, key=lambda r: (r["relation"], r["activity_id"]))
+        ),
+        "",
         "| Chemistry group | Distinct parent compounds |",
         "| --- | ---: |",
     ]
@@ -129,8 +143,8 @@ def main() -> None:
             "The analogue groups follow the published series and a review of the structures. "
             "Reference controls form a separate row.",
             "",
-            "| Assay | Source | Reviewed | Eligible | Excluded | Held for review |",
-            "| --- | --- | ---: | ---: | ---: | ---: |",
+            "| Assay | Source | Reviewed | Eligible | Limits | Excluded | Held for review |",
+            "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
         ]
     )
     for assay_id, dispositions in sorted(counts.items()):
@@ -139,6 +153,7 @@ def main() -> None:
         lines.append(
             f"| [{assay_id}]({ASSAY_URL}{assay_id}) | [{doi}](https://doi.org/{doi}) | "
             f"{dispositions.total()} | {dispositions['include']} | "
+            f"{dispositions['include_limit']} | "
             f"{dispositions['exclude']} | {dispositions['needs_review']} |"
         )
     lines.extend(["", "## Review annotations", ""])
