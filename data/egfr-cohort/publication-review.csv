@@ -1,0 +1,55 @@
+activity_id,publication_compound,source_location,source_url,published_ic50_nm,cohort_role,note
+18039980,7c,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/7779283,6.8,training,
+18039981,7b,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/7779283,33,training,
+18039982,7a,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/7779283,8.1,training,
+18039984,6k,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/7779283,16,training,
+18039985,6j,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/7779283,26,training,CSV swaps fluoro positions. Synthesis supplement S56 identifies para-fluoro 6j.
+18039986,6i,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/7779283,5,training,CSV swaps fluoro positions. Manuscript and synthesis supplement S55 identify meta-fluoro 6i.
+18039987,6h,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/7779283,387,training,
+18039988,6g,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/7779283,48,training,
+18039989,6f,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/7779283,30,training,
+18039990,6e,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/7779283,97,training,
+18039991,6d,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/7779283,9.3,training,
+18039992,6c,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/7779283,2.8,training,
+18039993,6b,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/7779283,1.4,training,
+18039994,6a,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/7779283,312,training,
+18039996,rociletinib (3),"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/7779283,1.7,control,
+18039999,31a,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/7779283,9272,training,
+18189779,1g,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/9342517,130,training,
+18189781,1i,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/9342517,130,training,
+18189783,1k,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/9342517,370,training,
+18189785,1m,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/9342517,3000,hold_source_conflict,ChEMBL gives 7300 nM. PDF Table S2 draws E geometry as in ChEMBL. CSV encodes Z.
+18189786,1n,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/9342517,60,training,CSV reuses this acrylamide structure for 1o. PDF Table S2 resolves 1n and 1o.
+18189787,1o,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/9342517,6500,training,CSV repeats the 1n SMILES. PDF Table S2 confirms this propionamide.
+18189788,1p,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/9342517,700,training,
+18189789,1q,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/9342517,20,training,
+18189790,1r,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/9342517,20,training,
+18189791,1s,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/9342517,750,training,
+18189792,1t,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/9342517,750,training,
+18189793,1u,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/9342517,20,training,
+18189794,1v,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/9342517,10,training,
+18189795,1w,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/9342517,40,training,
+18189796,1x,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/9342517,60,training,
+18189797,1y,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/9342517,810,training,
+18189798,1z,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/9342517,70,training,
+18189799,ibrutinib,ChEMBL activity,https://www.ebi.ac.uk/chembl/api/data/activity/18189799.json,,control_unverified,Wild-type value absent from authors' CSV.
+18189802,osimertinib,ChEMBL activity,https://www.ebi.ac.uk/chembl/api/data/activity/18189802.json,,control_unverified,Wild-type value absent from authors' CSV.
+18189829,1f,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/9342517,670,hold_source_conflict,ChEMBL gives 3000 nM for the same structure.
+18189830,1e,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/9342517,7300,training,
+18189831,1d,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/9342517,140,training,
+18189832,1c,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/9342517,1500,training,
+18189833,1a,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/9342517,6900,training,
+18189834,1b,"Supplementary CSV, wild-type IC50 column",https://ndownloader.figshare.com/files/9342517,280,training,
+25098068,10,"Table S2 (S25), wild-type HTRF column",https://ndownloader.figshare.com/files/40210128,0.40,training,
+25098069,3,"Table S2 (S25), wild-type HTRF column",https://ndownloader.figshare.com/files/40210128,34,training,
+25098070,11,"Table S2 (S25), wild-type HTRF column",https://ndownloader.figshare.com/files/40210128,0.16,sensitivity_only,Below half the nominal 0.67 nM enzyme concentration. Active fraction unconfirmed.
+25098071,7,"Table S2 (S25), wild-type HTRF column",https://ndownloader.figshare.com/files/40210128,0.053,sensitivity_only,Below half the nominal 0.67 nM enzyme concentration. Active fraction unconfirmed.
+25098072,brigatinib (14),"Table 2, WT column",https://pmc.ncbi.nlm.nih.gov/articles/PMC10184309/,1.6,control,
+25098073,8,"Table S2 (S25), wild-type HTRF column",https://ndownloader.figshare.com/files/40210128,0.28,sensitivity_only,Below half the nominal 0.67 nM enzyme concentration. Active fraction unconfirmed.
+25098074,erlotinib (16),"Table 2, WT column",https://pmc.ncbi.nlm.nih.gov/articles/PMC10184309/,0.029,control,
+25098075,12,"Table S2 (S25), wild-type HTRF column",https://ndownloader.figshare.com/files/40210128,0.86,training,
+25098076,9,"Table S2 (S25), wild-type HTRF column",https://ndownloader.figshare.com/files/40210128,0.35,training,
+25098077,6,"Table S2 (S25), wild-type HTRF column",https://ndownloader.figshare.com/files/40210128,1,training,
+25098078,5,"Table S2 (S25), wild-type HTRF column",https://ndownloader.figshare.com/files/40210128,5.2,training,
+25098079,4,"Table S2 (S25), wild-type HTRF column",https://ndownloader.figshare.com/files/40210128,23,training,
+25098080,mobocertinib (2),"Table 2, WT column",https://pmc.ncbi.nlm.nih.gov/articles/PMC10184309/,0.025,control,

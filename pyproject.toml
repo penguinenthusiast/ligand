@@ -1,0 +1,13 @@
+[project]
+name = "ligand"
+version = "0.1.0"
+description = "An auditable compound screening workbench for discovery research"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+ligand = "ligand.audit:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14"]
+build-backend = "uv_build"

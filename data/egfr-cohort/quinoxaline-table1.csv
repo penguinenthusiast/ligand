@@ -1,0 +1,17 @@
+publication_doi,source_location,publication_compound,role,relation,ic50_nm,sd_nm,structure_smiles,reported_mh_minus_mz
+10.1038/s41598-018-36846-7,Table 1 WT HTRF IC50,7a,holdout,>,10000,,C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1,434.2
+10.1038/s41598-018-36846-7,Table 1 WT HTRF IC50,7b,holdout,>,10000,,C/C=C/C(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1,448.1
+10.1038/s41598-018-36846-7,Table 1 WT HTRF IC50,7c,holdout,>,10000,,O=C(CCl)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1,456.0
+10.1038/s41598-018-36846-7,Table 1 WT HTRF IC50,7d,holdout,>,10000,,N#CCC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1,447.0
+10.1038/s41598-018-36846-7,Table 1 WT HTRF IC50,7e,holdout,>,10000,,CN(C)C/C=C/C(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1,491.3
+10.1038/s41598-018-36846-7,Table 1 WT HTRF IC50,7f,holdout,=,2499,735,C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3cccc(C(F)(F)F)c3)nc2c1,400.3
+10.1038/s41598-018-36846-7,Table 1 WT HTRF IC50,7g,holdout,=,179,61,O=C(CCl)Nc1ccc2ncc(NC(=O)Nc3cccc(C(F)(F)F)c3)nc2c1,422.1
+10.1038/s41598-018-36846-7,Table 1 WT HTRF IC50,7h,holdout,=,25,4,C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccccc3)nc2c1,332.2
+10.1038/s41598-018-36846-7,Table 1 WT HTRF IC50,7i,holdout,>,10000,,C/C=C/C(=O)Nc1ccc2ncc(NC(=O)Nc3ccccc3)nc2c1,346.3
+10.1038/s41598-018-36846-7,Table 1 WT HTRF IC50,7j,holdout,=,123,134,O=C(CCl)Nc1ccc2ncc(NC(=O)Nc3ccccc3)nc2c1,354.1
+10.1038/s41598-018-36846-7,Table 1 WT HTRF IC50,7k,holdout,=,3117,787,N#CCC(=O)Nc1ccc2ncc(NC(=O)Nc3ccccc3)nc2c1,345.3
+10.1038/s41598-018-36846-7,Table 1 WT HTRF IC50,7l,holdout,=,101,12,CN(C)C/C=C/C(=O)Nc1ccc2ncc(NC(=O)Nc3ccccc3)nc2c1,389.4
+10.1038/s41598-018-36846-7,Table 1 WT HTRF IC50,7m,holdout,>,10000,,C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(F)c(Cl)c3)nc2c1,384.3
+10.1038/s41598-018-36846-7,Table 1 WT HTRF IC50,gefitinib,control,<,1,,,
+10.1038/s41598-018-36846-7,Table 1 WT HTRF IC50,afatinib,control,<,1,,,
+10.1038/s41598-018-36846-7,Table 1 WT HTRF IC50,osimertinib,control,=,1,0.6,,

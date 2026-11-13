@@ -1,0 +1,52 @@
+# Expanded wild-type EGFR coverage
+
+Frozen ChEMBL_37 snapshot, retrieved 2026-11-08.
+
+The three description searches returned **503 distinct assays**. The audit reviewed all **245 activity records** from **13 selected assays**. Selection focused on HTRF and the reference construct or reaction time.
+
+**54 eligible measurements** represent **54 ChEMBL parent compounds** and **54 distinct reported SMILES** from **3 publications**.
+
+| Chemistry group | Distinct parent compounds |
+| --- | ---: |
+| Indazole analogues | 15 |
+| Pyrazolopyrimidine analogues | 23 |
+| Reference controls | 6 |
+| Reversible aminopyrimidine analogues | 10 |
+
+The analogue groups follow the published series and a review of the structures. Reference controls form a separate row.
+
+| Assay | Source | Reviewed | Eligible | Excluded | Held for review |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [CHEMBL4009506](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4009506) | [10.1021/acs.jmedchem.6b01626](https://doi.org/10.1021/acs.jmedchem.6b01626) | 22 | 16 | 5 | 1 |
+| [CHEMBL4013156](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4013156) | [10.1021/acs.jmedchem.7b00316](https://doi.org/10.1021/acs.jmedchem.7b00316) | 44 | 0 | 15 | 29 |
+| [CHEMBL4013166](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4013166) | [10.1021/acs.jmedchem.7b00316](https://doi.org/10.1021/acs.jmedchem.7b00316) | 8 | 0 | 8 | 0 |
+| [CHEMBL4041412](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4041412) | [10.1021/acs.jmedchem.7b00515](https://doi.org/10.1021/acs.jmedchem.7b00515) | 31 | 25 | 4 | 2 |
+| [CHEMBL4186280](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4186280) | [10.1021/acs.jmedchem.7b01310](https://doi.org/10.1021/acs.jmedchem.7b01310) | 3 | 0 | 3 | 0 |
+| [CHEMBL4670931](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4670931) | [10.1021/acs.jmedchem.0c00870](https://doi.org/10.1021/acs.jmedchem.0c00870) | 8 | 0 | 1 | 7 |
+| [CHEMBL4707737](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4707737) | [10.1016/j.ejmech.2019.111966](https://doi.org/10.1016/j.ejmech.2019.111966) | 20 | 0 | 20 | 0 |
+| [CHEMBL4707739](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL4707739) | [10.1016/j.ejmech.2019.111966](https://doi.org/10.1016/j.ejmech.2019.111966) | 9 | 0 | 9 | 0 |
+| [CHEMBL5162303](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL5162303) | [10.1021/acs.jmedchem.1c00710](https://doi.org/10.1021/acs.jmedchem.1c00710) | 22 | 0 | 22 | 0 |
+| [CHEMBL5215199](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL5215199) | [10.1016/j.ejmech.2020.112995](https://doi.org/10.1016/j.ejmech.2020.112995) | 5 | 0 | 5 | 0 |
+| [CHEMBL5260455](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL5260455) | [10.1021/acsmedchemlett.2c00514](https://doi.org/10.1021/acsmedchemlett.2c00514) | 15 | 13 | 2 | 0 |
+| [CHEMBL5511074](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL5511074) | [10.1021/acs.jmedchem.4c00128](https://doi.org/10.1021/acs.jmedchem.4c00128) | 29 | 0 | 29 | 0 |
+| [CHEMBL5511075](https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL5511075) | [10.1021/acs.jmedchem.4c00128](https://doi.org/10.1021/acs.jmedchem.4c00128) | 29 | 0 | 29 | 0 |
+
+## Review annotations
+
+- **CHEMBL4009506.** Tomassi et al. used wild-type human EGFR residues 669–1210, a GST tag, 9.5 µM ATP, 1 µM TK peptide, 30 min preincubation and a 25 min HTRF reaction. [Methods](https://www.lookchem.com/FreePDFArticle_1380917-35-0_70919618.htm)
+- **CHEMBL4013156.** Günther et al. report a separate pyridinylimidazole series. ChEMBL lists matching construct and timings. The wild-type ATP and peptide concentrations need confirmation from the original methods. [Paper](https://pubmed.ncbi.nlm.nih.gov/28603991/)
+- **CHEMBL4013166.** The Günther assay varies preincubation time and reports Ki and kinact. [Paper](https://pubmed.ncbi.nlm.nih.gov/28603991/)
+- **CHEMBL4041412.** Engel et al. match the HTRF readout, 9.5 µM ATP, 1 µM peptide, 30 min preincubation and 25 min wild-type reaction. ChEMBL specifies GST-fused wild-type human EGFR cytoplasmic domain. The papers share a research group. [Methods](https://www.lookchem.com/FreePDFArticle/1407966-49-7.htm)
+- **CHEMBL4186280.** The paper reviews published inhibitors. Trace these measurements to the original experiments before counting them as additional coverage. [Review](https://doi.org/10.1021/acs.jmedchem.7b01310)
+- **CHEMBL4670931.** Lategahn et al. match the construct, HTRF readout and timings in ChEMBL. The wild-type ATP and peptide concentrations need confirmation from the original EGFR methods. [Paper](https://pubmed.ncbi.nlm.nih.gov/32931277/)
+- **CHEMBL4707737.** Yang et al. measured inhibition at 1 µM in a 20 min reaction. [Paper](https://doi.org/10.1016/j.ejmech.2019.111966)
+- **CHEMBL4707739.** Yang et al. used the same construct and a 30 min preincubation but a 20 min reaction. This is a candidate for a separate protocol group. [Paper](https://doi.org/10.1016/j.ejmech.2019.111966)
+- **CHEMBL5162303.** The SPH5030 paper uses the same construct in ChEMBL with a 30 min ATP incubation. [Paper](https://doi.org/10.1021/acs.jmedchem.1c00710)
+- **CHEMBL5215199.** The paper reviews published EGFR inhibitors. Trace its rows to their original experiments before using them. [Review](https://doi.org/10.1016/j.ejmech.2020.112995)
+- **CHEMBL5260455.** Grabe et al. specify the same Carna lot and enzyme concentration as Tomassi, plus 9.5 µM ATP, 1 µM peptide and the same 30 min and 25 min timings. The papers share a research group. The existing quality gates hold two flagged rows. [Supplement, page S6](https://ndownloader.figshare.com/files/40210128)
+- **CHEMBL5511074.** The dual PD-L1/EGFR study measured inhibition at 1 µM after 10 min preincubation and a 20 min reaction. [Paper](https://doi.org/10.1021/acs.jmedchem.4c00128)
+- **CHEMBL5511075.** The dual PD-L1/EGFR study used 10 min preincubation and a 20 min reaction. [Paper](https://doi.org/10.1021/acs.jmedchem.4c00128)
+
+The ledger preserves every measured value and its qualifier. Coverage counts collapse repeated parent IDs, while the ledger retains the rows.
+
+Data source · EMBL-EBI ChEMBL. [CC BY-SA 3.0](https://chembl.gitbook.io/chembl-interface-documentation/frequently-asked-questions/general-questions)

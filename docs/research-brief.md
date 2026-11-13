@@ -1,0 +1,77 @@
+# Ligand research brief
+
+## Research decision
+
+A discovery scientist needs to choose which compounds to test against a specific human kinase construct. Ligand will eventually produce a shortlist with predicted potency, measured analogs, citations and reliability notes. The first milestone asks whether public measurements can support one scientifically coherent shortlist.
+
+## Three-target feasibility pilot
+
+| Target | Initial scope | Question for review |
+| --- | --- | --- |
+| EGFR · CHEMBL203 | Wild-type human EGFR cytoplasmic domain, residues 669–1210, with a GST tag and the HTRF protocol in CHEMBL4009506 as the pilot reference | Do independent sources use a comparable construct, substrate and protocol? |
+| BRAF · CHEMBL5145 | Wild-type human BRAF enzyme assays, with exact construct to be determined | The paper resolves the protein form for CHEMBL1786946. Can we confirm the construct and assay conditions for its wild-type values? |
+| CDK2 · CHEMBL301 | Human CDK2 with the experimental partner and ATP conditions documented | Do the records support a consistent single-protein assay, or would a specified cyclin complex need its own scope? |
+
+The endpoint is exact, finite positive IC50 in nM. The benchmark converts it to pIC50 as `9 − log10(IC50 in nM)`. A bound stays in the audit with its original qualifier. Each included row requires a reported structure, source provenance, direct single-protein assignment and an assay that fits the reviewed context. The pilot puts flagged quality values outside the eligible set and sends possible duplicate citations to review when they otherwise pass.
+
+The live activity queries counted all standardized IC50 rows and then applied the exact, positive and nM gates. For assay review, we chose four EGFR, four BRAF and six CDK2 assays to inspect different constructs, assay formats and known edge cases. We kept the first eight activities per assay in activity-ID order, or the whole assay when fewer were available. The sample includes other endpoints and bounds to exercise the audit rules. The snapshot stores the activity records with ChEMBL molecule IDs and reported structures, the assay records and their source documents. It also keeps the target and assay discovery queries.
+
+## Source review
+
+The BRAF review resolved a protein-form conflict. The EGFR review found a close match on several assay settings, with eligibility still pending. The pilot still has seven eligible rows, all from CHEMBL4009506. [Generated assay audit](../reports/assay-audit.md)
+
+### BRAF · Match the measured value to the paper
+
+| ChEMBL activity | ChEMBL molecule | Compound in Blackburn et al. | Wild-type IC50 |
+| --- | --- | --- | ---: |
+| 6230435 | CHEMBL1782352 | 42 (Table 2) | 18 nM |
+| 6230436 | CHEMBL1782188 | 20 (Table 1) | 17 nM |
+
+Note 15 explicitly assigns these two values to wild-type BRAF. ChEMBL's description agrees, while its structured mutation field says `V600E`. The detailed enzyme method in note 8 specifies V600E. The audit records the paper's wild-type assignment and holds the rows for review of the wild-type construct and assay conditions. The frozen ChEMBL fields retain the original conflict. [Blackburn et al., notes 8 and 15](https://www.lookchem.com/FreePDFArticle/1244694-64-1.htm)
+
+### EGFR · Compare what the experiments measured
+
+| Protocol detail | Tomassi et al. (2017), pilot reference | Fassunke et al. (2018), follow-up |
+| --- | --- | --- |
+| Wild-type enzyme | Carna lot `13CBS-0005K`, 0.67 nM | Same lot and concentration |
+| Readout and reaction time | HTRF KinEASE-TK peptide phosphorylation, 25 min | Same readout and reaction time |
+| ATP and peptide concentrations | 9.5 µM ATP and 1 µM peptide | Unspecified in the fixed-endpoint methods |
+| Inhibitor preincubation | 30 min for fixed-endpoint IC50 | Unspecified for the fixed endpoint. The kinetic experiments varied incubation time. |
+
+Fassunke et al. report a close protocol match and show wild-type results for afatinib and osimertinib in Figure 5c. The studies share authors, and the missing fixed-endpoint settings and measurement provenance need checking before adding rows or counting independent coverage. [Tomassi et al., experimental section](https://www.lookchem.com/FreePDFArticle_1380917-35-0_70919618.htm) · [Fassunke et al., methods and Figure 5](https://www.nature.com/articles/s41467-018-07078-0)
+
+The existing ChEMBL candidate CHEMBL944276 still needs measurement-level tracing. La Motta et al. compiled published activities for the QSAR study and describe a separate Omnia continuous fluorescence assay for compounds they screened. That prospective protocol used 100 µM ATP and a 30 min fluorescence time course. We have yet to verify the original protocols for the eight sampled pIC50 records. [La Motta et al., data set and experimental section](https://www.academia.edu/871192/Computational_Studies_of_Epidermal_Growth_Factor_Receptor_Docking_Reliability_Three_Dimensional_Quantitative_Structure_Activity_Relationship_Analysis_and_)
+
+## Expanded EGFR audit · 8 November 2026
+
+Three ChEMBL description searches for `HTRF`, `KinEASE` and `669` returned 503 distinct human EGFR target assay records. We selected 13 assays whose descriptions combined an HTRF method with the reference construct or timing, including nearby protocols for comparison. We retrieved every activity for those assays and reviewed all 245 rows. The targeted search can miss experiments whose descriptions omit these terms. [Query manifest](../data/egfr-coverage/manifest.json) · [Coverage report](../reports/egfr-coverage.md)
+
+| Compatible primary source | Assay | Eligible compounds | Main chemistry series |
+| --- | --- | ---: | --- |
+| Tomassi et al. (2017) | CHEMBL4009506 | 16 | Indazoles |
+| Engel et al. (2017) | CHEMBL4041412 | 25 | Pyrazolopyrimidines |
+| Grabe et al. (2023) | CHEMBL5260455 | 13 | Reversible aminopyrimidines |
+
+The papers match on the wild-type HTRF readout, 9.5 µM ATP, 1 µM peptide, 30 min inhibitor preincubation and 25 min reaction. Grabe used the same Carna enzyme lot as Tomassi. ChEMBL identifies Engel’s assay as an N-terminal GST-fused human wild-type EGFR cytoplasmic domain assay. All three papers share the Rauh research group. They establish coverage across three compound series within a shared protocol, while independent lab coverage remains unconfirmed. [Tomassi methods](https://www.lookchem.com/FreePDFArticle_1380917-35-0_70919618.htm) · [Engel methods](https://www.lookchem.com/FreePDFArticle/1407966-49-7.htm) · [Grabe supplement, page S6](https://ndownloader.figshare.com/files/40210128)
+
+The 54 eligible rows have 54 distinct ChEMBL parent IDs and 54 distinct reported SMILES. The manual series tally is 15 indazoles, 23 pyrazolopyrimidines and 10 reversible aminopyrimidines, plus six reference controls. We held possible repeat citations and kept the existing quality gates. For example, the audit excludes the flagged 0.008 nM Grabe row even though the value and nM unit appear in Table S2. That leaves the measurement available for a later quality review. [Activity ledger](../reports/egfr-activity-ledger.csv) · [Grabe supplement, Table S2](https://ndownloader.figshare.com/files/40210128)
+
+Günther’s assay has 29 otherwise eligible rows, but the original wild-type ATP and peptide concentrations are still unconfirmed. Yang’s study offers a separate source with the same construct and a 20-minute reaction. Fassunke remains a methods lead. Keul’s dissertation gives matching wild-type settings for the lab protocol, but we have yet to link individual results to the fixed-endpoint cohort and rule out repeated measurements. A DOI search found no Fassunke document in the frozen ChEMBL query. [Günther paper](https://pubmed.ncbi.nlm.nih.gov/28603991/) · [Yang paper](https://doi.org/10.1016/j.ejmech.2019.111966) · [Keul dissertation, Table 4-9 and §4.6.2](https://eldorado.tu-dortmund.de/bitstream/2003/39178/1/20190901_Dissertation_Keul.pdf)
+
+## Independent assay check · 8 November 2026
+
+Keep wild-type EGFR as the working target. Yang and Zhao provide independent measurements with different assay settings. The matched osimertinib values are 2.0 nM in our reference, 33.7 nM in Yang, and 9.6 nM in Zhao. Mobocertinib shifts from 0.025 nM in the reference to 4.4 nM in Zhao. In a separate mobility shift study, Melis et al. measured four compounds under two ATP conditions. Their IC50 ratios ranged from 8.5-fold to 121-fold. The evidence supports keeping the protocol groups separate. [Protocol comparison and sources](../reports/egfr-protocol-comparison.md)
+
+Yang's six other compounds are candidates for a later stress test under a different protocol. The approved exploratory benchmark uses the 48 reference analogues and reserves the six reference controls for assay checks. [Plan 01 decision log](plans/plan-01-scope-audit.html#decisions)
+
+## Exploratory baseline · 8 November 2026
+
+The training median had a pooled MAE of 1.400 pIC50 across the three series holdouts. The Morgan fingerprint nearest neighbor had a pooled MAE of 1.801 and improved on the median only for reversible aminopyrimidines. The median of the 48 nearest-neighbor similarities was 0.226 on the Tanimoto scale. Each series is tied to one paper, so this run combines series and publication effects within one research group. [Benchmark report](../reports/egfr-baseline.md) · [Per-compound predictions](../reports/egfr-baseline-predictions.csv)
+
+### Publication and error review
+
+Publication data supported 46 of the 48 analogue records after resolving structure discrepancies in two supplements. Two Engel wild-type potency values still differ between ChEMBL and the authors’ CSV. Three Grabe IC50 values also fall below half the reported nominal enzyme concentration. Holding all five rows from training and test left pooled MAEs of 1.146 for the median and 1.503 for the nearest neighbor. The original run remains a dated exploratory result. [Benchmark review](../reports/egfr-baseline-review.md)
+
+### Fourth-series holdout · 12 November 2026
+
+The source-reviewed cohort trains on 43 analogues with publication compound numbers and source locations. The two Engel discrepancies remain held, and three low Grabe values remain available for sensitivity analysis. On the do Amaral quinoxalines, the training median scored 0.905 pIC50 MAE across six exact values and the nearest neighbor scored 1.988. Both contradicted all seven `>10,000 nM` bounds. The authors used matching wild-type assay settings and share investigators with the reference group. [Holdout report](../reports/egfr-quinoxaline-holdout.md) · [Publication review](../data/egfr-cohort/publication-review.csv) · [Do Amaral et al., Table 1 and methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC6327040/)

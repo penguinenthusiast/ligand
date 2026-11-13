@@ -1,0 +1,15 @@
+assay_id,disposition,reason,note
+CHEMBL4009506,include,egfr_reference_protocol,"Wild-type human EGFR cytoplasmic domain (669–1210), GST tag and HTRF KinEASE-TK. Tomassi et al. report 9.5 µM ATP, 30 min inhibitor preincubation and a 25 min reaction."
+CHEMBL4024934,exclude,different_protocol,"Description gives residues 695 to end, a different substrate and an ADP-Glo readout. ChEMBL labels the format cell-based, which needs source verification."
+CHEMBL4274206,exclude,cellular_readout,EGFR phosphorylation in HepG2 cells measured by Western blot.
+CHEMBL944276,needs_review,measurement_source_unconfirmed,"La Motta et al. describe a different Omnia fluorescence assay for their prospective screen. The sampled pIC50 rows still need tracing to their original experiments before we can judge protocol compatibility."
+CHEMBL1786946,needs_review,wild_type_protocol_unconfirmed,"Blackburn et al., note 15, assigns 18 nM (compound 42) and 17 nM (compound 20) to wild-type BRAF, resolving the V600E metadata conflict for these two values. The detailed method in note 8 names V600E. Verify the wild-type construct and conditions before pooling."
+CHEMBL3239792,needs_review,protocol_unconfirmed,"The description specifies human wild-type BRAF and an N-terminal His tag. Check the construct boundaries, readout and whether the source is a repeat citation."
+CHEMBL4050074,needs_review,protein_origin_unconfirmed,"The assay describes wild-type BRAF of unknown origin and a mutant MEK1 substrate. Check BRAF origin and construct separately from the substrate."
+CHEMBL5662545,exclude,mutant_cellular_readout,BRAF V600E in cells with a downstream ERK phosphorylation readout.
+CHEMBL1035820,exclude,cyclin_complex,Human CDK2 with cyclin E. Track this as a possible separate complex scope.
+CHEMBL3619459,exclude,cyclin_complex,Recombinant human CDK2 with cyclin A3 and a peptide phosphorylation readout.
+CHEMBL3619465,exclude,mutant_cyclin_complex,CDK2 R150A with cyclin A3.
+CHEMBL662525,needs_review,target_assignment_and_construct,Confidence 8 and insufficient construct and cyclin details.
+CHEMBL3705130,needs_review,cyclin_partner_unconfirmed,The description names two possible cyclin partners without identifying which one generated these values.
+CHEMBL3705366,exclude,cyclin_complex,Defined CDK2 and cyclin A complex. The first page contains lower bounds only.
