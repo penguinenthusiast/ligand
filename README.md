@@ -50,3 +50,23 @@ uv run --python 3.12 --script scripts/egfr_quinoxaline_holdout.py
 ```
 
 This run uses 43 source-reviewed training analogues and one held-out series. It reports error on the six exact values and checks the seven bounds separately. Add `--offline` once uv has cached the packages. [Holdout report](reports/egfr-quinoxaline-holdout.md) · [Prediction ledger](reports/egfr-quinoxaline-predictions.csv) · [Publication review](data/egfr-cohort/publication-review.csv)
+
+## Run the coverage gate
+
+```sh
+uv run --python 3.12 --script scripts/egfr_gate.py calibrate
+uv run --python 3.12 --script scripts/egfr_gate.py apply
+```
+
+The gate decides whether a compound gets a potency estimate at all. `calibrate` reads only the 43 training analogues and writes the error curve; the thresholds are then frozen in `data/egfr-cohort/gate-thresholds.yaml` and `apply` reads that file without refitting. [Plan 02](docs/plans/plan-02-abstention.html) explains why a similarity threshold alone cannot work here.
+
+`apply` exits non-zero when a baseline answers all or none of the held series. That is the pre-registered degeneracy check, not a crash: a gate that never speaks cannot contradict a bound, so the result earns no credit. On the quinoxalines it declines all 13, removing the seven bound contradictions and giving no coverage, while answering 41 of 43 training compounds at the same threshold. [Calibration](reports/egfr-gate-calibration.md) · [Gate report](reports/egfr-gate.md) · [Decisions](reports/egfr-gate-decisions.csv)
+
+## Tests
+
+```sh
+uv run --offline python -m unittest discover -s tests
+uv run --python 3.12 --with rdkit==2026.9.1 --with pyyaml==6.0.3 python -m unittest discover -s tests
+```
+
+The first command runs the audit tests; the gate tests skip, because the gate pins its dependencies in its own script header. The second runs all of them.

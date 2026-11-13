@@ -244,8 +244,8 @@ section li a, td a { overflow-wrap: anywhere; }
 <div class="shell">
 <nav class="toc" aria-label="Contents">
   <div class="eyebrow">Contents</div>
-  <ol><li><a href="#overview">Overview</a></li><li><a href="#reading">How to read this plan</a></li><li><a href="#progress">Where this step sits</a></li><li><a href="#system">System at a glance</a></li><li><a href="#flows">The four flows</a><ol><li><a href="#data-processing">Data processing</a></li><li><a href="#eda">Exploratory analysis</a></li><li><a href="#ai-modeling">ML and AI modeling</a></li><li><a href="#backend-frontend">Backend and frontend</a></li></ol></li><li><a href="#evidence">What the data already says</a></li><li><a href="#rule">The rule we would build</a></li><li><a href="#build">What gets built</a></li><li><a href="#tests">Checks and review</a></li><li><a href="#decisions">Decisions for you</a></li><li><a href="#boundaries">Not in this plan</a></li><li><a href="#glossary">Glossary</a></li></ol>
-  <span class="pill wait toc-status">Awaiting your approval</span>
+  <ol><li><a href="#overview">Overview</a></li><li><a href="#reading">How to read this plan</a></li><li><a href="#progress">Where this step sits</a></li><li><a href="#system">System at a glance</a></li><li><a href="#flows">The four flows</a><ol><li><a href="#data-processing">Data processing</a></li><li><a href="#eda">Exploratory analysis</a></li><li><a href="#ai-modeling">ML and AI modeling</a></li><li><a href="#backend-frontend">Backend and frontend</a></li></ol></li><li><a href="#evidence">What the data already says</a></li><li><a href="#rule">The rule we would build</a></li><li><a href="#build">What gets built</a></li><li><a href="#results">What the gate did</a></li><li><a href="#tests">Checks and review</a></li><li><a href="#decisions">Decisions for you</a></li><li><a href="#boundaries">Not in this plan</a></li><li><a href="#glossary">Glossary</a></li></ol>
+  <span class="pill approved toc-status">Built and measured</span>
 </nav>
 
 <div class="page">
@@ -254,7 +254,7 @@ section li a, td a { overflow-wrap: anywhere; }
   <div class="eyebrow">Project 02 · Ligand · Molecular research workbench · Plan 02</div>
   <h1>Knowing when to say nothing</h1>
   <p class="lede">Plan 01 left one question open: when should Ligand refuse to estimate a compound's potency? Before building the obvious answer, this plan tests it against the measurements already on disk. The obvious answer fails, for a reason worth showing, and this plan proposes the rule the data can actually support.</p>
-  <div class="meta"><span class="pill wait">Awaiting your approval</span><span>Revision 1 · 13 Nov 2026</span><span>M2 · Abstention and coverage</span></div>
+  <div class="meta"><span class="pill approved">Built and measured</span><span>Revision 2 · 13 Nov 2026</span><span>M2 · Abstention and coverage</span></div>
 </header>
 
 <section id="reading">
@@ -312,7 +312,7 @@ section li a, td a { overflow-wrap: anywhere; }
 <g class="n ext"><rect x="20" y="28" width="210" height="66" rx="8"/><text class="t-title" x="34" y="58">ChEMBL records</text><text class="t-sub" x="34" y="78">Activity, assay, structure, source</text></g><g class="badge"><circle cx="20" cy="28" r="10"/><text x="20" y="28">1</text></g>
 <g class="n done"><rect x="266" y="28" width="210" height="66" rx="8"/><text class="t-title" x="280" y="58">Target audit</text><text class="t-sub" x="280" y="78">Scope, examples and decision</text></g><g class="badge"><circle cx="266" cy="28" r="10"/><text x="266" y="28">2</text></g>
 <g class="n done"><rect x="512" y="28" width="210" height="66" rx="8"/><text class="t-title" x="526" y="58">Curated dataset</text><text class="t-sub" x="526" y="78">43 analogues with source review</text></g><g class="badge"><circle cx="512" cy="28" r="10"/><text x="512" y="28">3</text></g>
-<g class="n done"><rect x="758" y="28" width="210" height="66" rx="8"/><text class="t-title" x="772" y="58">Baseline models</text><text class="t-sub" x="772" y="78">Median and nearest neighbour</text></g><g class="badge"><circle cx="758" cy="28" r="10"/><text x="758" y="28">4</text></g>
+<g class="n done"><rect x="758" y="28" width="210" height="66" rx="8"/><text class="t-title" x="772" y="58">Baseline models</text><text class="t-sub" x="772" y="78">Median and nearest neighbor</text></g><g class="badge"><circle cx="758" cy="28" r="10"/><text x="758" y="28">4</text></g>
 <g class="n now"><rect x="266" y="169" width="210" height="66" rx="8"/><text class="t-title" x="280" y="199">Coverage gate</text><text class="t-sub" x="280" y="219">Estimate, analogues only, or stop</text></g><g class="badge"><circle cx="266" cy="169" r="10"/><text x="266" y="169">5</text></g>
 <g class="n"><rect x="512" y="169" width="210" height="66" rx="8"/><text class="t-title" x="526" y="199">Bounded agent</text><text class="t-sub" x="526" y="219">Typed tools and trace</text></g><g class="badge"><circle cx="512" cy="169" r="10"/><text x="512" y="169">6</text></g>
 <g class="n"><rect x="758" y="169" width="210" height="66" rx="8"/><text class="t-title" x="772" y="199">Research shortlist</text><text class="t-sub" x="772" y="219">Review and export</text></g><g class="badge"><circle cx="758" cy="169" r="10"/><text x="758" y="169">7</text></g>
@@ -322,7 +322,7 @@ section li a, td a { overflow-wrap: anywhere; }
     <ol class="steps"><li><span class="k">1</span><p><b>ChEMBL records.</b> Trace a value to the molecule, experimental setup and original document. <span>External.</span></p></li>
 <li><span class="k">2</span><p><b>Target audit.</b> Compare the candidates on usable measurements and chemistry coverage. <span>M1, built.</span></p></li>
 <li><span class="k">3</span><p><b>Curated dataset.</b> 43 analogues traced to their publications, plus a held test series. <span>M2, built.</span></p></li>
-<li><span class="k">4</span><p><b>Baseline models.</b> The median and nearest neighbour, scored on four chemical series. <span>M2, built.</span></p></li>
+<li><span class="k">4</span><p><b>Baseline models.</b> The median and nearest neighbor, scored on four chemical series. <span>M2, built.</span></p></li>
 <li><span class="k">5</span><p><b>Coverage gate.</b> Decide whether this compound gets a number, measured analogues only, or a refusal. Record the reason either way. <span>M2, this plan.</span></p></li>
 <li><span class="k">6</span><p><b>Bounded agent.</b> Call validation, scoring and evidence tools within a budget. It may only quote numbers the gate released. <span>M3.</span></p></li>
 <li><span class="k">7</span><p><b>Research shortlist.</b> Show measured analogues, estimates and limits in distinct fields. <span>M4.</span></p></li></ol>
@@ -460,7 +460,7 @@ section li a, td a { overflow-wrap: anywhere; }
         <h3>Closeness does not predict accuracy</h3>
         <p>Across the 48 series-holdout predictions, the <a class="term" href="#g-tanimoto">Tanimoto similarity</a> of a compound's nearest measured analogue has no useful relationship with how wrong the prediction was. The <a class="term" href="#g-rank">rank correlation</a> is near zero for both baselines, in the direction you would hope for but far too small to act on.</p>
       </div>
-      <div class="err">nearest-neighbour error vs similarity
+      <div class="err">nearest-neighbor error vs similarity
   Spearman <b>-0.04</b>   Pearson -0.02
 
 median error vs similarity
@@ -522,7 +522,7 @@ measured inactive (above 10,000 nM)
 
   <details class="card">
     <summary>Try it · Could any single prediction have avoided contradicting the seven bounds?</summary>
-    <p>A bound of “above 10,000 nM” is contradicted by any estimate below 10,000 nM, which is a <a class="term" href="#g-pic50">pIC50</a> below 5.0. The median baseline predicts pIC50 7.40 and the nearest neighbour predicted between pIC50 7.3 and 7.8 for these compounds. Both sit more than two log units above the line, so both contradict all seven, every time.</p>
+    <p>A bound of “above 10,000 nM” is contradicted by any estimate below 10,000 nM, which is a <a class="term" href="#g-pic50">pIC50</a> below 5.0. The median baseline predicts pIC50 7.40 and the nearest neighbor predicted between pIC50 7.3 and 7.8 for these compounds. Both sit more than two log units above the line, so both contradict all seven, every time.</p>
     <p>To predict a value under pIC50 5.0, a model needs training compounds under pIC50 5.0 to point at. There are none. No choice of threshold, fingerprint or algorithm changes that: the only honest option available to Ligand today is to decline.</p>
   </details>
 
@@ -531,7 +531,7 @@ measured inactive (above 10,000 nM)
     <p>Answering only when the nearest analogue is at least as similar as a threshold <code>t</code>, on the 48 reference predictions:</p>
     <div class="tablewrap" tabindex="0" role="region" aria-label="Threshold sweep on the 48 reference predictions">
       <table>
-        <thead><tr><th>Threshold</th><th>Answered</th><th>Neighbour MAE</th><th>Median MAE</th></tr></thead>
+        <thead><tr><th>Threshold</th><th>Answered</th><th>Neighbor MAE</th><th>Median MAE</th></tr></thead>
         <tbody>
           <tr><td class="tag">none</td><td class="num">48 / 48</td><td class="num">1.801</td><td class="num">1.400</td></tr>
           <tr><td class="tag">0.15</td><td class="num">42 / 48</td><td class="num">1.922</td><td class="num">1.361</td></tr>
@@ -542,7 +542,7 @@ measured inactive (above 10,000 nM)
         </tbody>
       </table>
     </div>
-    <p>Declining two thirds of the compounds leaves the nearest-neighbour error essentially unchanged, and makes the median's error worse. Only at 0.30, with seven predictions left, does anything improve, and seven predictions cannot tell us whether that is real. A gate tuned by reading down this column would be fitted to noise.</p>
+    <p>Declining two thirds of the compounds leaves the nearest-neighbor error essentially unchanged, and makes the median's error worse. Only at 0.30, with seven predictions left, does anything improve, and seven predictions cannot tell us whether that is real. A gate tuned by reading down this column would be fitted to noise.</p>
   </details>
 </section>
 
@@ -643,6 +643,63 @@ measured inactive (above 10,000 nM)
   </div>
 </section>
 
+<section id="results">
+  <div class="section-head">
+    <div class="eyebrow">13 November 2026 · Built</div>
+    <h2>What the gate did</h2>
+    <p class="prose">Calibrated on the 43 training analogues, frozen to a file, then applied once to the 13 quinoxalines. Every report rebuilds byte for byte, and no existing ledger, benchmark or report changed.</p>
+  </div>
+
+  <h3 style="margin:8px 0 0">Calibration, on training data only</h3>
+  <p class="prose">Leave-one-out behaved nothing like the series holdouts. All 43 compounds found their nearest measured analogue <em>inside their own series</em>, between 0.655 and 0.893 Tanimoto, median 0.831. No cross-series prediction in Plan 01 ever reached 0.312.</p>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Leave-one-out error against nearest-analogue similarity">
+    <table>
+      <thead><tr><th>Threshold</th><th>Within the evidence</th><th>Compounds above</th><th>Neighbor MAE</th><th>Median-rule MAE</th></tr></thead>
+      <tbody>
+        <tr><td class="tag">0.20 – 0.65</td><td>no</td><td class="num">43</td><td class="num">0.646</td><td class="num">0.932</td></tr>
+        <tr><td class="tag">0.70</td><td>yes</td><td class="num">41</td><td class="num">0.640</td><td class="num">0.919</td></tr>
+        <tr><td class="tag">0.75</td><td>yes</td><td class="num">38</td><td class="num">0.656</td><td class="num">0.966</td></tr>
+        <tr><td class="tag">0.80</td><td>yes</td><td class="num">28</td><td class="num">0.716</td><td class="num">0.763</td></tr>
+        <tr><td class="tag">0.85</td><td>yes</td><td class="num">19</td><td class="num">0.847</td><td class="num">0.912</td></tr>
+        <tr><td class="tag">0.90</td><td>yes</td><td class="num">0</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose note">Those first ten rows are one row wearing ten labels. Because no training pair sits below 0.655, every candidate under it selects the same 43 compounds and reports the same error.</p>
+
+  <div class="basics">
+    <div class="label">In plain terms · the rule had a hole, and the run found it</div>
+    <p>The acceptance rule written in this plan was “take the lowest threshold whose compounds are predicted well enough”. Run literally, it returned 0.20 — not because anything was tested at 0.20, but because the measurement from a set of close analogues was being read as though it described distant ones.</p>
+    <p>The fix uses training data only: a threshold is admissible only if the calibration actually contains compounds near it. It changes no decision on the held series, where every compound sits below 0.3 under either version. The excluded rows are still printed, marked “no”, rather than quietly dropped.</p>
+  </div>
+
+  <p class="prose"><b>Gate A was set to 0.70</b>, where 41 of 43 compounds sit, with a mean absolute error of 0.640 pIC50 against 0.646 for the whole cohort. That is the edge of the evidence, not an optimum: inside the supported band, error is flat and then <em>worse</em> at the top. Even among close analogues, closeness does not predict accuracy — the same thing finding 1 showed among distant ones. <b>Gate B</b> took the cohort's floor, pIC50 5.03.</p>
+
+  <h3 style="margin:8px 0 0">Applied once to the held series</h3>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Gate results on the quinoxaline series">
+    <table>
+      <thead><tr><th>Baseline</th><th>Answered</th><th>Bound contradictions</th><th>Before the gate</th></tr></thead>
+      <tbody>
+        <tr><td class="tag">Median</td><td class="num">0 / 13</td><td class="num">0</td><td>7 of 7, MAE 0.905</td></tr>
+        <tr><td class="tag">Nearest neighbor</td><td class="num">0 / 13</td><td class="num">0</td><td>7 of 7, MAE 1.988</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose">All 13 quinoxalines sit between 0.135 and 0.284, far below 0.70, so the gate declined every one and returned their measured analogues instead. The fourteen bound contradictions Plan 01 recorded, seven per baseline, are gone. At the same threshold the gate would have answered <b>41 of the 43</b> training compounds, so it is not mute everywhere — it is mute on this series.</p>
+
+  <div class="card" style="border-left:4px solid var(--warn)">
+    <h3>The degeneracy check failed, as it should have</h3>
+    <p>A gate that never speaks cannot contradict a bound, so those two zeroes earn no credit. The check pre-registered in this plan caught exactly that and the run exits non-zero, with the reason written into the report rather than a clean score.</p>
+    <p class="note">This is the honest reading: the gate removed a real failure and bought no coverage on the one series we held out. Ligand can serve chemistry close to what it has measured, and at present nothing else.</p>
+  </div>
+
+  <details class="card">
+    <summary>Try it · Why not lower the threshold until something gets answered?</summary>
+    <p>To answer the most similar quinoxaline, 7f at 0.284, the threshold would have to drop to about 0.28 — a region where the calibration contains no compounds at all, so nothing is known about the error there. The one thing we do know is what the ungated run already showed: at these similarities both rules contradicted all seven bounds.</p>
+    <p>Lowering the threshold would buy coverage by discarding the evidence that justified having a threshold. That is the trap the sweep table's first ten rows describe.</p>
+  </details>
+</section>
+
 <section id="tests">
   <div class="section-head">
     <div class="eyebrow">Implementation review</div>
@@ -660,6 +717,7 @@ measured inactive (above 10,000 nM)
       <li>Rebuild from the same inputs and confirm the decisions CSV and both reports reproduce byte for byte, as the audit and benchmark already do.</li>
       <li>Re-run the four existing tests and both benchmark scripts to confirm this plan changed none of their output.</li>
     </ol>
+    <p class="note">All of these now run. <code>tests/test_gate.py</code> holds 14 checks covering the threshold rule, the boundaries, the bound accounting and the degeneracy guard; they pass under the gate's environment and skip under the plain one, where the four original tests still pass. Both gate reports and the decisions file rebuild byte for byte, and the audit, coverage, benchmark and holdout scripts reproduce their committed output unchanged.</p>
   </div>
   <div class="basics">
     <div class="label">In plain terms · a test that must fail</div>
@@ -676,14 +734,17 @@ measured inactive (above 10,000 nM)
     <div class="decision settled"><span class="k">D7</span><div class="q">Answered by this plan · When should Ligand withhold a potency estimate?</div>
       <p class="rec">Two gates: analogue support, fitted by leave-one-out on training data and allowed to decline everything; and measured range, which follows from the audit and needs no fitting. The similarity cut-off this decision originally implied is ruled out by findings 1 and 2.</p>
     </div>
-    <div class="decision"><span class="k">D8</span><div class="q">Open · What happens if the training curve is flat?</div>
-      <p class="rec">Recommendation: ship the analogue-only output and report it as the finding. If leave-one-out shows no similarity level where predictions are reliably better, Ligand gives no numeric potency for compounds outside their own series, and the shortlist leads with measured analogues and citations instead. That narrows the product promise, so it is yours to approve rather than mine to assume.</p>
+    <div class="decision settled"><span class="k">D8</span><div class="q">Answered by the run · What happens if the training curve is flat?</div>
+      <p class="rec">It was flat, and worse than flat: inside the band the cohort covers, error does not fall as similarity rises, and below 0.655 the cohort says nothing at all. So the threshold is the edge of the evidence rather than an optimum, and Ligand gives no numeric potency for a compound without a close measured analogue. The analogue-only output is what the held series received.</p>
     </div>
     <div class="decision"><span class="k">D9</span><div class="q">Open · Should we add measured inactive compounds to the cohort?</div>
       <p class="rec">Recommendation: yes, as the next source review after this plan. Without compounds measured above 10,000 nM, no model can learn the distinction the seven bounds test, and Gate B will keep declining the weak end forever. This means a new assay and publication review, so it is a separate piece of work with its own scope, not an addition to this one.</p>
     </div>
-    <div class="decision"><span class="k">D10</span><div class="q">Open · Do the quinoxalines stay frozen as the test set?</div>
-      <p class="rec">Recommendation: yes, and the frozen gate is applied to them exactly once. If we want a second attempt after seeing the result, that needs a new held series, as the fourth-series holdout did. Re-running a tuned gate on the same 13 compounds would turn a test into a fitting exercise.</p>
+    <div class="decision settled"><span class="k">D10</span><div class="q">Followed · Do the quinoxalines stay frozen as the test set?</div>
+      <p class="rec">Yes. The thresholds were written to <code>gate-thresholds.yaml</code> before the gate read a single test compound, and the series was scored once. A second attempt needs a new held series; re-running a tuned gate on the same 13 compounds would turn the test into a fitting exercise.</p>
+    </div>
+    <div class="decision"><span class="k">D11</span><div class="q">Open · What does Ligand promise for an unfamiliar series?</div>
+      <p class="rec">Recommendation: state the narrow promise and ship it. Ligand estimates potency for compounds close to something it has measured, and for everything else it returns measured analogues, citations and no number. That is demonstrably honest today and it is what the held series got. Widening it is a data problem, not a modelling one, which is what D9 buys. The alternative, holding the feature back until the data widens, leaves nothing to show and no measured baseline to improve on.</p>
     </div>
   </div>
   <p class="prose"><a href="plan-01-scope-audit.html">Plan 01</a> · <a href="../research-brief.md">Research brief and source review</a> · <a href="../../reports/egfr-quinoxaline-holdout.md">Fourth-series holdout</a></p>
@@ -718,7 +779,7 @@ measured inactive (above 10,000 nM)
 </section>
 
 <footer>
-  Ligand · Plan 02 · revision 1 · knowing when to say nothing. Findings computed from the committed prediction ledgers at <code>d0f3150</code>; no system was re-run.
+  Ligand · Plan 02 · revision 2 · knowing when to say nothing. The findings were computed from the committed prediction ledgers at <code>d0f3150</code>. The gate was calibrated on the 43 training analogues, frozen, and applied once to the held quinoxaline series; no baseline was re-run and no earlier report changed.
 </footer>
 
 </div>
