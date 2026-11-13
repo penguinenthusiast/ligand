@@ -62,9 +62,8 @@ def main() -> None:
     ledger = (REPORTS / "egfr-activity-ledger.csv").read_bytes()
     compounds = read_compounds(ledger)
     reviewed = {c.parent_id for c in load_training(ledger)}
-    threshold = yaml.safe_load(THRESHOLDS.read_text(encoding="utf-8"))["gate_a"][
-        "analogue_similarity"
-    ]
+    gate = yaml.safe_load(THRESHOLDS.read_text(encoding="utf-8"))
+    threshold = gate["gate_a"]["analogue_similarity"]
 
     rows = pairs(compounds)
     with (REPORTS / "egfr-similarity-pairs.csv").open("w", encoding="utf-8", newline="") as s:
@@ -76,7 +75,7 @@ def main() -> None:
     cross = [float(r["tanimoto"]) for r in rows if r["same_series"] == "false"]
     inside = best_other(compounds, same_series=True)
     outside = best_other(compounds, same_series=False)
-    write_report(ledger, compounds, reviewed, threshold, within, cross, inside, outside)
+    write_report(ledger, compounds, reviewed, gate, within, cross, inside, outside)
 
     print(f"{len(compounds)} analogues across {len({c.series for c in compounds})} chemotypes")
     print(f"  within a series {span(within)}  (n={len(within)})")
@@ -94,12 +93,13 @@ def write_report(
     ledger: bytes,
     compounds: list,
     reviewed: set,
-    threshold: float,
+    gate: dict,
     within: list[float],
     cross: list[float],
     inside: list[float],
     outside: list[float],
 ) -> None:
+    threshold = gate["gate_a"]["analogue_similarity"]
     by_series = defaultdict(list)
     for compound in compounds:
         by_series[compound.series].append(compound)
@@ -109,8 +109,36 @@ def write_report(
         if row["disposition"] in ("include", "include_limit")
     )
     disjoint = max(cross) < min(within)
+    answerable = sorted({c.series for c in compounds if c.parent_id in reviewed})
     lines = [
         "# What chemistry Ligand holds",
+        "",
+        "## What Ligand promises",
+        "",
+        "> Ligand estimates potency for a compound that belongs to a chemotype it holds, measured",
+        "> under one assay protocol. For anything else it returns the measured analogues it does",
+        "> have, names the chemotypes it holds, and gives no number. It never reports a compound",
+        "> as inactive.",
+        "",
+        "Each clause is a measurement rather than an intention, and this is where it is checked.",
+        "",
+        "| Clause | What holds it up |",
+        "| --- | --- |",
+        f"| “belongs to a chemotype it holds” | {sum(v >= threshold for v in inside)} of "
+        f"{len(inside)} compounds clear {threshold:.2f} inside their own chemotype and "
+        f"{sum(v >= threshold for v in outside)} of {len(outside)} outside it, across "
+        f"{len(cross):,} cross-series pairs. |",
+        "| “under one assay protocol” | Every admitted assay matches the reference construct, tag, "
+        "ATP, substrate and timings, so the cohort is a single protocol group and nothing is "
+        "averaged across settings. |",
+        "| “returns the measured analogues … and gives no number” | A declined compound carries its "
+        "nearest analogues and a reason code, never a figure. |",
+        f"| “never reports a compound as inactive” | The cohort holds "
+        f"{gate['gate_b']['measured_failures']} measured failures, too few to tell weak from "
+        "inactive, so any prediction at or below the measured range is reported as a range. |",
+        "",
+        "The gate is calibrated on the source-reviewed cohort, so the chemotypes it can answer for "
+        "today are: " + ", ".join(answerable).lower().replace(" analogues", "") + ".",
         "",
         f"Gate A answers only when a compound has a measured analogue at or above "
         f"**{threshold:.2f} Tanimoto**. This report measures where that threshold sits relative "

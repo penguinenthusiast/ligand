@@ -1,6 +1,10 @@
 # Ligand
 
-Ligand is a compound-screening workbench for discovery research. Its first milestone compares public ChEMBL assays for EGFR, BRAF and CDK2 to find a single protein form and assay context suitable for a predictive baseline.
+Ligand is a compound-screening workbench for discovery research.
+
+> **What Ligand promises.** Ligand estimates potency for a compound that belongs to a chemotype it holds, measured under one assay protocol. For anything else it returns the measured analogues it does have, names the chemotypes it holds, and gives no number. It never reports a compound as inactive.
+
+Every clause of that promise is a measurement, checked in the [coverage map](reports/egfr-coverage-map.md). Today the gate can answer for three chemotypes: indazoles, pyrazolopyrimidines and reversible aminopyrimidines. Its first milestone compares public ChEMBL assays for EGFR, BRAF and CDK2 to find a single protein form and assay context suitable for a predictive baseline.
 
 ## Run the pilot audit
 

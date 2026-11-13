@@ -1,5 +1,14 @@
 # Coverage gate on the held quinoxaline series
 
+## What Ligand promises
+
+Ligand estimates potency for a compound that belongs to a chemotype it holds, measured
+under one assay protocol. For anything else it returns the measured analogues it does
+have, names the chemotypes it holds, and gives no number. It never reports a compound as
+inactive.
+
+The gate is calibrated on 48 compounds in 3 chemotypes: indazole, pyrazolopyrimidine, reversible aminopyrimidine. A fourth, the pyridinylimidazoles, is in the cohort but carries no publication compound number, so it does not train and the gate cannot answer for it.
+
 Thresholds frozen on 2026-11-13 from the training cohort alone, then applied once
 to the 13 quinoxalines. No threshold was refitted after seeing this series.
 

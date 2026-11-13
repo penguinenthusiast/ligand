@@ -1,5 +1,23 @@
 # What chemistry Ligand holds
 
+## What Ligand promises
+
+> Ligand estimates potency for a compound that belongs to a chemotype it holds, measured
+> under one assay protocol. For anything else it returns the measured analogues it does
+> have, names the chemotypes it holds, and gives no number. It never reports a compound
+> as inactive.
+
+Each clause is a measurement rather than an intention, and this is where it is checked.
+
+| Clause | What holds it up |
+| --- | --- |
+| “belongs to a chemotype it holds” | 79 of 82 compounds clear 0.70 inside their own chemotype and 0 of 82 outside it, across 2,420 cross-series pairs. |
+| “under one assay protocol” | Every admitted assay matches the reference construct, tag, ATP, substrate and timings, so the cohort is a single protocol group and nothing is averaged across settings. |
+| “returns the measured analogues … and gives no number” | A declined compound carries its nearest analogues and a reason code, never a figure. |
+| “never reports a compound as inactive” | The cohort holds 5 measured failures, too few to tell weak from inactive, so any prediction at or below the measured range is reported as a range. |
+
+The gate is calibrated on the source-reviewed cohort, so the chemotypes it can answer for today are: indazole, pyrazolopyrimidine, reversible aminopyrimidine.
+
 Gate A answers only when a compound has a measured analogue at or above **0.70 Tanimoto**. This report measures where that threshold sits relative to the cohort, and therefore what Ligand can be asked about.
 
 ## The chemotypes

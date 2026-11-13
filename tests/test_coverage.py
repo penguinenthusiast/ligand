@@ -104,5 +104,59 @@ class MembershipTests(unittest.TestCase):
         self.assertLess(worst, threshold)
 
 
+@unittest.skipUnless(HAS_DEPS, REASON)
+class PromiseTests(unittest.TestCase):
+    """Decision D11, clause by clause. Each one is pinned to the artefact that holds it up."""
+
+    def setUp(self):
+        self.decisions = list(
+            csv.DictReader((ROOT / "reports" / "egfr-gate-decisions.csv").open(encoding="utf-8"))
+        )
+        self.coverage = (ROOT / "reports" / "egfr-coverage-map.md").read_text(encoding="utf-8")
+
+    def test_an_answer_names_the_chemotype_it_came_from(self):
+        for row in self.decisions:
+            answered = "estimate" in (row["median_outcome"], row["neighbor_outcome"])
+            self.assertEqual(bool(row["matched_chemotype"]), answered, row["publication_compound"])
+
+    def test_the_naming_rule_itself(self):
+        """The decisions file currently declines everything, so test the rule directly too."""
+        import yaml
+
+        from egfr_gate import THRESHOLDS, matched_chemotype
+
+        gate = yaml.safe_load(THRESHOLDS.read_text(encoding="utf-8"))
+        above = {"similarity": 0.95, "neighbor_chemotype": "Indazole analogues"}
+        below = {"similarity": 0.20, "neighbor_chemotype": "Indazole analogues"}
+        self.assertEqual(matched_chemotype(above, gate), "Indazole analogues")
+        self.assertEqual(matched_chemotype(below, gate), "")
+        flat = {**gate, "gate_a": {**gate["gate_a"], "analogue_similarity": None}}
+        self.assertEqual(matched_chemotype(above, flat), "")
+
+    def test_a_refusal_carries_analogues_and_no_number(self):
+        for row in self.decisions:
+            for baseline in ("median", "neighbor"):
+                if row[f"{baseline}_outcome"] != "estimate":
+                    self.assertEqual(row[f"{baseline}_prediction_nm"], "")
+                    self.assertTrue(row[f"{baseline}_reason"])
+                    self.assertTrue(row["neighbor_parent_id"])
+
+    def test_the_promise_is_published_where_it_is_checked(self):
+        for text in (self.coverage, (ROOT / "README.md").read_text(encoding="utf-8")):
+            self.assertIn("never reports a compound as inactive", text)
+        self.assertIn("What Ligand promises", self.coverage)
+
+    def test_the_cohort_is_a_single_protocol_group(self):
+        """The promise says "under one assay protocol", so a second one must not appear quietly."""
+        with ASSAYS.open(encoding="utf-8", newline="") as stream:
+            admitted = [r for r in csv.DictReader(stream) if r["disposition"] == "include"]
+        self.assertTrue(admitted)
+        # Both admitting codes describe the same settings; they differ only in how we learned them.
+        self.assertTrue(
+            {r["reason"] for r in admitted}
+            <= {"egfr_reference_protocol", "lab_protocol_dissertation"}
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

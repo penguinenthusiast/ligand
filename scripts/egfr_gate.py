@@ -367,6 +367,7 @@ def load_holdout(train: list) -> list[dict]:
                 "neighbor_pic50": neighbor.pic50,
                 "neighbor_censored": neighbor.censored,
                 "neighbor_parent_id": neighbor.parent_id,
+                "neighbor_chemotype": neighbor.series,
                 "similarity": similarity,
             }
         )
@@ -408,6 +409,18 @@ def score(rows: list[dict], baseline: str, gate: dict) -> dict:
     }
 
 
+def matched_chemotype(row: dict, gate: dict) -> str:
+    """The chemotype an answer came from, or empty when the gate declines.
+
+    Membership is the whole reason Gate A allows a number, so an answer says which family it
+    borrowed from and a refusal names none (decision D11).
+    """
+    threshold = gate["gate_a"]["analogue_similarity"]
+    if threshold is None or row["similarity"] < threshold:
+        return ""
+    return row["neighbor_chemotype"]
+
+
 def degenerate_baselines(scores: dict) -> list[str]:
     """Baselines that answered everything or nothing.
 
@@ -434,7 +447,9 @@ def apply_gate() -> int:
             "relation": row["relation"],
             "reported_ic50_nm": row["reported_ic50_nm"],
             "neighbor_parent_id": row["neighbor_parent_id"],
+            "neighbor_chemotype": row["neighbor_chemotype"],
             "neighbor_tanimoto": f"{row['similarity']:.8f}",
+            "matched_chemotype": matched_chemotype(row, gate),
         }
         for baseline in baselines:
             outcome, reason = decide(row, baseline, gate)
@@ -456,7 +471,7 @@ def apply_gate() -> int:
         sum(r["similarity"] >= threshold for r in loo) if threshold is not None else 0
     )
     degenerate = degenerate_baselines(scores)
-    write_gate_report(gate, rows, scores, loo, train_cover, degenerate)
+    write_gate_report(gate, rows, scores, loo, train_cover, degenerate, train)
 
     for baseline in baselines:
         s = scores[baseline]
@@ -484,11 +499,25 @@ def write_gate_report(
     loo: list[dict],
     train_cover: int,
     degenerate: list[str],
+    train: list,
 ) -> None:
     threshold = gate["gate_a"]["analogue_similarity"]
     shown = "none" if threshold is None else f"{threshold:.2f}"
+    held = sorted({compound.series for compound in train})
     lines = [
         "# Coverage gate on the held quinoxaline series",
+        "",
+        "## What Ligand promises",
+        "",
+        "Ligand estimates potency for a compound that belongs to a chemotype it holds, measured",
+        "under one assay protocol. For anything else it returns the measured analogues it does",
+        "have, names the chemotypes it holds, and gives no number. It never reports a compound as",
+        "inactive.",
+        "",
+        f"The gate is calibrated on {len(train)} compounds in {len(held)} chemotypes: "
+        + ", ".join(held).lower().replace(" analogues", "")
+        + ". A fourth, the pyridinylimidazoles, is in the cohort but carries no publication "
+        "compound number, so it does not train and the gate cannot answer for it.",
         "",
         f"Thresholds frozen on {gate['frozen_on']} from the training cohort alone, then applied once",
         "to the 13 quinoxalines. No threshold was refitted after seeing this series.",
