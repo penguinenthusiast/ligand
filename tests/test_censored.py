@@ -71,7 +71,8 @@ class CohortTests(unittest.TestCase):
 
     def test_the_cohort_carries_exact_values_and_failures(self):
         censored = [c for c in self.compounds if c.censored]
-        self.assertEqual(len(self.compounds), 54)
+        # 48 analogues from the three original series, plus the fourth chemotype Plan 04 admitted.
+        self.assertEqual(len(self.compounds), 82)
         self.assertEqual(len(censored), 6)
         self.assertTrue(all(c.relation == ">" for c in censored))
 

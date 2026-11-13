@@ -24,8 +24,14 @@ SERIES_COUNTS = {
     "Indazole analogues": (15, 3),
     "Pyrazolopyrimidine analogues": (23, 3),
     "Reversible aminopyrimidine analogues": (10, 0),
+    "Pyridinylimidazole analogues": (28, 0),
 }
-CONTROL_COUNTS = (6, 0)
+# Measured under the same protocol but not chemotypes, so they never form a holdout fold: the six
+# named controls, and a focused screen of diverse known inhibitors (Plan 04).
+NON_SERIES = {"Reference controls": (7, 0), "Covalent screening panel": (6, 0)}
+# An assay admitted on the laboratory's documented protocol rather than its own methods section
+# carries the weaker reason code, so the difference stays visible downstream.
+PROTOCOL_REASONS = ("egfr_reference_protocol", "lab_protocol_dissertation")
 MORGAN_GENERATOR = rdFingerprintGenerator.GetMorganGenerator(
     radius=2, fpSize=2048, includeChirality=True
 )
@@ -105,7 +111,7 @@ def read_compounds(ledger: bytes) -> list[Compound]:
     )
     expected = {
         (series, kind): n
-        for series, pair in {**SERIES_COUNTS, "Reference controls": CONTROL_COUNTS}.items()
+        for series, pair in {**SERIES_COUNTS, **NON_SERIES}.items()
         for kind, n in zip(("exact", "limit"), pair, strict=True)
         if n
     }
@@ -115,22 +121,18 @@ def read_compounds(ledger: bytes) -> list[Compound]:
     parents, structures = set(), set()
     compounds = []
     for row in rows:
-        if row["series"] == "Reference controls":
+        if row["series"] in NON_SERIES:
             continue
         activity_id = row["activity_id"]
         parent = row["parent_id"]
         ic50 = float(row["value"])
-        reasons = (
-            "non_exact_relation;egfr_reference_protocol"
-            if row["relation"] == ">"
-            else "egfr_reference_protocol"
-        )
+        prefix = "non_exact_relation;" if row["relation"] == ">" else ""
         if (
             (row["standard_type"], row["units"]) != ("IC50", "nM")
             or row["relation"] not in ("=", ">")
             or not isfinite(ic50)
             or ic50 <= 0
-            or row["reason_codes"] != reasons
+            or row["reason_codes"] not in [prefix + r for r in PROTOCOL_REASONS]
         ):
             raise ValueError(f"invalid reference label for activity {activity_id}")
         molecule = Chem.MolFromSmiles(row["reported_smiles"])

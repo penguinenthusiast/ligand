@@ -21,50 +21,50 @@ activity_id,assay_id,document_id,molecule_id,parent_id,reported_smiles,standard_
 18039999,CHEMBL4009506,CHEMBL4007434,CHEMBL4074766,CHEMBL4074766,C=CC(=O)Nc1cc(Nc2n[nH]c3ccccc23)c(OC)cc1N(C)CCN(C)C,IC50,=,9272.0,nM,include,egfr_reference_protocol,Indazole analogues
 18040000,CHEMBL4009506,CHEMBL4007434,CHEMBL4069284,CHEMBL4069284,CCC(=O)Nc1cc(Nc2n[nH]c3ccccc23)ccc1N(C)CCN(C)C,IC50,>,10000.0,nM,include_limit,non_exact_relation;egfr_reference_protocol,Indazole analogues
 18040001,CHEMBL4009506,CHEMBL4007434,CHEMBL4090330,CHEMBL4090330,C=CC(=O)Nc1cc(Nc2n[nH]c3ccccc23)ccc1N(C)CCN(C)C,IC50,>,10000.0,nM,include_limit,non_exact_relation;egfr_reference_protocol,Indazole analogues
-18060504,CHEMBL4013156,CHEMBL4011631,CHEMBL4064942,CHEMBL4064942,CN(C)C(=O)CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,9.0,nM,needs_review,atp_unconfirmed,
-18060505,CHEMBL4013156,CHEMBL4011631,CHEMBL4091569,CHEMBL4091569,OCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,11.0,nM,needs_review,atp_unconfirmed,
-18060506,CHEMBL4013156,CHEMBL4011631,CHEMBL4067255,CHEMBL4067255,Fc1ccc(-c2nc(SCCN3CCOCC3)[nH]c2-c2ccnc(Nc3ccccc3)c2)cc1,IC50,=,183.0,nM,needs_review,atp_unconfirmed,
-18060507,CHEMBL4013156,CHEMBL4011631,CHEMBL4081860,CHEMBL4081860,NCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,4.8,nM,needs_review,atp_unconfirmed,
-18060508,CHEMBL4013156,CHEMBL4011631,CHEMBL4071012,CHEMBL4071012,C=CC(=O)NCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,1.6,nM,needs_review,atp_unconfirmed,
-18060509,CHEMBL4013156,CHEMBL4011631,CHEMBL4102224,CHEMBL4102224,CCC(=O)NCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,33.0,nM,needs_review,atp_unconfirmed,
-18060510,CHEMBL4013156,CHEMBL4011631,CHEMBL4062543,CHEMBL4062543,C=CC(=O)NCCSc1nc(-c2ccccc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,12.0,nM,needs_review,atp_unconfirmed,
-18060511,CHEMBL4013156,CHEMBL4011631,CHEMBL4084248,CHEMBL4084248,C=CC(=O)NCCSc1nc(-c2ccc(F)c(C(F)(F)F)c2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,45.0,nM,needs_review,atp_unconfirmed,
-18060512,CHEMBL4013156,CHEMBL4011631,CHEMBL4071180,CHEMBL4071180,CN(C)C/C=C/C(=O)NCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,2.7,nM,needs_review,atp_unconfirmed,
-18060569,CHEMBL4013156,CHEMBL4011631,CHEMBL4090686,CHEMBL4090686,CCC(=O)Nc1ccc(OC)c(Nc2cc(-c3[nH]c(CCCO)nc3-c3ccc(F)cc3)ccn2)c1,IC50,<,1.0,nM,exclude,non_exact_relation;atp_unconfirmed,
-18060570,CHEMBL4013156,CHEMBL4011631,CHEMBL4101193,CHEMBL4101193,CCC(=O)Nc1ccc(OC)c(Nc2cc(-c3cnc(SC)[nH]3)ccn2)c1,IC50,=,1767.0,nM,needs_review,atp_unconfirmed,
-18060571,CHEMBL4013156,CHEMBL4011631,CHEMBL4079393,CHEMBL4079393,C=CC(=O)Nc1cccc(Nc2cc(-c3[nH]c(SCCNC(=O)CC)nc3-c3ccccc3)ccn2)c1,IC50,<,1.0,nM,exclude,non_exact_relation;atp_unconfirmed,
-18060592,CHEMBL4013156,CHEMBL4011631,CHEMBL4076854,CHEMBL4076854,C=CC(=O)Nc1ccc(OC)c(Nc2cc(-c3cnc(SC)[nH]3)ccn2)c1,IC50,=,17.0,nM,needs_review,atp_unconfirmed,
-18060593,CHEMBL4013156,CHEMBL4011631,CHEMBL4087268,CHEMBL4087268,C=CC(=O)Nc1cccc(Nc2cc(-c3[nH]c(SC)nc3-c3ccc(F)cc3)ccn2)c1,IC50,<,1.0,nM,exclude,non_exact_relation;atp_unconfirmed,
-18060594,CHEMBL4013156,CHEMBL4011631,CHEMBL4061473,CHEMBL4061473,C=CC(=O)N1CCC[C@@H]1CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,28.0,nM,needs_review,atp_unconfirmed,
-18060597,CHEMBL4013156,CHEMBL4011631,CHEMBL4071368,CHEMBL4071368,C=CC(=O)Nc1cc(Nc2cc(-c3[nH]c(SC)nc3-c3ccc(F)cc3)ccn2)cc(N2CCN(C)CC2)c1,IC50,<,1.0,nM,exclude,non_exact_relation;atp_unconfirmed,
-18060598,CHEMBL4013156,CHEMBL4011631,CHEMBL4082362,CHEMBL4082362,C=CC(=O)Nc1ccc(OC)c(Nc2cc(-c3[nH]c(SC)nc3C3CCCC3)ccn2)c1,IC50,<,1.0,nM,exclude,non_exact_relation;atp_unconfirmed,
-18060599,CHEMBL4013156,CHEMBL4011631,CHEMBL4096980,CHEMBL4096980,C=CC(=O)Nc1ccc(OC)c(Nc2cc(-c3[nH]c(SC)nc3-c3ccc4ccccc4c3)ccn2)c1,IC50,<,1.0,nM,exclude,non_exact_relation;atp_unconfirmed,
-18060600,CHEMBL4013156,CHEMBL4011631,CHEMBL1229592,CHEMBL1229592,C=CC(=O)Nc1cccc(Oc2nc(Nc3ccc(N4CCN(C)CC4)cc3OC)ncc2Cl)c1,IC50,=,11.0,nM,needs_review,atp_unconfirmed,
-18060601,CHEMBL4013156,CHEMBL4011631,CHEMBL4076363,CHEMBL4076363,NCCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,55.0,nM,needs_review,atp_unconfirmed,
-18060619,CHEMBL4013156,CHEMBL4011631,CHEMBL4100377,CHEMBL4100377,C=CC(=O)Nc1ccc(OC)c(Nc2cc(-c3[nH]c(SC)nc3C3CCC3)ccn2)c1,IC50,<,1.0,nM,exclude,non_exact_relation;atp_unconfirmed,
-18060620,CHEMBL4013156,CHEMBL4011631,CHEMBL4068092,CHEMBL4068092,C=CC(=O)NCc1cn(Cc2cccc(Nc3cc(-c4[nH]c(SC)nc4-c4ccc(F)cc4)ccn3)c2)nn1,IC50,=,164.0,nM,needs_review,atp_unconfirmed,
-18060621,CHEMBL4013156,CHEMBL4011631,CHEMBL1173655,CHEMBL1173655,CN(C)C/C=C/C(=O)Nc1cc2c(Nc3ccc(F)c(Cl)c3)ncnc2cc1O[C@H]1CCOC1,IC50,<,1.0,nM,exclude,non_exact_relation;atp_unconfirmed,
-18060622,CHEMBL4013156,CHEMBL4011631,CHEMBL4081732,CHEMBL4081732,N#CCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,109.0,nM,needs_review,atp_unconfirmed,
-18060624,CHEMBL4013156,CHEMBL4011631,CHEMBL4100777,CHEMBL4100777,C=CC(=O)Nc1cccc(Nc2cc(-c3[nH]c(SC)nc3-c3ccc(F)cc3)ccn2)n1,IC50,<,1.0,nM,exclude,non_exact_relation;atp_unconfirmed,
-18060632,CHEMBL4013156,CHEMBL4011631,CHEMBL4062722,CHEMBL4062722,CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3cc(F)cc([N+](=O)[O-])c3)c2)[nH]1,IC50,=,265.0,nM,needs_review,atp_unconfirmed,
-18060633,CHEMBL4013156,CHEMBL4011631,CHEMBL4098072,CHEMBL4098072,C=CC(=O)Nc1ccc(OC)c(Nc2cc(-c3[nH]c(SC)nc3-c3ccc(F)cc3)ccn2)c1,IC50,<,1.0,nM,exclude,non_exact_relation;atp_unconfirmed,
-18060634,CHEMBL4013156,CHEMBL4011631,CHEMBL4086078,CHEMBL4086078,C=CC(=O)N1CCC(Sc2nc(-c3ccc(F)cc3)c(-c3ccnc(Nc4ccccc4)c3)[nH]2)C1,IC50,=,217.0,nM,needs_review,atp_unconfirmed,
-18060635,CHEMBL4013156,CHEMBL4011631,CHEMBL321494,CHEMBL321494,CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,24.0,nM,needs_review,atp_unconfirmed,
-18060663,CHEMBL4013156,CHEMBL4011631,CHEMBL4100860,CHEMBL4100860,C=CC(=O)Nc1ccc(OC)c(Nc2cc(-c3[nH]c(CCCO)nc3-c3ccc(F)cc3)ccn2)c1,IC50,<,1.0,nM,exclude,non_exact_relation;atp_unconfirmed,
-18060664,CHEMBL4013156,CHEMBL4011631,CHEMBL4102577,CHEMBL4102577,CCC(=O)Nc1cccc(Nc2cc(-c3[nH]c(SC)nc3-c3ccc(F)cc3)ccn2)c1,IC50,=,22.0,nM,needs_review,atp_unconfirmed,
-18060665,CHEMBL4013156,CHEMBL4011631,CHEMBL4070707,CHEMBL4070707,C=CC(=O)N1CCC[C@H]1CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,19.0,nM,needs_review,atp_unconfirmed,
-18060696,CHEMBL4013156,CHEMBL4011631,CHEMBL4060003,CHEMBL4060003,C=CC(=O)Nc1cc(Nc2cc(-c3[nH]c(SC)nc3-c3ccc(F)cc3)ccn2)cc(N2CCOCC2)c1,IC50,<,1.0,nM,exclude,non_exact_relation;atp_unconfirmed,
-18060697,CHEMBL4013156,CHEMBL4011631,CHEMBL4082884,CHEMBL4082884,C=CC(=O)Nc1ccc(OC)c(Nc2cc(-c3[nH]c(SC)nc3C(C)(C)C)ccn2)c1,IC50,=,57.0,nM,needs_review,atp_unconfirmed,
-18060698,CHEMBL4013156,CHEMBL4011631,CHEMBL4078963,CHEMBL4078963,C=CC(=O)Nc1ccc(OC)c(Nc2cc(-c3[nH]c(SC)nc3-c3cccs3)ccn2)c1,IC50,<,1.0,nM,exclude,non_exact_relation;atp_unconfirmed,
-18060699,CHEMBL4013156,CHEMBL4011631,CHEMBL3353410,CHEMBL3353410,C=CC(=O)Nc1cc(Nc2nccc(-c3cn(C)c4ccccc34)n2)c(OC)cc1N(C)CCN(C)C,IC50,=,1.6,nM,needs_review,atp_unconfirmed,
-18060700,CHEMBL4013156,CHEMBL4011631,CHEMBL4089601,CHEMBL4089601,C=CC(=O)NCCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,16.0,nM,needs_review,atp_unconfirmed,
-18060728,CHEMBL4013156,CHEMBL4011631,CHEMBL4098412,CHEMBL4098412,CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3cc(N4CCN(C)CC4)cc([N+](=O)[O-])c3)c2)[nH]1,IC50,=,2.1,nM,needs_review,atp_unconfirmed,
-18060729,CHEMBL4013156,CHEMBL4011631,CHEMBL4105526,CHEMBL4105526,C=CC(=O)Nc1ccc(OC)c(Nc2cc(-c3[nH]c(SC)nc3C3CC3)ccn2)c1,IC50,=,2.3,nM,needs_review,atp_unconfirmed,
-18060730,CHEMBL4013156,CHEMBL4011631,CHEMBL4089279,CHEMBL4089279,C=CC(=O)NCc1cccc(Nc2cc(-c3[nH]c(SC)nc3-c3ccc(F)cc3)ccn2)c1,IC50,=,16.0,nM,needs_review,atp_unconfirmed,
-18060731,CHEMBL4013156,CHEMBL4011631,CHEMBL939,CHEMBL939,COc1cc2ncnc(Nc3ccc(F)c(Cl)c3)c2cc1OCCCN1CCOCC1,IC50,<,1.0,nM,exclude,non_exact_relation;potential_duplicate;atp_unconfirmed,
-18060732,CHEMBL4013156,CHEMBL4011631,CHEMBL4092003,CHEMBL4092003,CC(=O)CCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,185.0,nM,needs_review,atp_unconfirmed,
-18060734,CHEMBL4013156,CHEMBL4011631,CHEMBL4086878,CHEMBL4086878,C=CC(=O)Nc1ccc(OC)c(Nc2cc(-c3[nH]c(SC)nc3C)ccn2)c1,IC50,=,32.0,nM,needs_review,atp_unconfirmed,
-18060735,CHEMBL4013156,CHEMBL4011631,CHEMBL4094927,CHEMBL4094927,CCC(=O)Nc1ccc(OC)c(Nc2cc(-c3[nH]c(SC)nc3-c3ccc(F)cc3)ccn2)c1,IC50,<,1.0,nM,exclude,non_exact_relation;atp_unconfirmed,
+18060504,CHEMBL4013156,CHEMBL4011631,CHEMBL4064942,CHEMBL4064942,CN(C)C(=O)CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,9.0,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060505,CHEMBL4013156,CHEMBL4011631,CHEMBL4091569,CHEMBL4091569,OCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,11.0,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060506,CHEMBL4013156,CHEMBL4011631,CHEMBL4067255,CHEMBL4067255,Fc1ccc(-c2nc(SCCN3CCOCC3)[nH]c2-c2ccnc(Nc3ccccc3)c2)cc1,IC50,=,183.0,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060507,CHEMBL4013156,CHEMBL4011631,CHEMBL4081860,CHEMBL4081860,NCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,4.8,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060508,CHEMBL4013156,CHEMBL4011631,CHEMBL4071012,CHEMBL4071012,C=CC(=O)NCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,1.6,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060509,CHEMBL4013156,CHEMBL4011631,CHEMBL4102224,CHEMBL4102224,CCC(=O)NCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,33.0,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060510,CHEMBL4013156,CHEMBL4011631,CHEMBL4062543,CHEMBL4062543,C=CC(=O)NCCSc1nc(-c2ccccc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,12.0,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060511,CHEMBL4013156,CHEMBL4011631,CHEMBL4084248,CHEMBL4084248,C=CC(=O)NCCSc1nc(-c2ccc(F)c(C(F)(F)F)c2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,45.0,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060512,CHEMBL4013156,CHEMBL4011631,CHEMBL4071180,CHEMBL4071180,CN(C)C/C=C/C(=O)NCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,2.7,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060569,CHEMBL4013156,CHEMBL4011631,CHEMBL4090686,CHEMBL4090686,CCC(=O)Nc1ccc(OC)c(Nc2cc(-c3[nH]c(CCCO)nc3-c3ccc(F)cc3)ccn2)c1,IC50,<,1.0,nM,include_limit,non_exact_relation;lab_protocol_dissertation,Pyridinylimidazole analogues
+18060570,CHEMBL4013156,CHEMBL4011631,CHEMBL4101193,CHEMBL4101193,CCC(=O)Nc1ccc(OC)c(Nc2cc(-c3cnc(SC)[nH]3)ccn2)c1,IC50,=,1767.0,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060571,CHEMBL4013156,CHEMBL4011631,CHEMBL4079393,CHEMBL4079393,C=CC(=O)Nc1cccc(Nc2cc(-c3[nH]c(SCCNC(=O)CC)nc3-c3ccccc3)ccn2)c1,IC50,<,1.0,nM,include_limit,non_exact_relation;lab_protocol_dissertation,Pyridinylimidazole analogues
+18060592,CHEMBL4013156,CHEMBL4011631,CHEMBL4076854,CHEMBL4076854,C=CC(=O)Nc1ccc(OC)c(Nc2cc(-c3cnc(SC)[nH]3)ccn2)c1,IC50,=,17.0,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060593,CHEMBL4013156,CHEMBL4011631,CHEMBL4087268,CHEMBL4087268,C=CC(=O)Nc1cccc(Nc2cc(-c3[nH]c(SC)nc3-c3ccc(F)cc3)ccn2)c1,IC50,<,1.0,nM,include_limit,non_exact_relation;lab_protocol_dissertation,Pyridinylimidazole analogues
+18060594,CHEMBL4013156,CHEMBL4011631,CHEMBL4061473,CHEMBL4061473,C=CC(=O)N1CCC[C@@H]1CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,28.0,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060597,CHEMBL4013156,CHEMBL4011631,CHEMBL4071368,CHEMBL4071368,C=CC(=O)Nc1cc(Nc2cc(-c3[nH]c(SC)nc3-c3ccc(F)cc3)ccn2)cc(N2CCN(C)CC2)c1,IC50,<,1.0,nM,include_limit,non_exact_relation;lab_protocol_dissertation,Pyridinylimidazole analogues
+18060598,CHEMBL4013156,CHEMBL4011631,CHEMBL4082362,CHEMBL4082362,C=CC(=O)Nc1ccc(OC)c(Nc2cc(-c3[nH]c(SC)nc3C3CCCC3)ccn2)c1,IC50,<,1.0,nM,include_limit,non_exact_relation;lab_protocol_dissertation,Pyridinylimidazole analogues
+18060599,CHEMBL4013156,CHEMBL4011631,CHEMBL4096980,CHEMBL4096980,C=CC(=O)Nc1ccc(OC)c(Nc2cc(-c3[nH]c(SC)nc3-c3ccc4ccccc4c3)ccn2)c1,IC50,<,1.0,nM,include_limit,non_exact_relation;lab_protocol_dissertation,Pyridinylimidazole analogues
+18060600,CHEMBL4013156,CHEMBL4011631,CHEMBL1229592,CHEMBL1229592,C=CC(=O)Nc1cccc(Oc2nc(Nc3ccc(N4CCN(C)CC4)cc3OC)ncc2Cl)c1,IC50,=,11.0,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060601,CHEMBL4013156,CHEMBL4011631,CHEMBL4076363,CHEMBL4076363,NCCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,55.0,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060619,CHEMBL4013156,CHEMBL4011631,CHEMBL4100377,CHEMBL4100377,C=CC(=O)Nc1ccc(OC)c(Nc2cc(-c3[nH]c(SC)nc3C3CCC3)ccn2)c1,IC50,<,1.0,nM,include_limit,non_exact_relation;lab_protocol_dissertation,Pyridinylimidazole analogues
+18060620,CHEMBL4013156,CHEMBL4011631,CHEMBL4068092,CHEMBL4068092,C=CC(=O)NCc1cn(Cc2cccc(Nc3cc(-c4[nH]c(SC)nc4-c4ccc(F)cc4)ccn3)c2)nn1,IC50,=,164.0,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060621,CHEMBL4013156,CHEMBL4011631,CHEMBL1173655,CHEMBL1173655,CN(C)C/C=C/C(=O)Nc1cc2c(Nc3ccc(F)c(Cl)c3)ncnc2cc1O[C@H]1CCOC1,IC50,<,1.0,nM,include_limit,non_exact_relation;lab_protocol_dissertation,Pyridinylimidazole analogues
+18060622,CHEMBL4013156,CHEMBL4011631,CHEMBL4081732,CHEMBL4081732,N#CCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,109.0,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060624,CHEMBL4013156,CHEMBL4011631,CHEMBL4100777,CHEMBL4100777,C=CC(=O)Nc1cccc(Nc2cc(-c3[nH]c(SC)nc3-c3ccc(F)cc3)ccn2)n1,IC50,<,1.0,nM,include_limit,non_exact_relation;lab_protocol_dissertation,Pyridinylimidazole analogues
+18060632,CHEMBL4013156,CHEMBL4011631,CHEMBL4062722,CHEMBL4062722,CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3cc(F)cc([N+](=O)[O-])c3)c2)[nH]1,IC50,=,265.0,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060633,CHEMBL4013156,CHEMBL4011631,CHEMBL4098072,CHEMBL4098072,C=CC(=O)Nc1ccc(OC)c(Nc2cc(-c3[nH]c(SC)nc3-c3ccc(F)cc3)ccn2)c1,IC50,<,1.0,nM,include_limit,non_exact_relation;lab_protocol_dissertation,Pyridinylimidazole analogues
+18060634,CHEMBL4013156,CHEMBL4011631,CHEMBL4086078,CHEMBL4086078,C=CC(=O)N1CCC(Sc2nc(-c3ccc(F)cc3)c(-c3ccnc(Nc4ccccc4)c3)[nH]2)C1,IC50,=,217.0,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060635,CHEMBL4013156,CHEMBL4011631,CHEMBL321494,CHEMBL321494,CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,24.0,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060663,CHEMBL4013156,CHEMBL4011631,CHEMBL4100860,CHEMBL4100860,C=CC(=O)Nc1ccc(OC)c(Nc2cc(-c3[nH]c(CCCO)nc3-c3ccc(F)cc3)ccn2)c1,IC50,<,1.0,nM,include_limit,non_exact_relation;lab_protocol_dissertation,Pyridinylimidazole analogues
+18060664,CHEMBL4013156,CHEMBL4011631,CHEMBL4102577,CHEMBL4102577,CCC(=O)Nc1cccc(Nc2cc(-c3[nH]c(SC)nc3-c3ccc(F)cc3)ccn2)c1,IC50,=,22.0,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060665,CHEMBL4013156,CHEMBL4011631,CHEMBL4070707,CHEMBL4070707,C=CC(=O)N1CCC[C@H]1CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,19.0,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060696,CHEMBL4013156,CHEMBL4011631,CHEMBL4060003,CHEMBL4060003,C=CC(=O)Nc1cc(Nc2cc(-c3[nH]c(SC)nc3-c3ccc(F)cc3)ccn2)cc(N2CCOCC2)c1,IC50,<,1.0,nM,include_limit,non_exact_relation;lab_protocol_dissertation,Pyridinylimidazole analogues
+18060697,CHEMBL4013156,CHEMBL4011631,CHEMBL4082884,CHEMBL4082884,C=CC(=O)Nc1ccc(OC)c(Nc2cc(-c3[nH]c(SC)nc3C(C)(C)C)ccn2)c1,IC50,=,57.0,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060698,CHEMBL4013156,CHEMBL4011631,CHEMBL4078963,CHEMBL4078963,C=CC(=O)Nc1ccc(OC)c(Nc2cc(-c3[nH]c(SC)nc3-c3cccs3)ccn2)c1,IC50,<,1.0,nM,include_limit,non_exact_relation;lab_protocol_dissertation,Pyridinylimidazole analogues
+18060699,CHEMBL4013156,CHEMBL4011631,CHEMBL3353410,CHEMBL3353410,C=CC(=O)Nc1cc(Nc2nccc(-c3cn(C)c4ccccc34)n2)c(OC)cc1N(C)CCN(C)C,IC50,=,1.6,nM,include,lab_protocol_dissertation,Reference controls
+18060700,CHEMBL4013156,CHEMBL4011631,CHEMBL4089601,CHEMBL4089601,C=CC(=O)NCCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,16.0,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060728,CHEMBL4013156,CHEMBL4011631,CHEMBL4098412,CHEMBL4098412,CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3cc(N4CCN(C)CC4)cc([N+](=O)[O-])c3)c2)[nH]1,IC50,=,2.1,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060729,CHEMBL4013156,CHEMBL4011631,CHEMBL4105526,CHEMBL4105526,C=CC(=O)Nc1ccc(OC)c(Nc2cc(-c3[nH]c(SC)nc3C3CC3)ccn2)c1,IC50,=,2.3,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060730,CHEMBL4013156,CHEMBL4011631,CHEMBL4089279,CHEMBL4089279,C=CC(=O)NCc1cccc(Nc2cc(-c3[nH]c(SC)nc3-c3ccc(F)cc3)ccn2)c1,IC50,=,16.0,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060731,CHEMBL4013156,CHEMBL4011631,CHEMBL939,CHEMBL939,COc1cc2ncnc(Nc3ccc(F)c(Cl)c3)c2cc1OCCCN1CCOCC1,IC50,<,1.0,nM,exclude,non_exact_relation;potential_duplicate;lab_protocol_dissertation,
+18060732,CHEMBL4013156,CHEMBL4011631,CHEMBL4092003,CHEMBL4092003,CC(=O)CCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,IC50,=,185.0,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060734,CHEMBL4013156,CHEMBL4011631,CHEMBL4086878,CHEMBL4086878,C=CC(=O)Nc1ccc(OC)c(Nc2cc(-c3[nH]c(SC)nc3C)ccn2)c1,IC50,=,32.0,nM,include,lab_protocol_dissertation,Pyridinylimidazole analogues
+18060735,CHEMBL4013156,CHEMBL4011631,CHEMBL4094927,CHEMBL4094927,CCC(=O)Nc1ccc(OC)c(Nc2cc(-c3[nH]c(SC)nc3-c3ccc(F)cc3)ccn2)c1,IC50,<,1.0,nM,include_limit,non_exact_relation;lab_protocol_dissertation,Pyridinylimidazole analogues
 18060751,CHEMBL4013166,CHEMBL4011631,CHEMBL4071012,CHEMBL4071012,C=CC(=O)NCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,Ki,=,1.6,nM,exclude,incompatible_endpoint;kinetic_endpoint,
 18060752,CHEMBL4013166,CHEMBL4011631,CHEMBL3353410,CHEMBL3353410,C=CC(=O)Nc1cc(Nc2nccc(-c3cn(C)c4ccccc34)n2)c(OC)cc1N(C)CCN(C)C,Ki,=,14.0,nM,exclude,incompatible_endpoint;kinetic_endpoint,
 18060753,CHEMBL4013166,CHEMBL4011631,CHEMBL4098072,CHEMBL4098072,C=CC(=O)Nc1ccc(OC)c(Nc2cc(-c3[nH]c(SC)nc3-c3ccc(F)cc3)ccn2)c1,Ki,=,0.35,nM,exclude,incompatible_endpoint;kinetic_endpoint,
@@ -107,14 +107,14 @@ activity_id,assay_id,document_id,molecule_id,parent_id,reported_smiles,standard_
 18485992,CHEMBL4186280,CHEMBL4184160,CHEMBL4094959,CHEMBL4094959,C=CC(=O)N1CCC[C@@H](n2nc(-c3cn(C)c4ccccc34)c3c(N)ncnc32)C1,IC50,=,35.0,nM,exclude,secondary_source,
 18485993,CHEMBL4186280,CHEMBL4184160,CHEMBL4095447,CHEMBL4095447,C=CC(=O)N1CCC[C@@H](n2nc(-c3cccc4ccccc34)c3c(N)ncnc32)C1,IC50,=,58.0,nM,exclude,potential_duplicate;secondary_source,
 18485994,CHEMBL4186280,CHEMBL4184160,CHEMBL4090601,CHEMBL4090601,C=CC(=O)N1CCC[C@@H](n2nc(-c3ccc4ccccc4c3)c3c(N)ncnc32)C1,IC50,=,16.0,nM,exclude,secondary_source,
-22408239,CHEMBL4670931,CHEMBL4665812,CHEMBL180022,CHEMBL180022,CCOc1cc2ncc(C#N)c(Nc3ccc(OCc4ccccn4)c(Cl)c3)c2cc1NC(=O)/C=C/CN(C)C,IC50,=,0.02,nM,needs_review,atp_unconfirmed,
-22408240,CHEMBL4670931,CHEMBL4665812,CHEMBL554,CHEMBL554,CS(=O)(=O)CCNCc1ccc(-c2ccc3ncnc(Nc4ccc(OCc5cccc(F)c5)c(Cl)c4)c3c2)o1,IC50,=,0.06,nM,needs_review,atp_unconfirmed,
-22408241,CHEMBL4670931,CHEMBL4665812,CHEMBL1173655,CHEMBL1173655,CN(C)C/C=C/C(=O)Nc1cc2c(Nc3ccc(F)c(Cl)c3)ncnc2cc1O[C@H]1CCOC1,IC50,=,0.01,nM,exclude,data_validity_flag;potential_duplicate;atp_unconfirmed,
-22408242,CHEMBL4670931,CHEMBL4665812,CHEMBL3353410,CHEMBL3353410,C=CC(=O)Nc1cc(Nc2nccc(-c3cn(C)c4ccccc34)n2)c(OC)cc1N(C)CCN(C)C,IC50,=,0.2,nM,needs_review,potential_duplicate;atp_unconfirmed,
-22408243,CHEMBL4670931,CHEMBL4665812,CHEMBL4787483,CHEMBL4787483,C=CC(=O)Nc1cccc(-c2c[nH]c3ncnc(Nc4ccc(OCc5ccccn5)c(Cl)c4)c23)c1,IC50,=,0.08,nM,needs_review,atp_unconfirmed,
-22408244,CHEMBL4670931,CHEMBL4665812,CHEMBL4795165,CHEMBL4795165,C=CC(=O)Nc1cccc(-c2c[nH]c3ncnc(Nc4ccc(CN5C(=O)c6ccccc6C5=O)cc4)c23)c1,IC50,=,0.4,nM,needs_review,atp_unconfirmed,
-22408245,CHEMBL4670931,CHEMBL4665812,CHEMBL4757145,CHEMBL4757145,C=CC(=O)Nc1cc(-c2c[nH]c3ncnc(Nc4ccc(OCc5ccccn5)c(Cl)c4)c23)ccc1OCCN(C)C,IC50,=,0.09,nM,needs_review,atp_unconfirmed,
-22408246,CHEMBL4670931,CHEMBL4665812,CHEMBL4756368,CHEMBL4756368,C=CC(=O)Nc1cc(-c2c[nH]c3ncnc(Nc4ccc5c(cnn5Cc5ccccc5)c4)c23)ccc1OCCO,IC50,=,0.07,nM,needs_review,atp_unconfirmed,
+22408239,CHEMBL4670931,CHEMBL4665812,CHEMBL180022,CHEMBL180022,CCOc1cc2ncc(C#N)c(Nc3ccc(OCc4ccccn4)c(Cl)c3)c2cc1NC(=O)/C=C/CN(C)C,IC50,=,0.02,nM,include,lab_protocol_dissertation,Covalent screening panel
+22408240,CHEMBL4670931,CHEMBL4665812,CHEMBL554,CHEMBL554,CS(=O)(=O)CCNCc1ccc(-c2ccc3ncnc(Nc4ccc(OCc5cccc(F)c5)c(Cl)c4)c3c2)o1,IC50,=,0.06,nM,include,lab_protocol_dissertation,Covalent screening panel
+22408241,CHEMBL4670931,CHEMBL4665812,CHEMBL1173655,CHEMBL1173655,CN(C)C/C=C/C(=O)Nc1cc2c(Nc3ccc(F)c(Cl)c3)ncnc2cc1O[C@H]1CCOC1,IC50,=,0.01,nM,exclude,data_validity_flag;potential_duplicate;lab_protocol_dissertation,
+22408242,CHEMBL4670931,CHEMBL4665812,CHEMBL3353410,CHEMBL3353410,C=CC(=O)Nc1cc(Nc2nccc(-c3cn(C)c4ccccc34)n2)c(OC)cc1N(C)CCN(C)C,IC50,=,0.2,nM,needs_review,potential_duplicate;lab_protocol_dissertation,
+22408243,CHEMBL4670931,CHEMBL4665812,CHEMBL4787483,CHEMBL4787483,C=CC(=O)Nc1cccc(-c2c[nH]c3ncnc(Nc4ccc(OCc5ccccn5)c(Cl)c4)c23)c1,IC50,=,0.08,nM,include,lab_protocol_dissertation,Covalent screening panel
+22408244,CHEMBL4670931,CHEMBL4665812,CHEMBL4795165,CHEMBL4795165,C=CC(=O)Nc1cccc(-c2c[nH]c3ncnc(Nc4ccc(CN5C(=O)c6ccccc6C5=O)cc4)c23)c1,IC50,=,0.4,nM,include,lab_protocol_dissertation,Covalent screening panel
+22408245,CHEMBL4670931,CHEMBL4665812,CHEMBL4757145,CHEMBL4757145,C=CC(=O)Nc1cc(-c2c[nH]c3ncnc(Nc4ccc(OCc5ccccn5)c(Cl)c4)c23)ccc1OCCN(C)C,IC50,=,0.09,nM,include,lab_protocol_dissertation,Covalent screening panel
+22408246,CHEMBL4670931,CHEMBL4665812,CHEMBL4756368,CHEMBL4756368,C=CC(=O)Nc1cc(-c2c[nH]c3ncnc(Nc4ccc5c(cnn5Cc5ccccc5)c4)c23)ccc1OCCO,IC50,=,0.07,nM,include,lab_protocol_dissertation,Covalent screening panel
 22782665,CHEMBL4707737,CHEMBL4706488,CHEMBL939,CHEMBL939,COc1cc2ncnc(Nc3ccc(F)c(Cl)c3)c2cc1OCCCN1CCOCC1,Inhibition,=,98.0,%,exclude,incompatible_endpoint;incompatible_units;potential_duplicate;single_concentration,
 22782666,CHEMBL4707737,CHEMBL4706488,CHEMBL553,CHEMBL553,C#Cc1cccc(Nc2ncnc3cc(OCCOC)c(OCCOC)cc23)c1,Inhibition,=,95.0,%,exclude,incompatible_endpoint;incompatible_units;potential_duplicate;single_concentration,
 22782667,CHEMBL4707737,CHEMBL4706488,CHEMBL3353410,CHEMBL3353410,C=CC(=O)Nc1cc(Nc2nccc(-c3cn(C)c4ccccc34)n2)c(OC)cc1N(C)CCN(C)C,Inhibition,=,96.0,%,exclude,incompatible_endpoint;incompatible_units;single_concentration,

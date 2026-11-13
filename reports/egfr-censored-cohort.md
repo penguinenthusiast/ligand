@@ -12,7 +12,7 @@ prediction: becoming some compound's nearest measured analogue.
 | Exact values | 43 | 43 |
 | Measured failures | 0 | 5 |
 
-The audit now classes **7 rows** as measured limits across the
+The audit now classes **21 rows** as measured limits across the
 whole snapshot. Five of them are failures that passed the source review and train; one
 failure is in ChEMBL but absent from its paper's table, and one result below the assay's
 floor is recorded but never trained on. Both are held out by their review role.

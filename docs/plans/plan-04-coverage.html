@@ -244,8 +244,8 @@ section li a, td a { overflow-wrap: anywhere; }
 <div class="shell">
 <nav class="toc" aria-label="Contents">
   <div class="eyebrow">Contents</div>
-  <ol><li><a href="#overview">Overview</a></li><li><a href="#reading">How to read this plan</a></li><li><a href="#progress">Where this step sits</a></li><li><a href="#system">System at a glance</a></li><li><a href="#flows">The four flows</a><ol><li><a href="#data-processing">Data processing</a></li><li><a href="#eda">Exploratory analysis</a></li><li><a href="#ai-modeling">ML and AI modeling</a></li><li><a href="#backend-frontend">Backend and frontend</a></li></ol></li><li><a href="#evidence">Two separate worlds</a></li><li><a href="#cost">What coverage costs</a></li><li><a href="#design">What we would build</a></li><li><a href="#build">Project layout</a></li><li><a href="#tests">Checks and review</a></li><li><a href="#decisions">Decisions for you</a></li><li><a href="#boundaries">Not in this plan</a></li><li><a href="#glossary">Glossary</a></li></ol>
-  <span class="pill wait toc-status">Awaiting your approval</span>
+  <ol><li><a href="#overview">Overview</a></li><li><a href="#reading">How to read this plan</a></li><li><a href="#progress">Where this step sits</a></li><li><a href="#system">System at a glance</a></li><li><a href="#flows">The four flows</a><ol><li><a href="#data-processing">Data processing</a></li><li><a href="#eda">Exploratory analysis</a></li><li><a href="#ai-modeling">ML and AI modeling</a></li><li><a href="#backend-frontend">Backend and frontend</a></li></ol></li><li><a href="#evidence">Two separate worlds</a></li><li><a href="#cost">What coverage costs</a></li><li><a href="#design">What we would build</a></li><li><a href="#build">Project layout</a></li><li><a href="#results">What it bought</a></li><li><a href="#tests">Checks and review</a></li><li><a href="#decisions">Decisions for you</a></li><li><a href="#boundaries">Not in this plan</a></li><li><a href="#glossary">Glossary</a></li></ol>
+  <span class="pill approved toc-status">Built and measured</span>
 </nav>
 
 <div class="page">
@@ -254,7 +254,7 @@ section li a, td a { overflow-wrap: anywhere; }
   <div class="eyebrow">Project 02 · Ligand · Molecular research workbench · Plan 04</div>
   <h1>How many chemistries does Ligand know?</h1>
   <p class="lede">Plan 03 ended by naming chemical coverage as the binding constraint. Measuring the cohort first shows why, and makes the constraint sharper than expected: the gate is not grading similarity at all, it is checking membership. This plan counts what Ligand holds, and buys the cheapest chemistry still sitting in the frozen snapshot.</p>
-  <div class="meta"><span class="pill wait">Awaiting your approval</span><span>Revision 1 · 13 Nov 2026</span><span>M2 · Chemical coverage</span></div>
+  <div class="meta"><span class="pill approved">Built and measured</span><span>Revision 2 · 13 Nov 2026</span><span>M2 · Chemical coverage</span></div>
 </header>
 
 <section id="reading">
@@ -618,6 +618,72 @@ held out and unanswerable
   </div>
 </section>
 
+<section id="results">
+  <div class="section-head">
+    <div class="eyebrow">13 November 2026 · Built</div>
+    <h2>What it bought</h2>
+    <p class="prose">A fourth chemotype, a fourth holdout fold, and a correction to this plan's own headline finding. The gate is unchanged, for a reason worth stating plainly.</p>
+  </div>
+
+  <h3 style="margin:8px 0 0">Check 1 could not be met as written</h3>
+  <p class="prose">This plan said to read both methods sections before admitting anything. Neither is reachable: both papers are closed-access, Europe PMC has no full text, and the publisher refuses automated requests. What settled it instead was the laboratory's own documented protocol.</p>
+  <div class="card">
+    <p><b>Keul's dissertation</b> (TU Dortmund, open access) records in Table 4-9 a single established EGFR-WT HTRF KinEASE system: Carna lot <code>13CBS-0005K</code>, 0.6 ng per well, <b>9.5 µM ATP, 1 µM substrate, 25-minute reaction</b>, with a 30-minute preincubation in §4.6.2. Those are the reference settings exactly, and the same enzyme lot Tomassi and Grabe used.</p>
+    <p class="note">The reaction time corroborates rather than merely matching: Table 4-9 lists it as protein-specific, and it ranges from 10 to 60 minutes across the other EGFR variants. ChEMBL's description for Günther's assay says 25 minutes, and it matches on construct, GST tag, baculovirus expression, TK substrate and the 30-minute preincubation too.</p>
+  </div>
+  <p class="prose">That is the laboratory's protocol, not these papers' methods, so both assays were admitted under the reason code <code>lab_protocol_dissertation</code> rather than <code>egfr_reference_protocol</code>. The weaker provenance stays visible in the ledger and is reversible from one line of the assay review. <b>It is yours to overturn</b>, and decision D20 puts the question.</p>
+
+  <h3 style="margin:8px 0 0">What came in</h3>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Compounds admitted by the two assays">
+    <table>
+      <thead><tr><th>From</th><th>What it is</th><th>Admitted</th></tr></thead>
+      <tbody>
+        <tr><td class="tag">CHEMBL4013156<br>Günther 2017</td><td>Trisubstituted pyridinylimidazoles. A real chemotype: 11 Murcko scaffolds, internal similarity median 0.787, nothing like the three already held.</td><td><b>28 exact values</b> as a fourth chemotype, plus 14 results below the assay floor, recorded but not modelled.</td></tr>
+        <tr><td class="tag">CHEMBL4670931<br>Her2 screen 2020</td><td>A focused screen of known covalent inhibitors. <b>Not a chemotype:</b> 6 Murcko scaffolds across 7 compounds, internal similarity median 0.280, as unlike each other as strangers.</td><td>6 compounds recorded as a panel, kept out of the holdout folds for the same reason the named controls are.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose">The cohort went from 54 analogues in three chemotypes to <b>82 in four</b>.</p>
+
+  <h3 style="margin:8px 0 0">The gate did not move, and that is the honest outcome</h3>
+  <p class="prose">Neither paper's compound table is reachable, so none of the new compounds has a publication compound number. They carry the role <code>assay_only</code> and are held out of the source-reviewed training cohort, which stays at 48. <b>Gate A's threshold, its calibration and its decisions are all unchanged</b>, and the quinoxaline series was not touched.</p>
+  <p class="prose note">So this plan bought chemistry for the exploratory benchmark and not for the gate. Moving the fourth chemotype into the gate's cohort needs the compound tables from a paywalled paper, which is a task for a person with library access, not for more code.</p>
+
+  <h3 style="margin:8px 0 0">A fourth fold, and two rules converging</h3>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Benchmark before and after the fourth chemotype">
+    <table>
+      <thead><tr><th>Held-out series</th><th>Median MAE</th><th>Neighbor MAE</th><th>Median Tanimoto</th></tr></thead>
+      <tbody>
+        <tr><td class="tag">Indazoles</td><td class="num">0.812 → 0.713</td><td class="num">2.200 → 0.722</td><td class="num">0.232 → 0.292</td></tr>
+        <tr><td class="tag">Pyrazolopyrimidines</td><td class="num">1.562 → 1.261</td><td class="num">1.665 → 1.047</td><td class="num">0.172 → 0.262</td></tr>
+        <tr><td class="tag">Reversible aminopyrimidines</td><td class="num">1.909 → 1.621</td><td class="num">1.156 → 1.197</td><td class="num">0.302 → 0.427</td></tr>
+        <tr><td class="tag">Pyridinylimidazoles <i>(new)</i></td><td class="num">0.580</td><td class="num">1.016</td><td class="num">0.244</td></tr>
+        <tr><td class="tag"><b>Pooled</b></td><td class="num"><b>1.400 → 0.949</b></td><td class="num"><b>1.738 → 0.987</b></td><td class="num">0.284</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose">Both rules improved, and they have nearly converged: 0.949 against 0.987, where they were 1.400 against 1.738. That fits what Plan 03 found about this distance range. With no analogue above 0.47 to borrow from, the nearest compound is close to a random draw from the training set, so copying it approaches predicting the centre. The nearest-neighbor rule is not getting better at chemistry; it is getting better at impersonating the median.</p>
+
+  <div class="basics">
+    <div class="label">In plain terms · why a big improvement can mean very little</div>
+    <p>Pooled error fell by a third, which in most projects would be the headline. Here it mostly reflects a change of question: the new chemotype sits near the middle of the potency range, so it is easy for a rule that always guesses the middle, and adding it pulled the training centre closer to the other series as well.</p>
+    <p>The test that matters has not changed. No compound in any series can find an analogue in another series above 0.47, so nothing has learned to cross between families.</p>
+  </div>
+
+  <h3 style="margin:8px 0 0">The correction: the ranges are not disjoint</h3>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Similarity structure on four chemotypes">
+    <table>
+      <thead><tr><th></th><th>Pairs</th><th>Range</th><th>Clearing 0.70</th></tr></thead>
+      <tbody>
+        <tr><td class="tag">Within a series</td><td class="num">901</td><td class="num">0.126 – 0.926</td><td class="num">233</td></tr>
+        <tr><td class="tag">Across series</td><td class="num">2,420</td><td class="num">0.050 – 0.468</td><td class="num"><b>0</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose">Finding 1 above does not survive its own fourth series. The two ranges now <b>overlap between 0.126 and 0.468</b>, because a published series is not always a tight chemotype: the pyridinylimidazoles span 11 scaffolds, so some of their own pairs are as distant as a cross-series pair. The clean separation was a property of three unusually tight series, not of chemistry.</p>
+  <p class="prose">What survives is the part the gate rests on, and it survives intact: <b>not one of 2,420 cross-series pairs reaches 0.70</b>, no compound's closest analogue outside its own chemotype does either, and 79 of 82 clear it inside their own. The threshold is still a membership test, and coverage is still a count.</p>
+</section>
+
 <section id="tests">
   <div class="section-head">
     <div class="eyebrow">Implementation review</div>
@@ -634,6 +700,7 @@ held out and unanswerable
       <li>Re-run every existing script and account for each changed number, with nothing edited by hand.</li>
       <li>Rebuild twice and confirm every report reproduces byte for byte.</li>
     </ol>
+    <p class="note">All of these ran, with check 1 met by the laboratory's documented protocol rather than the papers' own methods; see decision D20. <code>tests/test_coverage.py</code> adds 7 checks, including the invariant that a row sourced only from a ChEMBL activity can never train, and that no cross-series pair reaches the gate's threshold. The suite is 38 tests and passes, skipping to the 5 audit tests under the plain environment. One censored-label test changed because the cohort grew. Every report reproduces byte for byte on a second rebuild, and the pages whose figures this superseded carry dated notes.</p>
   </div>
   <div class="basics">
     <div class="label">In plain terms · the check that could end the plan</div>
@@ -653,14 +720,20 @@ held out and unanswerable
     <div class="decision"><span class="k">D11</span><div class="q">Still open · What does Ligand promise for an unfamiliar series?</div>
       <p class="rec">Recommendation, now measurable: promise chemistry, not compounds. Ligand estimates potency for a compound belonging to a chemotype it holds, lists those chemotypes, and for anything else returns measured analogues and no number. That is exactly what the gate does today, and the coverage report makes the promise checkable.</p>
     </div>
-    <div class="decision"><span class="k">D17</span><div class="q">Open · If the ATP concentrations differ, do we still admit the rows?</div>
-      <p class="rec">Recommendation: admit them as their own protocol group, never pooled with the reference. Plan 01 measured 4.8× to 176× shifts between protocols, so pooling would import noise larger than the models' error. A separate group keeps the chemistry and stays honest about the comparison, at the cost of a smaller group.</p>
+    <div class="decision settled"><span class="k">D17</span><div class="q">Not needed · If the ATP concentrations differ, do we still admit the rows?</div>
+      <p class="rec">They do not differ. The laboratory's documented protocol gives 9.5 µM ATP and 1 µM substrate for its one EGFR-WT system, which is the reference setting, so no second protocol group was created and nothing is pooled across settings. The question returns if a future assay really does differ.</p>
     </div>
-    <div class="decision"><span class="k">D18</span><div class="q">Open · Should the gate require the analogue to share a protocol group?</div>
-      <p class="rec">Recommendation: yes. Once more than one protocol group exists, an estimate borrowed from a different one carries that group's offset. Requiring the match costs coverage and buys a number that means what it says.</p>
+    <div class="decision settled"><span class="k">D18</span><div class="q">Deferred · Should the gate require the analogue to share a protocol group?</div>
+      <p class="rec">Nothing to decide yet: the cohort still has exactly one protocol group, so the rule would bind on nothing. It becomes live the moment a second group exists, which is the first thing to settle if another laboratory is ever admitted.</p>
     </div>
-    <div class="decision"><span class="k">D19</span><div class="q">Open · May the quinoxalines be used again?</div>
-      <p class="rec">Recommendation: no. They have now been scored twice, once frozen and once disclosed. A third run would measure a system shaped by two previous looks. If we want to know whether a fifth chemotype helps on unseen chemistry, that needs a new held series, which is how set 2 was handled.</p>
+    <div class="decision settled"><span class="k">D19</span><div class="q">Followed · May the quinoxalines be used again?</div>
+      <p class="rec">No, and they were not. The source-reviewed cohort is unchanged, so the holdout's numbers are untouched and the series was not rerun.</p>
+    </div>
+    <div class="decision"><span class="k">D20</span><div class="q">Open · Was admitting on the laboratory's protocol the right call?</div>
+      <p class="rec">Recommendation: keep it, and revisit if the compound tables ever arrive. This plan said to read both methods sections, and neither is reachable. What replaced them is the same laboratory's dissertation documenting one EGFR-WT system at the reference settings, corroborated by a protein-specific reaction time that matches and by every field ChEMBL does record. The admitting code <code>lab_protocol_dissertation</code> keeps it distinguishable, the new compounds never train, and overturning it is one line of <code>assay-review.csv</code> and a rebuild.</p>
+    </div>
+    <div class="decision"><span class="k">D21</span><div class="q">Open · Who gets the two compound tables?</div>
+      <p class="rec">Recommendation: you, through library access. The fourth chemotype cannot enter the source-reviewed cohort, and so cannot widen the gate, until its 28 compounds have publication compound numbers. That is the whole remaining distance between this plan and real coverage, and no amount of further code closes it.</p>
     </div>
   </div>
   <p class="prose"><a href="plan-03-censored-labels.html">Plan 03</a> · <a href="plan-02-abstention.html">Plan 02</a> · <a href="../research-brief.md">Research brief</a> · <a href="../../reports/egfr-coverage.md">Coverage report</a></p>
@@ -693,7 +766,7 @@ held out and unanswerable
 </section>
 
 <footer>
-  Ligand · Plan 04 · revision 1 · how many chemistries does Ligand know. Similarity computed from the committed activity ledger at <code>8a2368a</code> over all 1,431 pairs; no query was run and no system was re-run.
+  Ligand · Plan 04 · revision 2 · how many chemistries does Ligand know. The build ran no ChEMBL query: both assays were already in the frozen snapshot, and the only new input was one open-access dissertation.
 </footer>
 
 </div>

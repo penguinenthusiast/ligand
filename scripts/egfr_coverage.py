@@ -18,6 +18,10 @@ SERIES = {
     "CHEMBL4009506": "Indazole analogues",
     "CHEMBL4041412": "Pyrazolopyrimidine analogues",
     "CHEMBL5260455": "Reversible aminopyrimidine analogues",
+    "CHEMBL4013156": "Pyridinylimidazole analogues",
+    # Not a chemotype: a focused screen of known covalent inhibitors, 6 Murcko scaffolds across 7
+    # compounds. Kept out of the series holdouts for the same reason the named controls are.
+    "CHEMBL4670931": "Covalent screening panel",
 }
 CONTROLS = {
     "CHEMBL3545308",  # Rociletinib

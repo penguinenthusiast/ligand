@@ -3,10 +3,16 @@
 8 November 2026 · M2 · Review of the frozen 48-compound run
 
 > **Superseded figures.** This page reviews the run as it stood on 8 November, when the cohort held
-> 48 analogues and every label was an exact value. Plan 03 added six measured limits on 13 November,
-> so the regenerated benchmark now reports a pooled nearest-neighbor MAE of 1.738 over 47 scored
-> pairs rather than 1.801 over 48. The median is unchanged at 1.400. Nothing below has been edited;
-> see the [cohort comparison](egfr-censored-cohort.md) for what moved and why.
+> 48 analogues across three series and every label was an exact value. Two later changes moved the
+> numbers, and nothing below has been edited:
+>
+> - Plan 03 added six measured limits, so a pair where either side is a bound no longer carries an
+>   error. [Cohort comparison](egfr-censored-cohort.md)
+> - Plan 04 admitted a fourth chemotype, taking the benchmark from 48 analogues to 82.
+>   [Coverage map](egfr-coverage-map.md)
+>
+> The regenerated benchmark now reports a pooled median MAE of 0.949 and a nearest-neighbor MAE of
+> 0.987 over 76 scored pairs, against 1.400 and 1.801 over 48 here.
 
 The benchmark is reproducible. Publication checks support 46 of the 48 structure and potency pairs after resolving errors in the authors’ structure exports. Two Engel potency values still differ between ChEMBL and the authors’ CSV. The training median retains lower pooled error when we hold those rows and when we also hold three Grabe measurements near the assay’s tight-binding limit.
 

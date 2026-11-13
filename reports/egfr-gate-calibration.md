@@ -121,4 +121,4 @@ No system was re-run to produce this report, and no test compound was read.
 
 [Gate script](../scripts/egfr_gate.py) · [Frozen thresholds](../data/egfr-cohort/gate-thresholds.yaml)
 
-Input ledger SHA-256 `ccfb22cf5fd41ac857759c741e8d047248216cb4a2d809549ed2212cba09c2d0`
+Input ledger SHA-256 `3770f5b2ec81da5af200b5548efbf0a3e7d8689202f1169be59f29785d2dfa09`

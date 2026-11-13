@@ -25,10 +25,11 @@ only agree or contradict, and those counts are reported separately below.
 
 | Held-out series | Train | Test | Exact pairs | Median MAE | Neighbor MAE | Median Tanimoto |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Indazole analogues | 36 | 18 | 15 | 0.812 | 2.200 | 0.232 |
-| Pyrazolopyrimidine analogues | 28 | 26 | 23 | 1.562 | 1.665 | 0.172 |
-| Reversible aminopyrimidine analogues | 44 | 10 | 10 | 1.909 | 1.156 | 0.302 |
-| Pooled | — | 54 | 48 | 1.400 | 1.738 | 0.222 |
+| Indazole analogues | 64 | 18 | 15 | 0.713 | 0.722 | 0.292 |
+| Pyrazolopyrimidine analogues | 56 | 26 | 23 | 1.261 | 1.047 | 0.262 |
+| Reversible aminopyrimidine analogues | 72 | 10 | 10 | 1.621 | 1.197 | 0.427 |
+| Pyridinylimidazole analogues | 54 | 28 | 28 | 0.580 | 1.016 | 0.244 |
+| Pooled | — | 82 | 76 | 0.949 | 0.987 | 0.284 |
 
 ### Measured failures
 
@@ -38,16 +39,17 @@ whenever its closest measured analogue is itself a failure.
 
 | Baseline | Exact pairs | Agrees | Contradicts |
 | --- | ---: | ---: | ---: |
-| Training median | 48 | 0 | 6 |
-| Nearest neighbor | 47 | 0 | 7 |
+| Training median | 76 | 0 | 6 |
+| Nearest neighbor | 65 | 0 | 17 |
 
 ### Largest nearest-neighbor miss per series
 
 | Held-out parent | Measured IC50 (nM) | Neighbor parent | Neighbor IC50 (nM) | Tanimoto | Absolute pIC50 error |
 | --- | ---: | --- | ---: | ---: | ---: |
-| CHEMBL4074766 | 9272.0 | CHEMBL5289859 | 0.16 | 0.267 | 4.763 |
-| CHEMBL4094527 | 6900.0 | CHEMBL5287229 | 0.35 | 0.155 | 4.295 |
-| CHEMBL5284924 | 0.053 | CHEMBL4098444 | 9.3 | 0.297 | 2.244 |
+| CHEMBL4074766 | 9272.0 | CHEMBL4076854 | 17.0 | 0.300 | 2.737 |
+| CHEMBL4073874 | 3000.0 | CHEMBL4071180 | 2.7 | 0.260 | 3.046 |
+| CHEMBL5284924 | 0.053 | CHEMBL1229592 | 11.0 | 0.468 | 2.317 |
+| CHEMBL4071180 | 2.7 | CHEMBL4073874 | 3000.0 | 0.260 | 3.046 |
 
 Each series also identifies its source publication in this dataset, so the results
 combine chemistry and study effects. Performance in an independent lab remains
@@ -55,4 +57,4 @@ untested.
 
 [Audit ledger](egfr-activity-ledger.csv) · [Per-compound predictions](egfr-baseline-predictions.csv) · [Benchmark script](../scripts/egfr_baseline.py)
 
-Input ledger SHA-256 `ccfb22cf5fd41ac857759c741e8d047248216cb4a2d809549ed2212cba09c2d0`
+Input ledger SHA-256 `3770f5b2ec81da5af200b5548efbf0a3e7d8689202f1169be59f29785d2dfa09`

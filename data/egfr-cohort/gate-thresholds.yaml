@@ -7,12 +7,16 @@
 # Refrozen 2026-11-13: the cohort now carries five compounds measured as inactive (Plan 03), so the
 # activity ledger's checksum changed and Gate B's wording had to stop claiming the weak end is
 # unmeasured. Gate A's threshold is unchanged.
+#
+# Refrozen again 2026-11-13 for Plan 04, which admitted two assays and a fourth chemotype to the
+# ledger. The source-reviewed training cohort is untouched at 48, because the new compounds carry
+# no publication compound number, so both thresholds are unchanged and only the checksum moved.
 schema_version: 1
 frozen_on: 2026-11-13
 
 fitted_from:
   cohort: 48 training analogues with publication provenance (43 exact values, 5 measured limits)
-  ledger_sha256: ccfb22cf5fd41ac857759c741e8d047248216cb4a2d809549ed2212cba09c2d0
+  ledger_sha256: 3770f5b2ec81da5af200b5548efbf0a3e7d8689202f1169be59f29785d2dfa09
   method: leave-one-out, Morgan radius 2 at 2048 bits, Tanimoto, nearest measured analogue
   rule: >-
     Pre-registered in Plan 02: the lowest candidate on the 0.20 to 0.95 grid with at least 10

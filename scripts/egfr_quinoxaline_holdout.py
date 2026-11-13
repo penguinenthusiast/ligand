@@ -49,28 +49,35 @@ def main() -> None:
         "hold_source_conflict": 2,
         "sensitivity_only": 3,
         "control": 4,
-        "control_unverified": 2,
         # Plan 03: a measured failure ChEMBL records but the paper's table does not list, and a
         # result below the assay's floor that is kept for the range but never trained on.
         "limit_unverified": 1,
-        "potent_limit": 1,
+        "potent_limit": 15,
+        # Plan 04: admitted with their assay on laboratory-protocol evidence, so they carry no
+        # publication compound number and never enter the source-reviewed training cohort.
+        "assay_only": 34,
+        "control_unverified": 3,
     }:
         raise ValueError("publication review differs from the frozen cohort")
     for activity_id, row in by_activity.items():
         record = eligible[activity_id]
         role = row["cohort_role"]
-        # Every row says where it came from. A row whose role ends in "_unverified" is one the
-        # source does not list, so it has no publication compound to name, and it never trains.
+        # Every row says where it came from. A row sourced from the ChEMBL activity alone has no
+        # publication compound to name, and the invariant below keeps such a row out of training.
         required = ["source_location", "source_url"]
-        if not role.endswith("_unverified"):
+        if row["source_location"] != "ChEMBL activity":
             required.append("publication_compound")
         if not all(row[key] for key in required):
             raise ValueError(
                 f"incomplete publication provenance for activity {activity_id}"
             )
+        if role == "training" and row["source_location"] == "ChEMBL activity":
+            raise ValueError(
+                f"activity {activity_id} trains without publication provenance"
+            )
         if role.startswith("control") != (record["series"] == "Reference controls"):
             raise ValueError(f"inconsistent control role for activity {activity_id}")
-        if role not in ("control_unverified", "limit_unverified"):
+        if row["published_ic50_nm"]:
             if row["published_relation"] != record["relation"]:
                 raise ValueError(
                     f"publication and ChEMBL disagree on the relation for {activity_id}"

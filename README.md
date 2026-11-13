@@ -72,6 +72,16 @@ Since [Plan 03](docs/plans/plan-03-censored-labels.html) the audit keeps censore
 
 This script compares the cohort before and after and measures reach, the only route by which a failure changes a prediction. Inside the cohort the five failures are nearest for 2 of 43 compounds; on the quinoxaline series they are nearest for 12 of 13, because nothing there has a close analogue either way. [Cohort comparison](reports/egfr-censored-cohort.md) · [Per-compound reach](reports/egfr-censored-reach.csv)
 
+## Map the chemical coverage
+
+```sh
+uv run --python 3.12 --script scripts/egfr_coverage_map.py
+```
+
+[Plan 04](docs/plans/plan-04-coverage.html) measured where the gate's threshold sits. Of 2,420 cross-series pairs none reaches 0.70, and no compound's closest analogue outside its own chemotype does either, while 79 of 82 clear it inside their own. The threshold is a membership test, so coverage is a count of chemotypes rather than a quantity to raise gradually.
+
+Two assays held since November only for unconfirmed ATP and substrate concentrations were settled on the laboratory's documented protocol, adding a fourth chemotype: 28 trisubstituted pyridinylimidazoles. Neither paper's compound table is reachable, so the new compounds carry no publication compound number and stay out of the source-reviewed training cohort; the gate and the quinoxaline holdout are unchanged. [Coverage map](reports/egfr-coverage-map.md) · [Every pair](reports/egfr-similarity-pairs.csv)
+
 ## Tests
 
 ```sh
@@ -79,4 +89,4 @@ uv run --offline python -m unittest discover -s tests
 uv run --python 3.12 --with rdkit==2026.9.1 --with pyyaml==6.0.3 python -m unittest discover -s tests
 ```
 
-The first command runs the audit tests; the gate and censored-label tests skip, because those scripts pin their dependencies in their own headers. The second runs all 31.
+The first command runs the audit tests; the gate and censored-label tests skip, because those scripts pin their dependencies in their own headers. The second runs all 38.
