@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ligand Plan 03 · Learning what inactive looks like</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+/* Layout: sticky table of contents on the left (220px) + one reading column with wide diagram panels.
+   Stacks to a single column under 960px, with the contents list moved above the page.
+   Palette follows Ligand's roadmap colour (#446e4e moss green) with a cool, blue-biased neutral. */
+:root {
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --fg: #1d2a33;
+  --muted: #5a6b78;
+  --line: #cfd8e0;
+  --accent: #446e4e;
+  --accent-wash: #e5ebda;
+  --done: #2f7a5b;
+  --done-wash: #e1f0e8;
+  --warn: #9a6a12;
+  --warn-wash: #f6ecd8;
+  --learn: #6b4f8a;
+  --learn-wash: #efe9f6;
+  --code-bg: #eef2f6;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12181d; --surface: #1a2229; --fg: #e3e9ee; --muted: #9aabb8; --line: #33414c;
+    --accent: #aad0a4; --accent-wash: #22382d; --done: #74c39e; --done-wash: #1d3329;
+    --warn: #e0b45e; --warn-wash: #3a2f1a; --learn: #c3a9e3; --learn-wash: #2b2337;
+    --code-bg: #1f2931; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12181d; --surface: #1a2229; --fg: #e3e9ee; --muted: #9aabb8; --line: #33414c;
+  --accent: #aad0a4; --accent-wash: #22382d; --done: #74c39e; --done-wash: #1d3329;
+  --warn: #e0b45e; --warn-wash: #3a2f1a; --learn: #c3a9e3; --learn-wash: #2b2337;
+  --code-bg: #1f2931; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 24px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 400 16px/1.6 var(--sans);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 80px;
+}
+.shell { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; }
+.page { display: grid; gap: 64px; min-width: 0; }
+.prose { max-width: 70ch; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(2rem, 5vw, 2.75rem); }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.15rem; }
+p { margin: 0; }
+.eyebrow { font: 500 0.75rem/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+code, .mono { font-family: var(--mono); font-size: 0.88em; }
+code { background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a.term { color: inherit; text-decoration: underline dotted var(--learn); text-underline-offset: 3px; }
+a.term:hover { color: var(--learn); }
+
+section { display: grid; gap: 20px; }
+.section-head { display: grid; gap: 8px; }
+.lede { font-size: 1.1rem; color: var(--muted); max-width: 65ch; }
+
+/* Table of contents */
+nav.toc { position: sticky; top: max(24px, env(safe-area-inset-top, 0px)); align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; display: grid; gap: 14px; font-size: 0.9rem; }
+nav.toc .eyebrow { padding-left: 12px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav.toc ol ol { padding-left: 14px; margin-top: 2px; }
+nav.toc a { display: block; padding: 5px 12px; border-left: 2px solid var(--line); color: var(--muted); text-decoration: none; line-height: 1.35; }
+nav.toc a:hover { color: var(--fg); border-left-color: var(--muted); }
+nav.toc a.active { color: var(--accent); border-left-color: var(--accent); font-weight: 500; }
+nav.toc .toc-status { margin-left: 12px; }
+@media (max-width: 960px) {
+  .shell { grid-template-columns: 1fr; gap: 32px; }
+  nav.toc { position: static; max-height: none; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 12px; }
+  nav.toc > ol { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+}
+@media (max-width: 520px) { nav.toc > ol { grid-template-columns: 1fr; } }
+
+/* Header */
+header.top { display: grid; gap: 18px; border-bottom: 1px solid var(--line); padding-bottom: 32px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 24px; font: 400 0.85rem/1.4 var(--mono); color: var(--muted); align-items: center; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font: 500 0.75rem/1 var(--mono); letter-spacing: 0.04em;
+  padding: 6px 10px; border-radius: 999px; border: 1px solid currentColor; }
+.pill.wait { color: var(--warn); background: var(--warn-wash); }
+.pill.approved { color: var(--done); background: var(--done-wash); }
+.pill.later { color: var(--muted); border-style: dashed; }
+
+/* Reading guide */
+.guide { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.guide > div { display: grid; gap: 6px; align-content: start; padding: 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
+.guide b { font-weight: 600; }
+.guide small { color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+@media (max-width: 760px) { .guide { grid-template-columns: 1fr; } }
+
+/* Beginner callout */
+.basics { border: 1px solid var(--learn); background: var(--learn-wash); border-radius: 10px; padding: 16px 18px; display: grid; gap: 8px; max-width: 78ch; }
+.basics .label { font: 500 0.72rem/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--learn); }
+.basics p { font-size: 0.95rem; }
+.basics p + p { margin-top: 2px; }
+
+/* Milestone track */
+.track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.ms { border-top: 3px solid var(--line); padding-top: 12px; display: grid; gap: 6px; align-content: start; }
+.ms.now { border-color: var(--accent); }
+.ms.done { border-color: var(--done); }
+.ms b { font: 500 0.8rem/1.2 var(--mono); color: var(--muted); }
+.ms span { font-weight: 600; }
+.ms small { color: var(--muted); font-size: 0.85rem; line-height: 1.45; }
+@media (max-width: 640px) { .track { grid-template-columns: 1fr 1fr; } }
+
+/* Diagram panels */
+figure { margin: 0; display: grid; gap: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; overflow-x: auto; }
+.panel svg { display: block; width: 100%; min-width: 760px; height: auto; }
+.panel.narrow svg { min-width: 520px; }
+figcaption { color: var(--muted); font-size: 0.9rem; max-width: 75ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.85rem; color: var(--muted); }
+.legend i { display: inline-block; width: 22px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; border: 1.5px solid var(--line); }
+.legend i.done { background: var(--done-wash); border-color: var(--done); }
+.legend i.now { background: var(--accent-wash); border-color: var(--accent); }
+.legend i.later { background: var(--surface); border-style: dashed; border-color: var(--muted); }
+.legend i.ext { background: var(--code-bg); border-color: var(--line); }
+
+/* SVG node styles: every colour comes from tokens */
+svg text { fill: var(--fg); font-family: var(--sans); font-size: 13px; }
+svg .t-title { font-weight: 600; font-size: 13.5px; }
+svg .t-sub { fill: var(--muted); font-size: 11.5px; }
+svg .t-tag { fill: var(--muted); font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.04em; }
+svg .t-edge { fill: var(--muted); font-size: 11.5px; font-style: italic; }
+svg .n rect { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .n.done rect { fill: var(--done-wash); stroke: var(--done); stroke-dasharray: none; }
+svg .n.now rect { fill: var(--accent-wash); stroke: var(--accent); stroke-width: 2; stroke-dasharray: none; }
+svg .n.ext rect { fill: var(--code-bg); stroke: var(--line); stroke-dasharray: none; }
+svg .e { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+svg .e.dash { stroke-dasharray: 4 4; }
+svg .e.accent { stroke: var(--accent); stroke-width: 2; }
+svg .arrow { fill: var(--muted); }
+svg .arrow.accent { fill: var(--accent); }
+svg .zone { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+svg .badge circle { fill: var(--fg); }
+svg .badge text { fill: var(--bg); font-family: var(--mono); font-size: 10.5px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+
+/* Step-by-step walkthrough under each diagram */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; }
+.steps li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: start; }
+.steps .k { width: 22px; height: 22px; border-radius: 50%; background: var(--fg); color: var(--bg); font: 500 0.7rem/22px var(--mono); text-align: center; margin-top: 1px; }
+.steps b { font-weight: 600; }
+.steps p { font-size: 0.93rem; color: var(--fg); }
+.steps p span { color: var(--muted); }
+@media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+
+/* Two-column grid */
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+@media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.card ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+.note { font-size: 0.9rem; color: var(--muted); }
+
+/* Finding ladder */
+.ladder { display: grid; }
+.rung { display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px; align-items: start; padding: 16px 0; border-top: 1px solid var(--line); }
+.rung:last-child { border-bottom: 1px solid var(--line); }
+.rung .num { font: 500 1.6rem/1 var(--serif); color: var(--accent); }
+.rung.later .num { color: var(--muted); }
+.rung h3 { margin-bottom: 4px; }
+.rung p { color: var(--muted); font-size: 0.93rem; }
+.err { font: 400 0.8rem/1.5 var(--mono); background: var(--code-bg); border-radius: 6px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--fg); }
+.err b { color: var(--warn); font-weight: 500; }
+@media (max-width: 720px) { .rung { grid-template-columns: 40px minmax(0, 1fr); } .rung .err { grid-column: 2; } }
+
+/* Tables */
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.92rem; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 0.75rem/1.3 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); background: var(--code-bg); }
+tr:last-child td { border-bottom: none; }
+@media (max-width: 600px) {
+  #evidence table, #rule table { min-width: 0; }
+  #evidence th, #evidence td, #rule th, #rule td { padding: 8px 6px; }
+  #evidence th, #rule th { overflow-wrap: anywhere; }
+}
+td.tag { white-space: nowrap; font-family: var(--mono); font-size: 0.82rem; color: var(--muted); }
+td.num { text-align: right; font-family: var(--mono); font-size: 0.85rem; white-space: nowrap; }
+
+pre { margin: 0; font: 400 0.84rem/1.6 var(--mono); background: var(--code-bg); border-radius: 10px; padding: 16px 18px; overflow-x: auto; color: var(--fg); }
+pre .c { color: var(--muted); }
+pre .new { color: var(--accent); font-weight: 500; }
+
+/* Decisions */
+.decisions { display: grid; gap: 12px; }
+.decision { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; padding: 16px 18px; border: 1px solid var(--line); border-left: 4px solid var(--warn); border-radius: 8px; background: var(--surface); }
+.decision.settled { border-left-color: var(--done); }
+.decision .q { font-weight: 600; }
+.decision .rec { grid-column: 2; color: var(--muted); font-size: 0.93rem; }
+.decision .k { font: 500 0.8rem/1.6 var(--mono); color: var(--warn); }
+.decision.settled .k { color: var(--done); }
+
+/* Glossary */
+dl.glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 0; }
+dl.glossary div { padding: 12px 0; border-top: 1px solid var(--line); scroll-margin-top: 24px; }
+dl.glossary div:target { background: var(--learn-wash); outline: 1px solid var(--learn); border-radius: 6px; padding-inline: 10px; }
+dl.glossary dt { font-weight: 600; }
+dl.glossary dd { margin: 2px 0 0; color: var(--muted); font-size: 0.93rem; }
+@media (max-width: 760px) { dl.glossary { grid-template-columns: 1fr; } }
+
+footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 20px; }
+
+figure > .panel { padding-inline: 14px; }
+.panel[tabindex]:focus-visible { outline-offset: 3px; }
+details.card { display: block; padding: 12px 16px; }
+details.card summary { cursor: pointer; font-weight: 600; }
+details.card[open] summary { margin-bottom: 10px; }
+section li a, td a { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="arrow" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="arrow accent" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="Contents">
+  <div class="eyebrow">Contents</div>
+  <ol><li><a href="#overview">Overview</a></li><li><a href="#reading">How to read this plan</a></li><li><a href="#progress">Where this step sits</a></li><li><a href="#system">System at a glance</a></li><li><a href="#flows">The four flows</a><ol><li><a href="#data-processing">Data processing</a></li><li><a href="#eda">Exploratory analysis</a></li><li><a href="#ai-modeling">ML and AI modeling</a></li><li><a href="#backend-frontend">Backend and frontend</a></li></ol></li><li><a href="#evidence">What the snapshot already holds</a></li><li><a href="#design">Writing down a limit</a></li><li><a href="#expect">What to expect</a></li><li><a href="#build">What gets built</a></li><li><a href="#tests">Checks and review</a></li><li><a href="#decisions">Decisions for you</a></li><li><a href="#boundaries">Not in this plan</a></li><li><a href="#glossary">Glossary</a></li></ol>
+  <span class="pill wait toc-status">Awaiting your approval</span>
+</nav>
+
+<div class="page">
+
+<header class="top" id="overview">
+  <div class="eyebrow">Project 02 · Ligand · Molecular research workbench · Plan 03</div>
+  <h1>Learning what inactive looks like</h1>
+  <p class="lede">Plan 02 ended with one measured blind spot: the cohort contains no compound that failed, so nothing Ligand builds can recognise failure. Decision D9 proposed fixing that with a new source review. Checking the frozen snapshot first shows most of that review is unnecessary, and that the real work is a change to what counts as a measurement.</p>
+  <div class="meta"><span class="pill wait">Awaiting your approval</span><span>Revision 1 · 13 Nov 2026</span><span>M2 · Censored labels</span></div>
+</header>
+
+<section id="reading">
+  <div class="section-head">
+    <div class="eyebrow">Orientation</div>
+    <h2>How to read this plan</h2>
+  </div>
+  <div class="guide">
+    <div><b>Numbered diagrams</b><small>Match each box to the explanation below it. Green highlights show what this build adds.</small></div>
+    <div><b>Purple “In plain terms” boxes</b><small>Read these for a beginner's explanation of the scientific or engineering choice.</small></div>
+    <div><b>Dotted-underline terms</b><small>Open their definitions in the glossary. Try the worked examples to see how a limit gets scored.</small></div>
+  </div>
+  <div class="basics">
+    <div class="label">In plain terms · what this plan is about</div>
+    <p>Some experiments end without a number. A chemist tests a compound up to the highest concentration they can use, sees nothing happen, and writes “greater than 10,000”. That is a real result: it says the compound failed. It just is not a measurement you can average.</p>
+    <p>Ligand currently throws those rows away, because its rules ask for an exact value. This plan keeps them, and works out what a model can honestly do with a result that is a limit rather than a number.</p>
+  </div>
+</section>
+
+<section id="progress">
+  <div class="section-head">
+    <div class="eyebrow">Progress</div>
+    <h2>Where this step sits</h2>
+  </div>
+  <div class="track" role="list">
+    <div class="ms done" role="listitem"><b>M1 · complete</b><span>Scope and audit</span><small>Wild-type EGFR chosen, assay protocols reviewed, 54 eligible rows frozen.</small></div>
+    <div class="ms now" role="listitem"><b>M2 · now</b><span>Build the baseline</span><small>Two baselines, a fourth-series holdout and a coverage gate. This plan adds censored measurements.</small></div>
+    <div class="ms" role="listitem"><b>M3 · later</b><span>Add the research agent</span><small>Bounded tools, logged calls, compared against a fixed workflow.</small></div>
+    <div class="ms" role="listitem"><b>M4 · later</b><span>Evaluate and demonstrate</span><small>Retrospective shortlist, failure review and an exported handoff.</small></div>
+  </div>
+  <div class="basics">
+    <div class="label">In plain terms · why this is still M2</div>
+    <p>Nothing here adds a new capability to the product. It changes what counts as evidence, which is a data decision, and then measures what that buys. The agent in M3 will quote whatever the baselines and the gate allow, so it is worth getting the evidence right before anything starts talking.</p>
+  </div>
+</section>
+
+<section id="system">
+  <div class="section-head">
+    <div class="eyebrow">Architecture</div>
+    <h2>The whole system at a glance</h2>
+    <p class="prose">The audit, the cohort, both baselines and the gate are built. This plan changes one thing near the start of the chain, and everything downstream inherits it.</p>
+  </div>
+  <figure id="system-map">
+    <h3 id="system-map-heading">Where a limit enters the chain</h3>
+    <div class="panel" tabindex="0" role="region" aria-labelledby="system-map-heading">
+      <svg viewBox="0 0 1000 267" role="img" aria-labelledby="system-map-svg-title">
+        <title id="system-map-svg-title">ChEMBL records to Target audit to Curated dataset to Baseline models, then down to Coverage gate, Bounded agent and Research shortlist</title>
+        <path class="e" d="M230,61 H263" marker-end="url(#arr)"/>
+<path class="e accent" d="M476,61 H509" marker-end="url(#arrA)"/>
+<path class="e" d="M722,61 H755" marker-end="url(#arr)"/>
+<path class="e" d="M863,94 V135 H371 V166" marker-end="url(#arr)"/>
+<text class="t-edge" x="385" y="153">a limit travels the whole way</text>
+<path class="e" d="M476,202 H509" marker-end="url(#arr)"/>
+<path class="e" d="M722,202 H755" marker-end="url(#arr)"/>
+<g class="n ext"><rect x="20" y="28" width="210" height="66" rx="8"/><text class="t-title" x="34" y="58">ChEMBL records</text><text class="t-sub" x="34" y="78">Already frozen, unchanged</text></g><g class="badge"><circle cx="20" cy="28" r="10"/><text x="20" y="28">1</text></g>
+<g class="n now"><rect x="266" y="28" width="210" height="66" rx="8"/><text class="t-title" x="280" y="58">Audit rules</text><text class="t-sub" x="280" y="78">Keep a limit, don't drop it</text></g><g class="badge"><circle cx="266" cy="28" r="10"/><text x="266" y="28">2</text></g>
+<g class="n now"><rect x="512" y="28" width="210" height="66" rx="8"/><text class="t-title" x="526" y="58">Curated dataset</text><text class="t-sub" x="526" y="78">43 exact plus 6 measured failures</text></g><g class="badge"><circle cx="512" cy="28" r="10"/><text x="512" y="28">3</text></g>
+<g class="n now"><rect x="758" y="28" width="210" height="66" rx="8"/><text class="t-title" x="772" y="58">Baseline models</text><text class="t-sub" x="772" y="78">One can say "inactive", one can't</text></g><g class="badge"><circle cx="758" cy="28" r="10"/><text x="758" y="28">4</text></g>
+<g class="n now"><rect x="266" y="169" width="210" height="66" rx="8"/><text class="t-title" x="280" y="199">Coverage gate</text><text class="t-sub" x="280" y="219">Gate B gains a measured floor</text></g><g class="badge"><circle cx="266" cy="169" r="10"/><text x="266" y="169">5</text></g>
+<g class="n"><rect x="512" y="169" width="210" height="66" rx="8"/><text class="t-title" x="526" y="199">Bounded agent</text><text class="t-sub" x="526" y="219">Must repeat a limit as a limit</text></g><g class="badge"><circle cx="512" cy="169" r="10"/><text x="512" y="169">6</text></g>
+<g class="n"><rect x="758" y="169" width="210" height="66" rx="8"/><text class="t-title" x="772" y="199">Research shortlist</text><text class="t-sub" x="772" y="219">Review and export</text></g><g class="badge"><circle cx="758" cy="169" r="10"/><text x="758" y="169">7</text></g>
+      </svg>
+    </div>
+    <div class="legend"><span><i class="done"></i>Built</span><span><i class="now"></i>This plan</span><span><i class="later"></i>Planned</span><span><i class="ext"></i>External</span></div>
+    <ol class="steps"><li><span class="k">1</span><p><b>ChEMBL records.</b> No new queries. The limits this plan uses are already in the frozen snapshot. <span>External, unchanged.</span></p></li>
+<li><span class="k">2</span><p><b>Audit rules.</b> A censored measurement stops being an exclusion and becomes a label with a relation attached. <span>M2, this plan.</span></p></li>
+<li><span class="k">3</span><p><b>Curated dataset.</b> The training cohort grows from 43 exact values to 43 plus 6 compounds measured as inactive. <span>M2, this plan.</span></p></li>
+<li><span class="k">4</span><p><b>Baseline models.</b> Unchanged in code, but one of the two gains the ability to predict a failure. <span>M2, this plan.</span></p></li>
+<li><span class="k">5</span><p><b>Coverage gate.</b> Gate B's floor stops being an assumption about unmeasured chemistry and becomes a measured class. <span>M2, this plan.</span></p></li>
+<li><span class="k">6</span><p><b>Bounded agent.</b> Will have to carry a limit through to its output without turning it into a number. <span>M3.</span></p></li>
+<li><span class="k">7</span><p><b>Research shortlist.</b> Shows measured analogues, estimates and limits in distinct fields. <span>M4.</span></p></li></ol>
+    <div class="basics">
+      <div class="label">In plain terms · one change, inherited everywhere</div>
+      <p>This is a single edit to the rule about what counts as a usable measurement, made at box 2. Everything after it reads the same files, so the change arrives downstream on its own. That is the advantage of having kept the raw records, the review decisions and the generated output in separate places since Plan 01.</p>
+    </div>
+    <figcaption>Boxes 2 to 5 change. Box 1 is untouched, and no new data is collected anywhere in this plan.</figcaption>
+  </figure>
+</section>
+
+<section id="flows">
+  <div class="section-head">
+    <div class="eyebrow">Process</div>
+    <h2>The four flows</h2>
+  </div>
+
+  <figure id="data-processing">
+    <h3 id="data-processing-heading">Data processing · M2</h3>
+    <div class="panel" tabindex="0" role="region" aria-labelledby="data-processing-heading">
+      <svg viewBox="0 0 1000 126" role="img" aria-labelledby="data-processing-svg-title">
+        <title id="data-processing-svg-title">Frozen snapshot to Surface the limits to Publication review to Enlarged cohort</title>
+        <path class="e" d="M230,61 H263" marker-end="url(#arr)"/>
+<path class="e" d="M476,61 H509" marker-end="url(#arr)"/>
+<path class="e" d="M722,61 H755" marker-end="url(#arr)"/>
+<g class="n done"><rect x="20" y="28" width="210" height="66" rx="8"/><text class="t-title" x="34" y="58">Frozen snapshot</text><text class="t-sub" x="34" y="78">245 reviewed rows, unchanged</text></g><g class="badge"><circle cx="20" cy="28" r="10"/><text x="20" y="28">1</text></g>
+<g class="n now"><rect x="266" y="28" width="210" height="66" rx="8"/><text class="t-title" x="280" y="58">Surface the limits</text><text class="t-sub" x="280" y="78">6 held only by the relation rule</text></g><g class="badge"><circle cx="266" cy="28" r="10"/><text x="266" y="28">2</text></g>
+<g class="n now"><rect x="512" y="28" width="210" height="66" rx="8"/><text class="t-title" x="526" y="58">Publication review</text><text class="t-sub" x="526" y="78">Trace each to its paper's table</text></g><g class="badge"><circle cx="512" cy="28" r="10"/><text x="512" y="28">3</text></g>
+<g class="n now"><rect x="758" y="28" width="210" height="66" rx="8"/><text class="t-title" x="772" y="58">Enlarged cohort</text><text class="t-sub" x="772" y="78">43 exact and 6 limits</text></g><g class="badge"><circle cx="758" cy="28" r="10"/><text x="758" y="28">4</text></g>
+      </svg>
+    </div>
+    <div class="legend"><span><i class="done"></i>Built</span><span><i class="now"></i>This plan</span><span><i class="later"></i>Planned</span><span><i class="ext"></i>External</span></div>
+    <ol class="steps"><li><span class="k">1</span><p><b>Frozen snapshot.</b> The same ChEMBL responses and checksums as Plan 01. No query is re-run. <span>Built.</span></p></li>
+<li><span class="k">2</span><p><b>Surface the limits.</b> Separate rows excluded only for being censored from rows that also failed another check. <span>M2.</span></p></li>
+<li><span class="k">3</span><p><b>Publication review.</b> Trace each limit to its table in the source paper and confirm the bound and the concentration tested, as the 54 eligible rows already were. <span>M2.</span></p></li>
+<li><span class="k">4</span><p><b>Enlarged cohort.</b> One file, with a relation beside every value, so a limit can never be read as a number by accident. <span>M2.</span></p></li></ol>
+    <div class="basics">
+      <div class="label">In plain terms · why the review still matters</div>
+      <p>ChEMBL says “greater than 10,000 nanomolar”, but the paper says what was actually done: how high the concentration went, and whether the compound was inert or simply not pushed further. Those are different claims, and only the second is a real failure. Checking the table is how we tell them apart, and it is the same check the 54 existing rows went through.</p>
+    </div>
+    <figcaption>The review covers 6 rows, not a new literature search. The source papers are the two already used for the cohort.</figcaption>
+  </figure>
+
+  <figure id="eda">
+    <h3 id="eda-heading">Exploratory analysis · M2</h3>
+    <div class="panel" tabindex="0" role="region" aria-labelledby="eda-heading">
+      <svg viewBox="0 0 1000 126" role="img" aria-labelledby="eda-svg-title">
+        <title id="eda-svg-title">Count the limits to Check their provenance to Check for duplicates to Decide if it is enough</title>
+        <path class="e" d="M230,61 H263" marker-end="url(#arr)"/>
+<path class="e" d="M476,61 H509" marker-end="url(#arr)"/>
+<path class="e accent" d="M722,61 H755" marker-end="url(#arrA)"/>
+<g class="n now"><rect x="20" y="28" width="210" height="66" rx="8"/><text class="t-title" x="34" y="58">Count the limits</text><text class="t-sub" x="34" y="78">Where are they, and why held?</text></g><g class="badge"><circle cx="20" cy="28" r="10"/><text x="20" y="28">1</text></g>
+<g class="n now"><rect x="266" y="28" width="210" height="66" rx="8"/><text class="t-title" x="280" y="58">Check provenance</text><text class="t-sub" x="280" y="78">Same protocol, same papers?</text></g><g class="badge"><circle cx="266" cy="28" r="10"/><text x="266" y="28">2</text></g>
+<g class="n now"><rect x="512" y="28" width="210" height="66" rx="8"/><text class="t-title" x="526" y="58">Check for duplicates</text><text class="t-sub" x="526" y="78">New compounds, or ones we have?</text></g><g class="badge"><circle cx="512" cy="28" r="10"/><text x="512" y="28">3</text></g>
+<g class="n now"><rect x="758" y="28" width="210" height="66" rx="8"/><text class="t-title" x="772" y="58">Is it enough?</text><text class="t-sub" x="772" y="78">Say so before modelling</text></g><g class="badge"><circle cx="758" cy="28" r="10"/><text x="758" y="28">4</text></g>
+      </svg>
+    </div>
+    <div class="legend"><span><i class="done"></i>Built</span><span><i class="now"></i>This plan</span><span><i class="later"></i>Planned</span><span><i class="ext"></i>External</span></div>
+    <ol class="steps"><li><span class="k">1</span><p><b>Count the limits.</b> Split the censored rows by assay and by what else disqualified them. <span>Run, results below.</span></p></li>
+<li><span class="k">2</span><p><b>Check provenance.</b> Confirm which sit inside the reviewed reference protocol rather than a nearby one. <span>Run, results below.</span></p></li>
+<li><span class="k">3</span><p><b>Check for duplicates.</b> Compare parent IDs and structures against the 54 already eligible. <span>Run, results below.</span></p></li>
+<li><span class="k">4</span><p><b>Is it enough?</b> State the expected effect before building, so the result can disappoint us honestly. <span>This plan, below.</span></p></li></ol>
+    <div class="basics">
+      <div class="label">In plain terms · counting before building</div>
+      <p>Plan 02 assumed this step needed a fresh literature search. Counting what the snapshot already holds took one pass over a file that has been sitting in the repository since 8 November. It is usually worth asking what you already have before going to get more, and the answer here changed the size of the job.</p>
+    </div>
+    <figcaption>All four checks ran against the committed ledger before this plan was written.</figcaption>
+  </figure>
+
+  <figure id="ai-modeling">
+    <h3 id="ai-modeling-heading">ML and AI modeling · M2</h3>
+    <div class="panel" tabindex="0" role="region" aria-labelledby="ai-modeling-heading">
+      <svg viewBox="0 0 1000 126" role="img" aria-labelledby="ai-modeling-svg-title">
+        <title id="ai-modeling-svg-title">Label with a relation to Train with limits to Score a limit to Measure the reach</title>
+        <path class="e" d="M230,61 H263" marker-end="url(#arr)"/>
+<path class="e" d="M476,61 H509" marker-end="url(#arr)"/>
+<path class="e" d="M722,61 H755" marker-end="url(#arr)"/>
+<g class="n now"><rect x="20" y="28" width="210" height="66" rx="8"/><text class="t-title" x="34" y="58">Label with a relation</text><text class="t-sub" x="34" y="78">Never impute a point value</text></g><g class="badge"><circle cx="20" cy="28" r="10"/><text x="20" y="28">1</text></g>
+<g class="n now"><rect x="266" y="28" width="210" height="66" rx="8"/><text class="t-title" x="280" y="58">Train with limits</text><text class="t-sub" x="280" y="78">Neighbor can copy a failure</text></g><g class="badge"><circle cx="266" cy="28" r="10"/><text x="266" y="28">2</text></g>
+<g class="n now"><rect x="512" y="28" width="210" height="66" rx="8"/><text class="t-title" x="526" y="58">Score a limit</text><text class="t-sub" x="526" y="78">Agrees, contradicts, or no number</text></g><g class="badge"><circle cx="512" cy="28" r="10"/><text x="512" y="28">3</text></g>
+<g class="n now"><rect x="758" y="28" width="210" height="66" rx="8"/><text class="t-title" x="772" y="58">Measure the reach</text><text class="t-sub" x="772" y="78">How often is a failure nearest?</text></g><g class="badge"><circle cx="758" cy="28" r="10"/><text x="758" y="28">4</text></g>
+      </svg>
+    </div>
+    <div class="legend"><span><i class="done"></i>Built</span><span><i class="now"></i>This plan</span><span><i class="later"></i>Planned</span><span><i class="ext"></i>External</span></div>
+    <ol class="steps"><li><span class="k">1</span><p><b>Label with a relation.</b> A label becomes a value and a relation together. A limit is never converted into a number. <span>M2, decision D12.</span></p></li>
+<li><span class="k">2</span><p><b>Train with limits.</b> No code changes to either rule. The nearest-neighbor rule can now copy an inactive neighbor; the median rule cannot express one. <span>M2, decision D13.</span></p></li>
+<li><span class="k">3</span><p><b>Score a limit.</b> A prediction below the bound agrees with it, one at or above contradicts it, and neither produces an error in pIC50. <span>M2.</span></p></li>
+<li><span class="k">4</span><p><b>Measure the reach.</b> Count how often an inactive compound is the nearest analogue, since that is the only route by which a failure can be predicted. <span>M2.</span></p></li></ol>
+    <div class="basics">
+      <div class="label">In plain terms · model and measurement, again</div>
+      <p>The median rule answers every question with the same number, so it can never say “this one fails”. The nearest-neighbor rule answers by copying the most similar measured compound, so the moment a failure is in the training set, it has a way to say it.</p>
+      <p>That is not the neighbor rule being cleverer. It is a difference in what each rule is able to express, and it only becomes visible once the data contains failures.</p>
+    </div>
+    <figcaption>Box 4 is the number that decides whether 6 is enough. If an inactive is never the nearest analogue, the capability exists but never fires.</figcaption>
+  </figure>
+
+  <figure id="backend-frontend">
+    <h3 id="backend-frontend-heading">Backend and frontend · M2–M4</h3>
+    <div class="panel" tabindex="0" role="region" aria-labelledby="backend-frontend-heading">
+      <svg viewBox="0 0 1000 126" role="img" aria-labelledby="backend-frontend-svg-title">
+        <title id="backend-frontend-svg-title">Audit command to Cohort report to Screening service to Review workspace</title>
+        <path class="e" d="M230,61 H263" marker-end="url(#arr)"/>
+<path class="e" d="M476,61 H509" marker-end="url(#arr)"/>
+<path class="e" d="M722,61 H755" marker-end="url(#arr)"/>
+<g class="n now"><rect x="20" y="28" width="210" height="66" rx="8"/><text class="t-title" x="34" y="58">Audit command</text><text class="t-sub" x="34" y="78">Reports limits as their own class</text></g><g class="badge"><circle cx="20" cy="28" r="10"/><text x="20" y="28">1</text></g>
+<g class="n now"><rect x="266" y="28" width="210" height="66" rx="8"/><text class="t-title" x="280" y="58">Cohort report</text><text class="t-sub" x="280" y="78">What changed and what it bought</text></g><g class="badge"><circle cx="266" cy="28" r="10"/><text x="266" y="28">2</text></g>
+<g class="n"><rect x="512" y="28" width="210" height="66" rx="8"/><text class="t-title" x="526" y="58">Screening service</text><text class="t-sub" x="526" y="78">Returns a limit as a limit</text></g><g class="badge"><circle cx="512" cy="28" r="10"/><text x="512" y="28">3</text></g>
+<g class="n"><rect x="758" y="28" width="210" height="66" rx="8"/><text class="t-title" x="772" y="58">Review workspace</text><text class="t-sub" x="772" y="78">Shows a failure as a result</text></g><g class="badge"><circle cx="758" cy="28" r="10"/><text x="758" y="28">4</text></g>
+      </svg>
+    </div>
+    <div class="legend"><span><i class="done"></i>Built</span><span><i class="now"></i>This plan</span><span><i class="later"></i>Planned</span><span><i class="ext"></i>External</span></div>
+    <ol class="steps"><li><span class="k">1</span><p><b>Audit command.</b> Censored rows get their own disposition and count, instead of disappearing into the exclusions. <span>M2.</span></p></li>
+<li><span class="k">2</span><p><b>Cohort report.</b> States the cohort before and after, and what the enlarged set changed in the baselines and the gate. <span>M2.</span></p></li>
+<li><span class="k">3</span><p><b>Screening service.</b> Carries the relation through its response rather than flattening it to a number. <span>M3–M4.</span></p></li>
+<li><span class="k">4</span><p><b>Review workspace.</b> Presents “inactive up to 10 µM” as information a scientist can use. <span>M4.</span></p></li></ol>
+    <div class="basics">
+      <div class="label">In plain terms · a failure is a result</div>
+      <p>A compound that did nothing is useful to know about: it tells a chemist which direction not to go. Showing it as a blank, or quietly dropping it, throws away work someone already paid for at the bench.</p>
+    </div>
+    <figcaption>This plan builds boxes 1 and 2. The service and the workspace inherit the representation later.</figcaption>
+  </figure>
+</section>
+
+<section id="evidence">
+  <div class="section-head">
+    <div class="eyebrow">13 November 2026 · Findings</div>
+    <h2>What the snapshot already holds</h2>
+    <p class="prose">These counts come from the committed activity ledger. No query was run and no paper was read to produce them.</p>
+  </div>
+
+  <div class="ladder">
+    <div class="rung">
+      <div class="num">1</div>
+      <div>
+        <h3>Six measured failures are already here</h3>
+        <p>Of the 245 reviewed rows, 38 carry a <a class="term" href="#g-censored">censored</a> result. Six of them report no inhibition up to 10 µM under the reviewed reference protocol, and the only rule that excluded them was the one demanding an exact value. Three come from Tomassi and three from Engel, the same two papers the cohort already uses.</p>
+      </div>
+      <div class="err">censored rows in the snapshot
+  19 upper limits  (&gt;)
+  19 lower limits  (&lt;)
+
+&gt; 10,000 nM, reference protocol,
+excluded only for the relation
+  Tomassi  3    Engel  3    Grabe  0
+  total <b>6</b></div>
+    </div>
+    <div class="rung">
+      <div class="num">2</div>
+      <div>
+        <h3>They are six compounds we do not already have</h3>
+        <p>Six distinct ChEMBL <a class="term" href="#g-parent">parent IDs</a> and six distinct reported structures, none of them among the 54 rows already eligible. The training cohort would grow from 43 compounds to 49, and for the first time it would contain a measured failure.</p>
+      </div>
+      <div class="err">CHEMBL4065517  Tomassi
+CHEMBL4069284  Tomassi
+CHEMBL4090330  Tomassi
+CHEMBL4084214  Engel
+CHEMBL4103121  Engel
+CHEMBL4083739  Engel
+
+new parents <b>6 of 6</b>
+new structures <b>6 of 6</b></div>
+    </div>
+    <div class="rung">
+      <div class="num">3</div>
+      <div>
+        <h3>The next ones along are not free</h3>
+        <p>Thirteen more upper limits sit in one assay at 1 µM rather than 10 µM, but they were held for a different reaction time <em>and</em> incompatible units, not merely for being censored. Unlocking those is a protocol review, which is the source work D9 originally described, and it is not in this plan.</p>
+      </div>
+      <div class="err">other upper limits
+  CHEMBL5511075   13 rows at &gt; 1,000 nM
+    held: different_timing,
+          incompatible_units
+
+lower limits (&lt; 1 nM), reference
+protocol: 3 rows, <b>2 compounds</b>
+  one is measured in both papers</div>
+    </div>
+  </div>
+
+  <div class="basics">
+    <div class="label">In plain terms · why they were dropped in the first place</div>
+    <p>Plan 01 asked for an exact, finite, positive concentration, which is the right rule when you are averaging numbers. It is the wrong rule when the thing you most need to recognise never produces a number at all.</p>
+    <p>The rows were never lost: the audit recorded each one with a reason code, which is why finding them took one pass over a file rather than a new download. A pipeline that writes down why it rejected something can change its mind later.</p>
+  </div>
+
+  <details class="card">
+    <summary>Try it · ChEMBL says “&gt; 10,000 nM”. Why read the paper at all?</summary>
+    <p>Because the database field does not say what happened. “Greater than 10,000” can mean the compound was tested to 10 µM and did nothing, or that the authors stopped there for an unrelated reason, or that the value was carried over from a different experiment. Only the first is a measured failure.</p>
+    <p>It also does not say what “nothing” meant: no inhibition at all, or some inhibition too weak to fit a curve. The cohort's 54 existing rows were each traced to a table and a compound number for the same reason, and these six get the same treatment.</p>
+  </details>
+</section>
+
+<section id="design">
+  <div class="section-head">
+    <div class="eyebrow">Design</div>
+    <h2>Writing down a limit</h2>
+    <p class="prose">A censored result is not a number, and the quickest way to ruin it is to store it as one. Three rules keep it honest from the ledger through to the score.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>A label is a value and a relation</h3>
+      <p>Every label carries its relation beside its value, everywhere: the ledger, the cohort file, the prediction ledgers and the reports. <code>&gt; 10000 nM</code> becomes “<a class="term" href="#g-pic50">pIC50</a> is below 5.0”, a <a class="term" href="#g-interval">one-sided interval</a>, never the number 5.0.</p>
+      <p class="note"><a class="term" href="#g-impute">Imputing</a> the bound as a point value would record that the compound <em>is</em> 10 µM, when the experiment only showed it is weaker than that. The error would be invisible and would favour exactly the wrong compounds.</p>
+    </div>
+    <div class="card">
+      <h3>Scoring has three outcomes, not one</h3>
+      <p>Against an exact label, a prediction has an absolute error as now. Against a limit, it either agrees or contradicts, and contributes no error in pIC50.</p>
+      <ul>
+        <li><b>Agrees:</b> predicted pIC50 below the bound.</li>
+        <li><b>Contradicts:</b> predicted pIC50 at or above it.</li>
+        <li><b>Declined:</b> the gate gave no number, so neither applies.</li>
+      </ul>
+      <p class="note">The holdout script already counts contradictions this way. This plan makes agreement count too, so a correct refusal to promise potency is finally worth something.</p>
+    </div>
+  </div>
+
+  <div class="basics">
+    <div class="label">In plain terms · a thermometer that reads “above 100”</div>
+    <p>If a thermometer tops out at 100 degrees and the reading is pinned there, you know the temperature is at least 100, not that it is exactly 100. Writing down 100 and averaging it with real readings quietly pulls your average towards the limit of your instrument.</p>
+    <p>Here the limit runs the other way: “greater than 10,000 nanomolar” means the compound is weaker than the weakest thing the assay can see. Storing the relation keeps that distinction, which is the whole point of the exercise.</p>
+  </div>
+
+  <h3 style="margin:8px 0 0">Which rule can express a failure</h3>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="What each baseline can express">
+    <table>
+      <thead><tr><th>Baseline</th><th>How it answers</th><th>Can it predict a failure?</th></tr></thead>
+      <tbody>
+        <tr><td class="tag">Training median</td><td>The same pIC50 for every compound</td><td><b>No.</b> One number cannot be both a potency and a limit. Adding 6 limits to 43 values barely moves the median, and it still cannot say “inactive”.</td></tr>
+        <tr><td class="tag">Nearest neighbor</td><td>Copies its closest measured analogue by <a class="term" href="#g-tanimoto">Tanimoto similarity</a></td><td><b>Yes, in principle.</b> If the closest analogue is one of the six failures, the prediction is that failure. Whether this ever happens is the number to measure.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose note">This is not the neighbor rule winning. It is a difference in expressive range that only appears once the data contains failures, and it was invisible in every run before this one.</p>
+</section>
+
+<section id="expect">
+  <div class="section-head">
+    <div class="eyebrow">Before the run</div>
+    <h2>What to expect</h2>
+    <p class="prose">Written before building anything, so the result can disappoint us on the record rather than in hindsight.</p>
+  </div>
+  <div class="card">
+    <ul>
+      <li><b>Six failures out of 49 will probably not fix the quinoxalines.</b> For a failure to be predicted, it has to be someone's nearest analogue. The six come from two chemical series, and the quinoxalines were not close to anything in those series.</li>
+      <li><b>The median rule should not change much.</b> It cannot express a limit, and six rows will not move the centre of 43.</li>
+      <li><b>Gate B becomes evidence rather than assumption.</b> “We have never seen a compound that failed” stops being true. What replaces it is “we have seen six”, which is a weak claim, and the gate should say so rather than relaxing.</li>
+      <li><b>The useful output is a number, not a win:</b> how often an <a class="term" href="#g-inactive">inactive</a> compound is the nearest analogue. If it is zero, that is the measured basis for how many more failures the cohort needs, and the argument for the protocol review in D15.</li>
+    </ul>
+  </div>
+  <div class="basics">
+    <div class="label">In plain terms · why write predictions down first</div>
+    <p>If you decide what counts as success after seeing the result, you will always find something that looks like success. Writing the expectation first costs nothing and makes the run able to teach you something. Plan 02 did this and the run contradicted part of it, which is how the flaw in its threshold rule came to light.</p>
+  </div>
+</section>
+
+<section id="build">
+  <div class="section-head">
+    <div class="eyebrow">Implementation</div>
+    <h2>What gets built</h2>
+    <p class="prose">One audit rule, one review file, one script and one report. Both baselines and the gate keep their existing code.</p>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Project layout</h3>
+      <pre>ligand/
+├── data/egfr-cohort/
+│   ├── publication-review.csv   <span class="c"># + 6 rows, + a relation column</span>
+│   └── gate-thresholds.yaml     <span class="c"># refrozen, Gate B restated</span>
+├── scripts/
+│   ├── egfr_coverage.py         <span class="c"># censored rows get a disposition</span>
+│   ├── egfr_baseline.py         <span class="c"># labels carry a relation</span>
+│   ├── egfr_gate.py             <span class="c"># unchanged logic, new cohort</span>
+│   └── <span class="new">egfr_censored.py</span>          <span class="c"># cohort comparison and reach</span>
+├── reports/
+│   ├── <span class="new">egfr-censored-cohort.md</span>   <span class="c"># before and after, and what it bought</span>
+│   └── <span class="new">egfr-censored-reach.csv</span>   <span class="c"># nearest analogue per compound</span>
+└── tests/
+    └── <span class="new">test_censored.py</span>          <span class="c"># offline fixtures</span></pre>
+    </div>
+    <div class="card">
+      <h3>Tooling and discipline</h3>
+      <ul>
+        <li><b>No new dependency.</b> The same pinned RDKit and PyYAML the gate already uses.</li>
+        <li><b>The snapshot is not touched.</b> Its checksums must still verify afterwards.</li>
+        <li><b>Existing reports are regenerated, not edited.</b> Any change to a committed number has to come from the rule change and be visible in the diff.</li>
+        <li><b>The quinoxaline series stays frozen.</b> See decision D14 for what may and may not be run against it.</li>
+      </ul>
+      <p class="note">Changing the label type touches the benchmark and the holdout scripts, which Plan 02 deliberately left alone. Their outputs will change, and the cohort report has to account for every number that moves.</p>
+    </div>
+  </div>
+  <div class="basics">
+    <div class="label">In plain terms · why a rule change is riskier than a new feature</div>
+    <p>A new script can only break itself. A change to what counts as a valid measurement reaches every number downstream, including ones already written into reports and a case study. That is why this plan regenerates everything and compares, rather than editing the affected figures by hand.</p>
+  </div>
+</section>
+
+<section id="tests">
+  <div class="section-head">
+    <div class="eyebrow">Implementation review</div>
+    <h2>Checks and review</h2>
+  </div>
+  <div class="card">
+    <h3>What we check</h3>
+    <ol>
+      <li>Read all six source tables by hand and agree each row is a compound tested to 10 µM that did not work, not a value carried in from elsewhere.</li>
+      <li>Check that a limit never reaches a mean error: an exact label contributes an error, a limit contributes an agreement or a contradiction, and no row contributes both.</li>
+      <li>Check the representation holds end to end, by confirming no label can be read as a float without its relation anywhere in the cohort or the prediction ledgers.</li>
+      <li>Check a limit at the boundary: a prediction exactly at the bound contradicts it, one just below agrees.</li>
+      <li>Check the snapshot checksums still verify and the audit still refuses a tampered payload.</li>
+      <li>Re-run every existing script and account for each changed number in the cohort report, with nothing edited by hand.</li>
+      <li>Confirm the gate still declines what it declined before, or explain precisely why its behaviour moved.</li>
+      <li>Rebuild twice and confirm the reports and ledgers reproduce byte for byte, as the audit, benchmark, holdout and gate already do.</li>
+    </ol>
+  </div>
+  <div class="basics">
+    <div class="label">In plain terms · the test that matters most</div>
+    <p>Check 2 is the one to watch. If a limit ever slips into an average, every potency number in the project becomes slightly wrong in a way nothing would announce. It is the kind of error that survives for months because the output still looks reasonable.</p>
+  </div>
+</section>
+
+<section id="decisions">
+  <div class="section-head">
+    <div class="eyebrow">Your checkpoint</div>
+    <h2>Decisions for you</h2>
+  </div>
+  <div class="decisions">
+    <div class="decision settled"><span class="k">D9</span><div class="q">Narrowed by this plan · Should we add measured inactive compounds?</div>
+      <p class="rec">Yes, and the first six need no new sources. Plan 02 recommended a fresh assay and publication review; the snapshot already holds six failures under the reviewed protocol, excluded only by the exact-value rule. The literature search D9 described is still the way to get more, and it moves to D15.</p>
+    </div>
+    <div class="decision"><span class="k">D12</span><div class="q">Open · How should a censored label be stored?</div>
+      <p class="rec">Recommendation: keep the relation beside the value everywhere and never impute a point value, even though that means touching the label type in the benchmark and holdout scripts. Storing <code>5.0</code> for “weaker than 10 µM” is the one change that would let a limit contaminate an average silently, and it would flatter exactly the compounds we most want to catch.</p>
+    </div>
+    <div class="decision"><span class="k">D13</span><div class="q">Open · Should the median baseline be able to predict a failure?</div>
+      <p class="rec">Recommendation: no. Giving it a rule for when to answer “inactive” would make it a different and more elaborate baseline, and the comparison with the neighbor rule would stop being like for like. The honest result is to report that one rule can express a failure and the other structurally cannot.</p>
+    </div>
+    <div class="decision"><span class="k">D14</span><div class="q">Open · May the enlarged cohort be run against the quinoxalines?</div>
+      <p class="rec">Recommendation: yes, once, and labelled a disclosed second look rather than a held-out result. D10 froze that series and it has now been used, so a number from it measures a system partly shaped by having seen it. The project has twice answered this by writing a fresh series, and that remains the only clean test.</p>
+    </div>
+    <div class="decision"><span class="k">D15</span><div class="q">Open · Do we pursue the thirteen held upper limits?</div>
+      <p class="rec">Recommendation: not in this plan, and only if the <a class="term" href="#g-reach">reach</a> number comes back near zero. They need a reaction-time and units review before they are comparable, which is a source review of the kind D9 first described. Deciding after we have measured the reach means spending that effort against a known gap rather than a guess.</p>
+    </div>
+  </div>
+  <p class="prose"><a href="plan-02-abstention.html">Plan 02</a> · <a href="plan-01-scope-audit.html">Plan 01</a> · <a href="../research-brief.md">Research brief</a> · <a href="../../reports/egfr-coverage.md">Coverage report</a></p>
+</section>
+
+<section id="boundaries">
+  <div class="section-head">
+    <div class="eyebrow">Scope</div>
+    <h2>Not in this plan</h2>
+  </div>
+  <p class="prose">No new ChEMBL queries, no new papers and no new target. No learned model: both baselines keep their current rules, and this plan changes only what they are given. The thirteen upper limits in the nearby assay stay held pending D15, the three lower limits at the potent end are recorded but not used for training, and no agent, screening API or interface is touched.</p>
+  <p class="prose note">Ligand supports experimental prioritisation for research. A predicted failure is a statement about published measurements of similar compounds, not evidence that a compound is inactive in any other assay, cell or patient.</p>
+</section>
+
+<section id="glossary">
+  <div class="section-head">
+    <div class="eyebrow">Reference</div>
+    <h2>Glossary</h2>
+  </div>
+  <dl class="glossary">
+    <div id="g-censored"><dt>Censored measurement</dt><dd>A result reported as a limit, such as greater than the highest concentration tested, rather than as a value.</dd></div>
+    <div id="g-inactive"><dt>Inactive</dt><dd>Here, a compound that produced no measurable inhibition up to the highest concentration the assay tested, usually 10 µM.</dd></div>
+    <div id="g-interval"><dt>One-sided interval</dt><dd>A label that fixes only one end of a range, such as “below pIC50 5.0”, leaving the other end unknown.</dd></div>
+    <div id="g-impute"><dt>Imputation</dt><dd>Replacing a missing or censored value with a substitute number, which here would turn “weaker than” into a false exact measurement.</dd></div>
+    <div id="g-pic50"><dt>pIC50</dt><dd>The negative base-10 logarithm of the IC50 concentration in molar units, so that larger values mean more potent compounds.</dd></div>
+    <div id="g-tanimoto"><dt>Tanimoto similarity</dt><dd>A score from 0 to 1 comparing two molecules by the structural features they share, divided by the features either one has.</dd></div>
+    <div id="g-reach"><dt>Reach</dt><dd>In this plan, how often an inactive compound turns out to be a test compound's nearest measured analogue, which is the only route by which a failure can be predicted.</dd></div>
+    <div id="g-parent"><dt>Parent compound</dt><dd>The ChEMBL identifier for a structure with salts and counter-ions stripped, used to tell distinct compounds apart.</dd></div>
+  </dl>
+</section>
+
+<footer>
+  Ligand · Plan 03 · revision 1 · learning what inactive looks like. Counts computed from the committed activity ledger at <code>46062a6</code>; no query was run and no system was re-run.
+</footer>
+
+</div>
+</div>
+
+<script>
+// Highlight the contents entry for the section currently in view.
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  var targets = Object.keys(byId).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+  var visible = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    var current = targets.filter(function (t) { return visible[t.id]; }).pop();
+    if (!current) return;
+    links.forEach(function (a) { a.classList.remove('active'); });
+    byId[current.id].classList.add('active');
+  }, { rootMargin: '0px 0px -65% 0px' });
+  targets.forEach(function (t) { io.observe(t); });
+})();
+</script>
+</body>
+</html>
