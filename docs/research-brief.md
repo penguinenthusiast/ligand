@@ -103,3 +103,15 @@ Decision D11 is settled, and the promise is stated where it can be checked rathe
 Each clause maps to a measurement. Membership rests on 79 of 82 compounds clearing 0.70 inside their own chemotype against 0 of 82 outside it. The single protocol group rests on every admitted assay matching the reference construct, tag, ATP, substrate and timings. The refusal clause rests on the gate's decision file, where a declined compound carries its nearest analogues and a reason code but never a figure. The inactivity clause rests on there being only five measured failures, too few to tell weak from inactive, so a prediction at or below the measured range is reported as a range.
 
 The gate now names the chemotype an answer came from, since that membership is the whole reason it allowed a number. Today it can answer for three: indazoles, pyrazolopyrimidines and reversible aminopyrimidines. The fourth is in the cohort but has no publication compound numbers, so the promise says three. [Coverage map](../reports/egfr-coverage-map.md) · [Gate report](../reports/egfr-gate.md)
+
+### A bounded agent, and the thing it has to beat · 13 November 2026
+
+M3 gives the shortlist three typed tools against the frozen snapshot: `validate_structures`, `score_compounds` and `lookup_evidence`. The gate runs inside the scoring tool, upstream of the agent, so a refusal arrives already decided and no wording can turn it into a number. Structures are read as SMILES, InChI or a ChEMBL identifier and salts are stripped; a compound name is a reported failure, because a structure guessed from memory would leave everything downstream correct about the wrong compound.
+
+A fixed workflow calls the same tools in a fixed order with no model, and was written first so the tools were proven before a model was pointed at them. On three requests written in advance, each recording the correct outcome for every row, it scores 18 of 18 outcomes, preserves all 9 refusals, runs in about 2 ms and costs nothing. That is the bar.
+
+The submitted shortlist is checked against the tool results and the run fails, with its trace kept, if a potency was never scored, a citation was never looked up, the gate's outcome was overridden, an unreadable row was dropped or given a potency, or a sentence claims inactivity without naming a compound measured as inactive. Fifteen tests drive the loop with a scripted model and assert each refusal, so the guards are exercised offline.
+
+Writing the requests corrected the plan that proposed them. Two expected answers were wrong and the system right: a compound whose nearest analogue is itself a measured failure comes back as a range rather than a figure, because the prediction is a limit. Of the 34 cohort compounds that are not training data, five yield an estimate and one a range.
+
+The agent has not been run. It needs an OpenRouter key in `ligand/.env`, which decision D22 leaves to the project owner, and the comparison report states the gap rather than presenting the fixed workflow's numbers as a result. [Comparison](../reports/agent-vs-fixed.md) · [Requests](../data/requests)
