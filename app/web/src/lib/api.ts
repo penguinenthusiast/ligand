@@ -78,6 +78,75 @@ export function hasAnalogue(entry: Entry): entry is Estimate | BelowMeasuredRang
   return entry.outcome !== "failed";
 }
 
+// ---- the agent comparison -------------------------------------------------------------------
+
+export type Pair = { correct: number; of: number };
+
+export type WorkflowTotals = {
+  workflow: "fixed" | "agent";
+  runs: number;
+  outcomes: Pair;
+  refusals: Pair;
+  faithful: boolean;
+  median_latency: string;
+  cost: string;
+};
+
+export type RunRow = {
+  workflow: "fixed" | "agent";
+  request: string;
+  outcomes: Pair;
+  refusals: Pair;
+  faithful: boolean;
+  note: string;
+};
+
+type Step = { step: number; detail: string };
+export type RunEvent = Step & { kind: "run" };
+export type ModelEvent = Step & { kind: "model"; name: string; arguments: string };
+export type ToolEvent = Step & { kind: "tool"; name: string; arguments: string; result: string };
+export type SubmitEvent = Step & { kind: "submit" };
+export type TraceEvent = RunEvent | ModelEvent | ToolEvent | SubmitEvent;
+
+export type Trace = {
+  file: string;
+  request_id: string;
+  run: number;
+  model: string;
+  cost_usd: number;
+  latency_ms: number;
+  tool_calls: number;
+  faithful: boolean;
+  note: string;
+  events: TraceEvent[];
+};
+
+export type Slip = {
+  entry_id: string;
+  field: string;
+  request: string;
+  failing_file: string;
+  passing_file: string;
+  failing_value: string[];
+  passing_value: string[];
+  checker_said: string;
+};
+
+export type Comparison = {
+  workflows: WorkflowTotals[];
+  runs: RunRow[];
+  traces: Trace[];
+  verdict: string;
+  rejected: { runs: number; of: number };
+  spend: { usd: number; calls: number; cap_usd: number };
+  slip: Slip | null;
+};
+
+/** True for the two event kinds that carry a tool name and its arguments. */
+export function hasArguments(event: TraceEvent): event is ModelEvent | ToolEvent {
+  return event.kind === "model" || event.kind === "tool";
+}
+
 export class ApiError extends Error {}
 
 /** A build with no server behind it, serving the API's own frozen answers (decision D34). */
@@ -100,6 +169,13 @@ export async function getCoverage(): Promise<Coverage> {
     return (await import("../fixtures/coverage.json")).default as unknown as Coverage;
   }
   return unwrap<Coverage>(await fetch("/api/coverage"));
+}
+
+export async function getAgent(): Promise<Comparison> {
+  if (IS_FIXTURES) {
+    return (await import("../fixtures/agent.json")).default as unknown as Comparison;
+  }
+  return unwrap<Comparison>(await fetch("/api/agent"));
 }
 
 export async function getExample(): Promise<string> {

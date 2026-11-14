@@ -19,8 +19,9 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 
-from .coverage import CoverageError, load_coverage
-from .models import Coverage, Screen, entry_from_row
+from .comparison import load_comparison
+from .coverage import load_coverage
+from .models import Comparison, Coverage, Screen, entry_from_row
 from .pipeline import EXAMPLE, ROOT, ColumnError, cohort, screen_text
 
 # A screening file is a compound list, not a dataset. Ten thousand rows would be a different
@@ -38,12 +39,23 @@ app = FastAPI(
 # does not start, which is the intended behaviour: a workbench that silently serves an empty
 # coverage map is worse than one that refuses to come up.
 COVERAGE = load_coverage(ROOT, cohort())
+COMPARISON = load_comparison(ROOT)
 
 
 @app.get("/api/coverage", response_model=Coverage)
 def coverage() -> dict:
     """What chemistry Ligand holds, and the threshold that decides what it will answer."""
     return COVERAGE
+
+
+@app.get("/api/agent", response_model=Comparison)
+def agent() -> dict:
+    """The measured comparison, the nine recorded runs and what they cost.
+
+    Read from committed files at startup. No model is called here, and nothing is recounted: the
+    totals are the report's own (Plan 08, decision D40).
+    """
+    return COMPARISON
 
 
 @app.get("/api/example", response_class=PlainTextResponse)

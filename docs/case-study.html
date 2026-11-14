@@ -435,6 +435,7 @@ section li a, td a { overflow-wrap: anywhere; }
         <tr><td class="tag">Coverage map</td><td>Four islands, sized by how many compounds each chemotype holds, three of them lit and one dark</td><td>Every count, pair statistic and threshold is read from the committed reports at startup; the server refuses to start if one cannot be parsed</td></tr>
         <tr><td class="tag">Screening intake</td><td>Your spreadsheet resolving row by row, with the detected structure column named</td><td>The same column detector and gate the command line runs; the upload is read in memory and never written to disk</td></tr>
         <tr><td class="tag">Shortlist</td><td>Estimates first, then the refusals, then the rows that never became compounds</td><td>The CSV you download is the bytes <code>write_csv</code> produces, from one shared description of a row</td></tr>
+        <tr><td class="tag">The agent</td><td>The comparison that kept the agent out of the product, and a recording of one run, turn by turn</td><td>Totals parsed from the committed comparison report; the steps read from the nine trace files. No model is called</td></tr>
       </tbody>
     </table>
   </div>
@@ -446,6 +447,7 @@ section li a, td a { overflow-wrap: anywhere; }
     <h3 style="margin:0">The threshold is shown, not offered</h3>
     <p>A slider on the 0.70 shoreline would be the most impressive-looking feature in the whole workbench, and it is deliberately absent. The threshold was frozen before the held-out series was ever scored; letting a viewer move it afterwards would quietly undo the pre-registration that makes the gate worth believing. It would also do very little, because the threshold is a membership test rather than a grade — nothing happens between 0.3 and 0.7, and then everything happens at once.</p>
   </div>
+  <p class="prose">The fourth screen is the one an interviewer tends to ask about. It shows the agent being beaten by a hard-coded sequence of its own tools, and the single run that failed the faithfulness check — a correct compound and a correct similarity written into a field typed for identifiers, shown beside the same field from a run that passed. Calling that a hallucination would be the more impressive claim and a false one.</p>
   <p class="prose">The shortlist also volunteers the limit of its own method. Three rows of the example screen come back at the same 23 nM because all three borrow from the same measured compound, and the page says so in as many words rather than jittering the figures into a more convincing spread.</p>
 </section>
 
@@ -546,7 +548,7 @@ uv run --python 3.12 --script scripts/egfr_screen.py data/screens/example-screen
 uv run uvicorn app.api.main:app --reload
 cd app/web &amp;&amp; npm install &amp;&amp; npm run dev</pre>
   <p class="prose">Every report regenerates byte for byte from the frozen snapshot. The whole project's model spend, including the agent comparison, is <b>$0.036</b>, and the workbench added nothing to it: the shipped path makes no model call.</p>
-  <p class="prose"><b>106</b> Python tests and <b>8</b> interface tests run offline. Two of them are the ones I would point at first: one compares the API's screening response with the committed shortlist CSV row for row, and one re-reads the coverage map with its own parser and checks every figure the interface shows. Between them they fail the build the moment the workbench and the measurements disagree.</p>
+  <p class="prose"><b>122</b> Python tests and <b>14</b> interface tests run offline. Two of them are the ones I would point at first: one compares the API's screening response with the committed shortlist CSV row for row, and one re-reads the coverage map with its own parser and checks every figure the interface shows. Between them they fail the build the moment the workbench and the measurements disagree.</p>
   <p class="prose"><a href="plans/plan-01-scope-audit.html">Plan 01</a> · <a href="plans/plan-02-abstention.html">02</a> · <a href="plans/plan-03-censored-labels.html">03</a> · <a href="plans/plan-04-coverage.html">04</a> · <a href="plans/plan-05-agent.html">05</a> · <a href="plans/plan-06-evaluate.html">06</a> · <a href="plans/plan-07-workbench.html">07</a> · <a href="research-brief.md">Research brief</a></p>
 </section>
 

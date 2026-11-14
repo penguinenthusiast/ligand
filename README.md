@@ -134,7 +134,7 @@ uv run uvicorn app.api.main:app --reload
 cd app/web && npm install && npm run dev
 ```
 
-[Plan 07](docs/plans/plan-07-workbench.html) puts the three approved screens in a browser: the coverage map, the screening intake and the shortlist. The first command serves three endpoints on port 8000, the second serves the interface on 5173 and proxies to it. There is no chemistry in the API — it imports the same functions the command line runs, and every figure on the coverage map is parsed out of a committed report, so the interface cannot drift from the measurements. Uploads are read in memory and never written to disk.
+[Plan 07](docs/plans/plan-07-workbench.html) puts the approved screens in a browser: the coverage map, the screening intake and the shortlist, plus a fourth added in [Plan 08](docs/plans/plan-08-agent-screen.html) for the agent comparison — the measured result that kept the language model out of the shipped path, with one recorded run stepped through and the single check it failed. The first command serves three endpoints on port 8000, the second serves the interface on 5173 and proxies to it. There is no chemistry in the API — it imports the same functions the command line runs, and every figure on the coverage map is parsed out of a committed report, so the interface cannot drift from the measurements. Uploads are read in memory and never written to disk.
 
 To serve the interface from one process instead, build it first with `cd app/web && npm run build`; FastAPI then serves it at the API's own port.
 
@@ -160,6 +160,6 @@ uv run python -m unittest discover -s tests
 cd app/web && npm test
 ```
 
-The first command runs all 106 Python tests in the project environment, which now carries RDKit and FastAPI for the API. Run `uv run --offline python -m unittest discover -s tests` instead and the tests whose scripts pin dependencies in their own headers will skip. The second runs the 8 interface tests, which check that only an estimate ever renders a potency figure.
+The first command runs all 122 Python tests in the project environment, which now carries RDKit and FastAPI for the API. Run `uv run --offline python -m unittest discover -s tests` instead and the tests whose scripts pin dependencies in their own headers will skip. The second runs the 8 interface tests, which check that only an estimate ever renders a potency figure.
 
 Two of the API tests are the ones worth reading. One compares the screening response with `reports/egfr-shortlist.csv` row for row, and one re-reads the coverage map with its own parser and compares every figure the interface shows. Between them they fail the build the moment the workbench and the measurements disagree, which is the one failure this project has actually suffered: a true number, correctly computed, then retyped into prose and left behind when the data moved.

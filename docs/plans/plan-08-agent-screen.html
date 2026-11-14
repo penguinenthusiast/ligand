@@ -245,7 +245,7 @@ section li a, td a { overflow-wrap: anywhere; }
 <nav class="toc" aria-label="Contents">
   <div class="eyebrow">Contents</div>
   <ol><li><a href="#overview">Overview</a></li><li><a href="#reading">How to read this plan</a></li><li><a href="#progress">Where this step sits</a></li><li><a href="#system">System at a glance</a></li><li><a href="#flows">The four flows</a><ol><li><a href="#data-processing">Data processing</a></li><li><a href="#eda">Exploratory analysis</a></li><li><a href="#ai-modeling">ML and AI modeling</a></li><li><a href="#backend-frontend">Backend and frontend</a></li></ol></li><li><a href="#design">What M6 builds</a></li><li><a href="#trace">One run, step by step</a></li><li><a href="#slip">The check that failed</a></li><li><a href="#build">Project layout</a></li><li><a href="#tests">Checks and review</a></li><li><a href="#decisions">Decisions for you</a></li><li><a href="#boundaries">Not in this plan</a></li><li><a href="#glossary">Glossary</a></li></ol>
-  <span class="pill wait toc-status">Awaiting your approval</span>
+  <span class="pill approved toc-status">Approved · M6 in progress</span>
 </nav>
 
 <div class="page">
@@ -254,7 +254,7 @@ section li a, td a { overflow-wrap: anywhere; }
   <div class="eyebrow">Project 02 · Ligand · Molecular research workbench · Plan 08</div>
   <h1>Showing the agent that lost</h1>
   <p class="lede">Ligand contains a language-model <a class="term" href="#g-agent">agent</a> with three typed tools. It was measured against a hard-coded sequence of the same tools, and it lost, so it is not in the shipped path — a decision taken in Plan 07 and still right. The result is the most interesting thing this project has to say about agents, and it is currently invisible: an interviewer opening the workbench sees no evidence the agent was ever built. M6 gives it a screen, without putting it back in the product.</p>
-  <div class="meta"><span class="pill wait">Awaiting your approval</span><span>Revision 1 · 14 Nov 2026</span><span>M6 · Show the comparison</span></div>
+  <div class="meta"><span class="pill approved">Approved · M6 in progress</span><span>Revision 2 · 14 Nov 2026</span><span>M6 · Show the comparison</span></div>
 </header>
 
 <section id="reading">
@@ -635,19 +635,19 @@ section li a, td a { overflow-wrap: anywhere; }
     <h2>Decisions for you</h2>
   </div>
   <div class="decisions">
-    <div class="decision"><span class="k">D36</span><div class="q">Does the screen replay a trace step by step, or just report the totals?</div>
+    <div class="decision settled"><span class="k">D36</span><div class="q">Settled · Does the screen replay a trace step by step, or just report the totals?</div>
       <p class="rec">Recommendation: replay, from the committed traces. The totals alone are four numbers an interviewer has to take on trust. The replay shows a bounded agent actually being bounded — three tool calls and a submission, with the arguments visible — which is the part that is hard to claim and easy to demonstrate. The files already exist, so this is presentation work rather than new measurement.</p>
     </div>
-    <div class="decision"><span class="k">D37</span><div class="q">How prominently should the one failed check appear, and in what words?</div>
+    <div class="decision settled"><span class="k">D37</span><div class="q">Settled · How prominently should the one failed check appear, and in what words?</div>
       <p class="rec">Recommendation: prominently, and in the report's own words. It is the most interesting thing on the page and the most tempting thing to overstate. The run got every compound and every similarity right and put them in a field typed for identifiers; the report calls it a formatting slip rather than a fabrication, and the screen should too, with both fields shown so a reader can judge for themselves. Leading with "the agent hallucinated an analogue" would get more attention and would be false.</p>
     </div>
-    <div class="decision"><span class="k">D38</span><div class="q">Show the spend ledger?</div>
+    <div class="decision settled"><span class="k">D38</span><div class="q">Settled · Show the spend ledger?</div>
       <p class="rec">Recommendation: yes. <span class="mono">$0.035525</span> across 96 calls against a $5 hard cap is concrete evidence that the budget discipline was real rather than intended, and it makes the cost column of the comparison legible — $0.0128 for the agent runs is most of a project that otherwise spent almost nothing.</p>
     </div>
-    <div class="decision"><span class="k">D39</span><div class="q">A fourth nav item, or part of an existing screen?</div>
+    <div class="decision settled"><span class="k">D39</span><div class="q">Settled · A fourth nav item, or part of an existing screen?</div>
       <p class="rec">Recommendation: a fourth item, "The agent". It is not part of the screening flow and putting it inside the shortlist would imply the agent had something to do with producing it, which is exactly the wrong impression. A separate page also makes it skippable, which is correct: it is a finding about method, not something a scientist needs in order to screen compounds.</p>
     </div>
-    <div class="decision"><span class="k">D40</span><div class="q">Parse the comparison report, or recount the results from the traces?</div>
+    <div class="decision settled"><span class="k">D40</span><div class="q">Settled · Parse the comparison report, or recount the results from the traces?</div>
       <p class="rec">Recommendation: parse the report, and use the traces only for the replay. Recounting would mean reimplementing the grading rules in <code>egfr_compare_workflows.py</code>, which is the mistake M5 already made once with a cohort count. The report is the measurement; the traces are the recording. A test asserts the two still describe the same nine runs.</p>
     </div>
   </div>
@@ -681,7 +681,7 @@ section li a, td a { overflow-wrap: anywhere; }
 </section>
 
 <footer>
-  Ligand · Plan 08 · revision 1 · showing the agent that lost. Nothing in this plan calls a model, re-runs the agent or re-measures the comparison; it reads files the repository already contains.
+  Ligand · Plan 08 · revision 2 · showing the agent that lost. Approved 14 Nov 2026; D36 to D40 taken as recommended. Nothing in this plan calls a model, re-runs the agent or re-measures the comparison; it reads files the repository already contains.
 </footer>
 
 </div>

@@ -139,6 +139,123 @@ class Screen(BaseModel):
     csv: str
 
 
+# ---- the agent comparison (M6) -------------------------------------------------------------
+# The four trace event kinds are a union for the same reason the four outcomes are: only a tool
+# event has a result, and only a model turn has prose, so a renderer cannot confuse them.
+
+
+class Pair(BaseModel):
+    correct: int
+    of: int
+
+    @property
+    def complete(self) -> bool:
+        return self.correct == self.of
+
+
+class WorkflowTotals(BaseModel):
+    workflow: Literal["fixed", "agent"]
+    runs: int
+    outcomes: Pair
+    refusals: Pair
+    faithful: bool
+    median_latency: str
+    cost: str
+
+
+class RunRow(BaseModel):
+    workflow: Literal["fixed", "agent"]
+    request: str
+    outcomes: Pair
+    refusals: Pair
+    faithful: bool
+    note: str
+
+
+class RunEvent(BaseModel):
+    kind: Literal["run"]
+    step: int
+    detail: str
+
+
+class ModelEvent(BaseModel):
+    kind: Literal["model"]
+    step: int
+    name: str
+    arguments: str
+    detail: str
+
+
+class ToolEvent(BaseModel):
+    kind: Literal["tool"]
+    step: int
+    name: str
+    arguments: str
+    result: str
+    detail: str
+
+
+class SubmitEvent(BaseModel):
+    kind: Literal["submit"]
+    step: int
+    detail: str
+
+
+TraceEvent = Annotated[
+    Union[RunEvent, ModelEvent, ToolEvent, SubmitEvent],
+    Field(discriminator="kind"),
+]
+
+
+class Trace(BaseModel):
+    file: str
+    request_id: str
+    run: int
+    model: str
+    cost_usd: float
+    latency_ms: float
+    tool_calls: int
+    faithful: bool
+    note: str
+    events: list[TraceEvent]
+
+
+class Rejected(BaseModel):
+    """How many agent runs the answer checker turned down, out of how many it saw."""
+
+    runs: int
+    of: int
+
+
+class Spend(BaseModel):
+    usd: float
+    calls: int
+    cap_usd: float
+
+
+class Slip(BaseModel):
+    """The one field that failed the faithfulness check, with a passing one to compare it to."""
+
+    entry_id: str
+    field: str
+    request: str
+    failing_file: str
+    passing_file: str
+    failing_value: list[str]
+    passing_value: list[str]
+    checker_said: str
+
+
+class Comparison(BaseModel):
+    workflows: list[WorkflowTotals]
+    runs: list[RunRow]
+    traces: list[Trace]
+    verdict: str
+    rejected: Rejected
+    spend: Spend
+    slip: Slip | None
+
+
 def entry_from_row(row: dict) -> Entry:
     """Turn one flat shortlist row into the model its outcome requires."""
     common = {

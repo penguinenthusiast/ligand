@@ -1,16 +1,18 @@
 import { useCallback, useEffect, useState } from "react";
 import Home from "./screens/Home";
 import ScreenPage from "./screens/ScreenPage";
+import Agent from "./screens/Agent";
 import Shortlist from "./screens/Shortlist";
 import type { Screen } from "./lib/api";
 
-type Route = "home" | "screen" | "shortlist";
+type Route = "home" | "screen" | "shortlist" | "agent";
 
 const ROUTES: Record<string, Route> = {
   "": "home",
   "#/": "home",
   "#/screen": "screen",
   "#/shortlist": "shortlist",
+  "#/agent": "agent",
 };
 
 function useHashRoute(): [Route, (next: Route) => void] {
@@ -39,7 +41,9 @@ export default function App() {
         ? "Ligand — what it holds"
         : route === "screen"
           ? "Ligand — screening a spreadsheet"
-          : "Ligand — the shortlist";
+          : route === "agent"
+            ? "Ligand — the agent that lost"
+            : "Ligand — the shortlist";
   }, [route]);
 
   // Setting the result does not navigate: the intake screen has its own thing to show, and the
@@ -66,12 +70,16 @@ export default function App() {
           <a href="#/shortlist" aria-current={route === "shortlist" ? "page" : undefined}>
             Shortlist
           </a>
+          <a href="#/agent" aria-current={route === "agent" ? "page" : undefined}>
+            The agent
+          </a>
         </span>
       </nav>
 
       {route === "home" && <Home screen={screen} />}
       {route === "screen" && <ScreenPage screen={screen} onScreened={onScreened} go={go} />}
       {route === "shortlist" && <Shortlist screen={screen} />}
+      {route === "agent" && <Agent />}
     </>
   );
 }

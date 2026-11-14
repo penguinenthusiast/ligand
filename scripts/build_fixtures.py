@@ -29,12 +29,14 @@ def build() -> dict[str, object]:
     client = TestClient(app)
     coverage = client.get("/api/coverage")
     coverage.raise_for_status()
+    agent = client.get("/api/agent")
+    agent.raise_for_status()
     with EXAMPLE.open("rb") as stream:
         screen = client.post(
             "/api/screen", files={"file": (EXAMPLE.name, stream, "text/csv")}
         )
     screen.raise_for_status()
-    return {"coverage": coverage.json(), "screen": screen.json()}
+    return {"coverage": coverage.json(), "screen": screen.json(), "agent": agent.json()}
 
 
 def main() -> int:

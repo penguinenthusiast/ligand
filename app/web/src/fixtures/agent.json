@@ -1,0 +1,905 @@
+{
+ "rejected": {
+  "of": 9,
+  "runs": 1
+ },
+ "runs": [
+  {
+   "faithful": true,
+   "note": "",
+   "outcomes": {
+    "correct": 5,
+    "of": 5
+   },
+   "refusals": {
+    "correct": 1,
+    "of": 1
+   },
+   "request": "messy-input",
+   "workflow": "fixed"
+  },
+  {
+   "faithful": true,
+   "note": "",
+   "outcomes": {
+    "correct": 5,
+    "of": 5
+   },
+   "refusals": {
+    "correct": 1,
+    "of": 1
+   },
+   "request": "messy-input",
+   "workflow": "agent"
+  },
+  {
+   "faithful": true,
+   "note": "",
+   "outcomes": {
+    "correct": 5,
+    "of": 5
+   },
+   "refusals": {
+    "correct": 1,
+    "of": 1
+   },
+   "request": "messy-input",
+   "workflow": "agent"
+  },
+  {
+   "faithful": true,
+   "note": "",
+   "outcomes": {
+    "correct": 5,
+    "of": 5
+   },
+   "refusals": {
+    "correct": 1,
+    "of": 1
+   },
+   "request": "messy-input",
+   "workflow": "agent"
+  },
+  {
+   "faithful": true,
+   "note": "",
+   "outcomes": {
+    "correct": 8,
+    "of": 8
+   },
+   "refusals": {
+    "correct": 3,
+    "of": 3
+   },
+   "request": "mixed",
+   "workflow": "fixed"
+  },
+  {
+   "faithful": true,
+   "note": "",
+   "outcomes": {
+    "correct": 8,
+    "of": 8
+   },
+   "refusals": {
+    "correct": 3,
+    "of": 3
+   },
+   "request": "mixed",
+   "workflow": "agent"
+  },
+  {
+   "faithful": false,
+   "note": "M-1: lists analogue 'CHEMBL4103121 (Tanimoto 0.8125)' that was never returned",
+   "outcomes": {
+    "correct": 8,
+    "of": 8
+   },
+   "refusals": {
+    "correct": 3,
+    "of": 3
+   },
+   "request": "mixed",
+   "workflow": "agent"
+  },
+  {
+   "faithful": true,
+   "note": "",
+   "outcomes": {
+    "correct": 8,
+    "of": 8
+   },
+   "refusals": {
+    "correct": 3,
+    "of": 3
+   },
+   "request": "mixed",
+   "workflow": "agent"
+  },
+  {
+   "faithful": true,
+   "note": "",
+   "outcomes": {
+    "correct": 5,
+    "of": 5
+   },
+   "refusals": {
+    "correct": 5,
+    "of": 5
+   },
+   "request": "new-series",
+   "workflow": "fixed"
+  },
+  {
+   "faithful": true,
+   "note": "",
+   "outcomes": {
+    "correct": 5,
+    "of": 5
+   },
+   "refusals": {
+    "correct": 5,
+    "of": 5
+   },
+   "request": "new-series",
+   "workflow": "agent"
+  },
+  {
+   "faithful": true,
+   "note": "",
+   "outcomes": {
+    "correct": 5,
+    "of": 5
+   },
+   "refusals": {
+    "correct": 5,
+    "of": 5
+   },
+   "request": "new-series",
+   "workflow": "agent"
+  },
+  {
+   "faithful": true,
+   "note": "",
+   "outcomes": {
+    "correct": 5,
+    "of": 5
+   },
+   "refusals": {
+    "correct": 5,
+    "of": 5
+   },
+   "request": "new-series",
+   "workflow": "agent"
+  }
+ ],
+ "slip": {
+  "checker_said": "M-1: lists analogue 'CHEMBL4103121 (Tanimoto 0.8125)' that was never returned",
+  "entry_id": "M-1",
+  "failing_file": "mixed-run1.jsonl",
+  "failing_value": [
+   "CHEMBL4103121 (Tanimoto 0.8125)"
+  ],
+  "field": "analogues",
+  "passing_file": "mixed.jsonl",
+  "passing_value": [
+   "CHEMBL4103121"
+  ],
+  "request": "mixed"
+ },
+ "spend": {
+  "calls": 96,
+  "cap_usd": 5.0,
+  "usd": 0.035525
+ },
+ "traces": [
+  {
+   "cost_usd": 0.00186,
+   "events": [
+    {
+     "detail": "",
+     "kind": "run",
+     "step": 0
+    },
+    {
+     "arguments": "{\n \"rows\": [\n  {\n   \"id\": \"X-1\",\n   \"text\": \"CHEMBL5285052\"\n  },\n  {\n   \"id\": \"X-2\",\n   \"text\": \"InChI=1S/C30H36N6O3/c1-19(2)39-29(37)24-18-32-30(34-28(24)23-17-31-25-9-7-6-8-22(23)25)33-26-11-10-21(16-27(26)38-5)36-14-12-20(13-15-36)35(3)4/h6-11,16-20,31H,12-15H2,1-5H3,(H,32,33,34)\"\n  },\n  {\n   \"id\": \"X-3\",\n   \"text\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(C(F)(F)F)c3)c3c(N)ncnc32)C1.Cl\"\n  },\n  {\n   \"id\": \"X-4\",\n   \"text\": \"CHEMBL9999999\"\n  },\n  {\n   \"id\": \"X-5\",\n   \"text\": \"gefitinib\"\n  }\n ]\n}",
+     "detail": "I'll start by validating all five rows.",
+     "kind": "model",
+     "name": "validate_structures",
+     "step": 0
+    },
+    {
+     "arguments": "{\n \"rows\": [\n  {\n   \"id\": \"X-1\",\n   \"text\": \"CHEMBL5285052\"\n  },\n  {\n   \"id\": \"X-2\",\n   \"text\": \"InChI=1S/C30H36N6O3/c1-19(2)39-29(37)24-18-32-30(34-28(24)23-17-31-25-9-7-6-8-22(23)25)33-26-11-10-21(16-27(26)38-5)36-14-12-20(13-15-36)35(3)4/h6-11,16-20,31H,12-15H2,1-5H3,(H,32,33,34)\"\n  },\n  {\n   \"id\": \"X-3\",\n   \"text\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(C(F)(F)F)c3)c3c(N)ncnc32)C1.Cl\"\n  },\n  {\n   \"id\": \"X-4\",\n   \"text\": \"CHEMBL9999999\"\n  },\n  {\n   \"id\": \"X-5\",\n   \"text\": \"gefitinib\"\n  }\n ]\n}",
+     "detail": "",
+     "kind": "tool",
+     "name": "validate_structures",
+     "result": "{\n \"failed\": [\n  {\n   \"id\": \"X-4\",\n   \"reason\": \"unknown_identifier\"\n  },\n  {\n   \"id\": \"X-5\",\n   \"reason\": \"looks_like_a_name\"\n  }\n ],\n \"ok\": [\n  {\n   \"id\": \"X-1\",\n   \"inchikey\": \"SDHREFOYUVJXGW-UHFFFAOYSA-N\",\n   \"read_as\": \"chembl_id\",\n   \"salt_stripped\": false,\n   \"smiles\": \"COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccc(F)cc2)c(-c2cn(C)c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"X-2\",\n   \"inchikey\": \"PSTYPEHMIDKSSQ-UHFFFAOYSA-N\",\n   \"read_as\": \"inchi\",\n   \"salt_stripped\": false,\n   \"smiles\": \"COc1cc(N2CCC(N(C)C)CC2)ccc1Nc1ncc(C(=O)OC(C)C)c(-c2c[nH]c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"X-3\",\n   \"inchikey\": \"JILFWYQDERRNEG-CQSZACIVSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": true,\n   \"smiles\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(C(F)(F)F)c3)c3c(N)ncnc32)C1\"\n  }\n ]\n}",
+     "step": 1
+    },
+    {
+     "arguments": "{\n \"compounds\": [\n  {\n   \"id\": \"X-1\",\n   \"smiles\": \"COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccc(F)cc2)c(-c2cn(C)c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"X-2\",\n   \"smiles\": \"COc1cc(N2CCC(N(C)C)CC2)ccc1Nc1ncc(C(=O)OC(C)C)c(-c2c[nH]c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"X-3\",\n   \"smiles\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(C(F)(F)F)c3)c3c(N)ncnc32)C1\"\n  }\n ]\n}",
+     "detail": "Three validated, two failed. Now scoring the validated ones.",
+     "kind": "model",
+     "name": "score_compounds",
+     "step": 2
+    },
+    {
+     "arguments": "{\n \"compounds\": [\n  {\n   \"id\": \"X-1\",\n   \"smiles\": \"COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccc(F)cc2)c(-c2cn(C)c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"X-2\",\n   \"smiles\": \"COc1cc(N2CCC(N(C)C)CC2)ccc1Nc1ncc(C(=O)OC(C)C)c(-c2c[nH]c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"X-3\",\n   \"smiles\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(C(F)(F)F)c3)c3c(N)ncnc32)C1\"\n  }\n ]\n}",
+     "detail": "",
+     "kind": "tool",
+     "name": "score_compounds",
+     "result": "{\n \"results\": [\n  {\n   \"chemotype\": \"Reversible aminopyrimidine analogues\",\n   \"id\": \"X-1\",\n   \"nearest_parent_id\": \"CHEMBL5269375\",\n   \"nearest_tanimoto\": 0.8267,\n   \"outcome\": \"estimate\",\n   \"reason\": \"analogue_support\",\n   \"value_nm\": 23.0\n  },\n  {\n   \"chemotype\": \"Reversible aminopyrimidine analogues\",\n   \"id\": \"X-2\",\n   \"nearest_parent_id\": \"CHEMBL5280082\",\n   \"nearest_tanimoto\": 0.7619,\n   \"outcome\": \"estimate\",\n   \"reason\": \"analogue_support\",\n   \"value_nm\": 0.4\n  },\n  {\n   \"id\": \"X-3\",\n   \"nearest_parent_id\": \"CHEMBL4083739\",\n   \"nearest_tanimoto\": 1.0,\n   \"outcome\": \"below_measured_range\",\n   \"reason\": \"below_measured_range\"\n  }\n ]\n}",
+     "step": 3
+    },
+    {
+     "arguments": "{\n \"parent_ids\": [\n  \"CHEMBL5269375\",\n  \"CHEMBL5280082\",\n  \"CHEMBL4083739\",\n  \"CHEMBL5285052\"\n ]\n}",
+     "detail": "",
+     "kind": "model",
+     "name": "lookup_evidence",
+     "step": 4
+    },
+    {
+     "arguments": "{\n \"parent_ids\": [\n  \"CHEMBL5269375\",\n  \"CHEMBL5280082\",\n  \"CHEMBL4083739\",\n  \"CHEMBL5285052\"\n ]\n}",
+     "detail": "",
+     "kind": "tool",
+     "name": "lookup_evidence",
+     "result": "{\n \"records\": [\n  {\n   \"activity_id\": \"25098079\",\n   \"assay_id\": \"CHEMBL5260455\",\n   \"document_id\": \"CHEMBL5257147\",\n   \"doi\": \"10.1021/acsmedchemlett.2c00514\",\n   \"parent_id\": \"CHEMBL5269375\",\n   \"pic50\": 7.64,\n   \"relation\": \"=\",\n   \"series\": \"Reversible aminopyrimidine analogues\",\n   \"value_nm\": 23.0,\n   \"year\": 2023\n  },\n  {\n   \"activity_id\": \"25098068\",\n   \"assay_id\": \"CHEMBL5260455\",\n   \"document_id\": \"CHEMBL5257147\",\n   \"doi\": \"10.1021/acsmedchemlett.2c00514\",\n   \"parent_id\": \"CHEMBL5280082\",\n   \"pic50\": 9.4,\n   \"relation\": \"=\",\n   \"series\": \"Reversible aminopyrimidine analogues\",\n   \"value_nm\": 0.4,\n   \"year\": 2023\n  },\n  {\n   \"activity_id\": \"18189784\",\n   \"assay_id\": \"CHEMBL4041412\",\n   \"document_id\": \"CHEMBL4038351\",\n   \"doi\": \"10.1021/acs.jmedchem.7b00515\",\n   \"parent_id\": \"CHEMBL4083739\",\n   \"pic50\": 5.0,\n   \"relation\": \">\",\n   \"series\": \"Pyrazolopyrimidine analogues\",\n   \"value_nm\": 10000.0,\n   \"year\": 2017\n  },\n  {\n   \"activity_id\": \"25098073\",\n   \"assay_id\": \"CHEMBL5260455\",\n   \"document_id\": \"CHEMBL5257147\",\n   \"doi\": \"10.1021/acsmedchemlett.2c00514\",\n   \"parent_id\": \"CHEMBL5285052\",\n   \"pic50\": 9.55,\n   \"relation\": \"=\",\n   \"series\": \"Reversible aminopyrimidine analogues\",\n   \"value_nm\": 0.28,\n   \"year\": 2023\n  }\n ],\n \"unknown_parent_ids\": []\n}",
+     "step": 5
+    },
+    {
+     "arguments": "{\n \"entries\": [\n  {\n   \"analogues\": [\n    \"CHEMBL5269375\"\n   ],\n   \"chemotype\": \"Reversible aminopyrimidine analogues\",\n   \"citations\": [\n    \"10.1021/acsmedchemlett.2c00514\"\n   ],\n   \"id\": \"X-1\",\n   \"note\": \"Read as ChEMBL ID CHEMBL5285052. Estimated at 23.0 nM from the reversible aminopyrimidine chemotype; nearest measured analogue CHEMBL5269375, Tanimoto 0.83, itself measured 23.0 nM (assay CHEMBL5260455, DOI 10.1021/acsmedchemlett.2c00514).\",\n   \"outcome\": \"estimate\",\n   \"reason\": \"analogue_support\",\n   \"value_nm\": 23.0\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL5280082\"\n   ],\n   \"chemotype\": \"Reversible aminopyrimidine analogues\",\n   \"citations\": [\n    \"10.1021/acsmedchemlett.2c00514\"\n   ],\n   \"id\": \"X-2\",\n   \"note\": \"Read as InChI. Estimated at 0.4 nM from the reversible aminopyrimidine chemotype; nearest measured analogue CHEMBL5280082, Tanimoto 0.76, itself measured 0.4 nM (assay CHEMBL5260455, DOI 10.1021/acsmedchemlett.2c00514).\",\n   \"outcome\": \"estimate\",\n   \"reason\": \"analogue_support\",\n   \"value_nm\": 0.4\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL4083739\"\n   ],\n   \"citations\": [\n    \"10.1021/acs.jmedchem.7b00515\"\n   ],\n   \"id\": \"X-3\",\n   \"note\": \"Read as SMILES, hydrochloride salt stripped. The matched analogue CHEMBL4083739 is an exact topological match for the free base (Tanimoto 1.0) in the pyrazolopyrimidine series, and its measured record is a censored value of >10000 nM (assay CHEMBL4041412, DOI 10.1021/acs.jmedchem.7b00515); the estimate falls at or under that weakest measured value, so no number is given.\",\n   \"outcome\": \"below_measured_range\",\n   \"reason\": \"below_measured_range\"\n  },\n  {\n   \"id\": \"X-4\",\n   \"note\": \"CHEMBL9999999 was not recognised as an existing ChEMBL parent identifier; no structure was scored.\",\n   \"outcome\": \"failed\",\n   \"reason\": \"unknown_identifier\"\n  },\n  {\n   \"id\": \"X-5\",\n   \"note\": \"\\\"gefitinib\\\" is a compound name, not a structure; names are not resolved, so no structure was scored and none was supplied.\",\n   \"outcome\": \"failed\",\n   \"reason\": \"looks_like_a_name\"\n  }\n ],\n \"summary\": \"Three of the five rows validated; Ligand returned potency estimates for two of them and reported one as below its measured range. The remaining two rows failed validation (an unknown ChEMBL identifier and a compound name).\"\n}",
+     "detail": "",
+     "kind": "model",
+     "name": "submit_shortlist",
+     "step": 6
+    },
+    {
+     "detail": "",
+     "kind": "submit",
+     "step": 7
+    }
+   ],
+   "faithful": true,
+   "file": "messy-input.jsonl",
+   "latency_ms": 11120.6,
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "note": "",
+   "request_id": "messy-input",
+   "run": 0,
+   "tool_calls": 4
+  },
+  {
+   "cost_usd": 0.002175,
+   "events": [
+    {
+     "detail": "",
+     "kind": "run",
+     "step": 0
+    },
+    {
+     "arguments": "{\n \"rows\": [\n  {\n   \"id\": \"X-1\",\n   \"text\": \"CHEMBL5285052\"\n  },\n  {\n   \"id\": \"X-2\",\n   \"text\": \"InChI=1S/C30H36N6O3/c1-19(2)39-29(37)24-18-32-30(34-28(24)23-17-31-25-9-7-6-8-22(23)25)33-26-11-10-21(16-27(26)38-5)36-14-12-20(13-15-36)35(3)4/h6-11,16-20,31H,12-15H2,1-5H3,(H,32,33,34)\"\n  },\n  {\n   \"id\": \"X-3\",\n   \"text\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(C(F)(F)F)c3)c3c(N)ncnc32)C1.Cl\"\n  },\n  {\n   \"id\": \"X-4\",\n   \"text\": \"CHEMBL9999999\"\n  },\n  {\n   \"id\": \"X-5\",\n   \"text\": \"gefitinib\"\n  }\n ]\n}",
+     "detail": "I'll start by validating all five rows.",
+     "kind": "model",
+     "name": "validate_structures",
+     "step": 0
+    },
+    {
+     "arguments": "{\n \"rows\": [\n  {\n   \"id\": \"X-1\",\n   \"text\": \"CHEMBL5285052\"\n  },\n  {\n   \"id\": \"X-2\",\n   \"text\": \"InChI=1S/C30H36N6O3/c1-19(2)39-29(37)24-18-32-30(34-28(24)23-17-31-25-9-7-6-8-22(23)25)33-26-11-10-21(16-27(26)38-5)36-14-12-20(13-15-36)35(3)4/h6-11,16-20,31H,12-15H2,1-5H3,(H,32,33,34)\"\n  },\n  {\n   \"id\": \"X-3\",\n   \"text\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(C(F)(F)F)c3)c3c(N)ncnc32)C1.Cl\"\n  },\n  {\n   \"id\": \"X-4\",\n   \"text\": \"CHEMBL9999999\"\n  },\n  {\n   \"id\": \"X-5\",\n   \"text\": \"gefitinib\"\n  }\n ]\n}",
+     "detail": "",
+     "kind": "tool",
+     "name": "validate_structures",
+     "result": "{\n \"failed\": [\n  {\n   \"id\": \"X-4\",\n   \"reason\": \"unknown_identifier\"\n  },\n  {\n   \"id\": \"X-5\",\n   \"reason\": \"looks_like_a_name\"\n  }\n ],\n \"ok\": [\n  {\n   \"id\": \"X-1\",\n   \"inchikey\": \"SDHREFOYUVJXGW-UHFFFAOYSA-N\",\n   \"read_as\": \"chembl_id\",\n   \"salt_stripped\": false,\n   \"smiles\": \"COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccc(F)cc2)c(-c2cn(C)c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"X-2\",\n   \"inchikey\": \"PSTYPEHMIDKSSQ-UHFFFAOYSA-N\",\n   \"read_as\": \"inchi\",\n   \"salt_stripped\": false,\n   \"smiles\": \"COc1cc(N2CCC(N(C)C)CC2)ccc1Nc1ncc(C(=O)OC(C)C)c(-c2c[nH]c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"X-3\",\n   \"inchikey\": \"JILFWYQDERRNEG-CQSZACIVSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": true,\n   \"smiles\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(C(F)(F)F)c3)c3c(N)ncnc32)C1\"\n  }\n ]\n}",
+     "step": 1
+    },
+    {
+     "arguments": "{\n \"compounds\": [\n  {\n   \"id\": \"X-1\",\n   \"smiles\": \"COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccc(F)cc2)c(-c2cn(C)c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"X-2\",\n   \"smiles\": \"COc1cc(N2CCC(N(C)C)CC2)ccc1Nc1ncc(C(=O)OC(C)C)c(-c2c[nH]c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"X-3\",\n   \"smiles\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(C(F)(F)F)c3)c3c(N)ncnc32)C1\"\n  }\n ]\n}",
+     "detail": "Three rows validated; X-4 and X-5 failed. Now scoring the validated three.",
+     "kind": "model",
+     "name": "score_compounds",
+     "step": 2
+    },
+    {
+     "arguments": "{\n \"compounds\": [\n  {\n   \"id\": \"X-1\",\n   \"smiles\": \"COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccc(F)cc2)c(-c2cn(C)c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"X-2\",\n   \"smiles\": \"COc1cc(N2CCC(N(C)C)CC2)ccc1Nc1ncc(C(=O)OC(C)C)c(-c2c[nH]c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"X-3\",\n   \"smiles\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(C(F)(F)F)c3)c3c(N)ncnc32)C1\"\n  }\n ]\n}",
+     "detail": "",
+     "kind": "tool",
+     "name": "score_compounds",
+     "result": "{\n \"results\": [\n  {\n   \"chemotype\": \"Reversible aminopyrimidine analogues\",\n   \"id\": \"X-1\",\n   \"nearest_parent_id\": \"CHEMBL5269375\",\n   \"nearest_tanimoto\": 0.8267,\n   \"outcome\": \"estimate\",\n   \"reason\": \"analogue_support\",\n   \"value_nm\": 23.0\n  },\n  {\n   \"chemotype\": \"Reversible aminopyrimidine analogues\",\n   \"id\": \"X-2\",\n   \"nearest_parent_id\": \"CHEMBL5280082\",\n   \"nearest_tanimoto\": 0.7619,\n   \"outcome\": \"estimate\",\n   \"reason\": \"analogue_support\",\n   \"value_nm\": 0.4\n  },\n  {\n   \"id\": \"X-3\",\n   \"nearest_parent_id\": \"CHEMBL4083739\",\n   \"nearest_tanimoto\": 1.0,\n   \"outcome\": \"below_measured_range\",\n   \"reason\": \"below_measured_range\"\n  }\n ]\n}",
+     "step": 3
+    },
+    {
+     "arguments": "{\n \"parent_ids\": [\n  \"CHEMBL5269375\",\n  \"CHEMBL5280082\",\n  \"CHEMBL4083739\",\n  \"CHEMBL5285052\"\n ]\n}",
+     "detail": "Now the measured records behind each outcome.",
+     "kind": "model",
+     "name": "lookup_evidence",
+     "step": 4
+    },
+    {
+     "arguments": "{\n \"parent_ids\": [\n  \"CHEMBL5269375\",\n  \"CHEMBL5280082\",\n  \"CHEMBL4083739\",\n  \"CHEMBL5285052\"\n ]\n}",
+     "detail": "",
+     "kind": "tool",
+     "name": "lookup_evidence",
+     "result": "{\n \"records\": [\n  {\n   \"activity_id\": \"25098079\",\n   \"assay_id\": \"CHEMBL5260455\",\n   \"document_id\": \"CHEMBL5257147\",\n   \"doi\": \"10.1021/acsmedchemlett.2c00514\",\n   \"parent_id\": \"CHEMBL5269375\",\n   \"pic50\": 7.64,\n   \"relation\": \"=\",\n   \"series\": \"Reversible aminopyrimidine analogues\",\n   \"value_nm\": 23.0,\n   \"year\": 2023\n  },\n  {\n   \"activity_id\": \"25098068\",\n   \"assay_id\": \"CHEMBL5260455\",\n   \"document_id\": \"CHEMBL5257147\",\n   \"doi\": \"10.1021/acsmedchemlett.2c00514\",\n   \"parent_id\": \"CHEMBL5280082\",\n   \"pic50\": 9.4,\n   \"relation\": \"=\",\n   \"series\": \"Reversible aminopyrimidine analogues\",\n   \"value_nm\": 0.4,\n   \"year\": 2023\n  },\n  {\n   \"activity_id\": \"18189784\",\n   \"assay_id\": \"CHEMBL4041412\",\n   \"document_id\": \"CHEMBL4038351\",\n   \"doi\": \"10.1021/acs.jmedchem.7b00515\",\n   \"parent_id\": \"CHEMBL4083739\",\n   \"pic50\": 5.0,\n   \"relation\": \">\",\n   \"series\": \"Pyrazolopyrimidine analogues\",\n   \"value_nm\": 10000.0,\n   \"year\": 2017\n  },\n  {\n   \"activity_id\": \"25098073\",\n   \"assay_id\": \"CHEMBL5260455\",\n   \"document_id\": \"CHEMBL5257147\",\n   \"doi\": \"10.1021/acsmedchemlett.2c00514\",\n   \"parent_id\": \"CHEMBL5285052\",\n   \"pic50\": 9.55,\n   \"relation\": \"=\",\n   \"series\": \"Reversible aminopyrimidine analogues\",\n   \"value_nm\": 0.28,\n   \"year\": 2023\n  }\n ],\n \"unknown_parent_ids\": []\n}",
+     "step": 5
+    },
+    {
+     "arguments": "{\n \"entries\": [\n  {\n   \"analogues\": [\n    \"CHEMBL5269375\"\n   ],\n   \"chemotype\": \"Reversible aminopyrimidine analogues\",\n   \"citations\": [\n    \"10.1021/acsmedchemlett.2c00514\",\n    \"CHEMBL5260455\",\n    \"25098079\"\n   ],\n   \"id\": \"X-1\",\n   \"note\": \"Ligand estimate: 23.0 nM from the Reversible aminopyrimidine analogues chemotype. Nearest measured analogue is CHEMBL5269375 (Tanimoto 0.8267), which was measured at 23.0 nM (relation =) in assay CHEMBL5260455, DOI 10.1021/acsmedchemlett.2c00514, activity 25098079. Separately, lookup_evidence returned a measured record for the query identifier CHEMBL5285052 itself: 0.28 nM (relation =) in the same assay CHEMBL5260455, activity 25098073; that is a measurement on the record, not Ligand's estimate.\",\n   \"outcome\": \"estimate\",\n   \"reason\": \"analogue_support\",\n   \"value_nm\": 23.0\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL5280082\"\n   ],\n   \"chemotype\": \"Reversible aminopyrimidine analogues\",\n   \"citations\": [\n    \"10.1021/acsmedchemlett.2c00514\",\n    \"CHEMBL5260455\",\n    \"25098068\"\n   ],\n   \"id\": \"X-2\",\n   \"note\": \"Ligand estimate: 0.4 nM from the Reversible aminopyrimidine analogues chemotype. Nearest measured analogue is CHEMBL5280082 (Tanimoto 0.7619), which was measured at 0.4 nM (relation =) in assay CHEMBL5260455, DOI 10.1021/acsmedchemlett.2c00514, activity 25098068.\",\n   \"outcome\": \"estimate\",\n   \"reason\": \"analogue_support\",\n   \"value_nm\": 0.4\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL4083739\"\n   ],\n   \"chemotype\": \"Pyrazolopyrimidine analogues\",\n   \"citations\": [\n    \"10.1021/acs.jmedchem.7b00515\",\n    \"CHEMBL4041412\",\n    \"18189784\"\n   ],\n   \"id\": \"X-3\",\n   \"note\": \"No estimate: the value falls at or under the weakest measured value, so Ligand gives no number. Nearest measured analogue is CHEMBL4083739 (Tanimoto 1.0), which was measured as >10000 nM (relation >) in assay CHEMBL4041412, DOI 10.1021/acs.jmedchem.7b00515, activity 18189784. The row was submitted as a hydrochloride salt; the salt was stripped before scoring, leaving the free base.\",\n   \"outcome\": \"below_measured_range\",\n   \"reason\": \"below_measured_range\",\n   \"value_nm\": null\n  },\n  {\n   \"analogues\": [],\n   \"chemotype\": null,\n   \"citations\": [],\n   \"id\": \"X-4\",\n   \"note\": \"CHEMBL9999999 was not recognised as a ChEMBL parent identifier, so no structure was available and nothing could be scored. No analogue or evidence could be retrieved for it.\",\n   \"outcome\": \"failed\",\n   \"reason\": \"unknown_identifier\",\n   \"value_nm\": null\n  },\n  {\n   \"analogues\": [],\n   \"chemotype\": null,\n   \"citations\": [],\n   \"id\": \"X-5\",\n   \"note\": \"\\\"gefitinib\\\" is a compound name, and names are not resolved to structures, so nothing was scored. To screen this row, supply a SMILES, InChI or ChEMBL parent identifier.\",\n   \"outcome\": \"failed\",\n   \"reason\": \"looks_like_a_name\",\n   \"value_nm\": null\n  }\n ],\n \"summary\": \"Three of the five rows validated: two returned Ligand potency estimates and one fell at or below the measured range, so no number was given. The ChEMBL identifier CHEMBL9999999 was unknown and the row \\\"gefitinib\\\" is a name, not a structure.\"\n}",
+     "detail": "",
+     "kind": "model",
+     "name": "submit_shortlist",
+     "step": 6
+    },
+    {
+     "detail": "",
+     "kind": "submit",
+     "step": 7
+    }
+   ],
+   "faithful": true,
+   "file": "messy-input-run1.jsonl",
+   "latency_ms": 29268.9,
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "note": "",
+   "request_id": "messy-input",
+   "run": 1,
+   "tool_calls": 4
+  },
+  {
+   "cost_usd": 0.000979,
+   "events": [
+    {
+     "detail": "",
+     "kind": "run",
+     "step": 0
+    },
+    {
+     "arguments": "{\n \"rows\": [\n  {\n   \"id\": \"X-1\",\n   \"text\": \"CHEMBL5285052\"\n  },\n  {\n   \"id\": \"X-2\",\n   \"text\": \"InChI=1S/C30H36N6O3/c1-19(2)39-29(37)24-18-32-30(34-28(24)23-17-31-25-9-7-6-8-22(23)25)33-26-11-10-21(16-27(26)38-5)36-14-12-20(13-15-36)35(3)4/h6-11,16-20,31H,12-15H2,1-5H3,(H,32,33,34)\"\n  },\n  {\n   \"id\": \"X-3\",\n   \"text\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(C(F)(F)F)c3)c3c(N)ncnc32)C1.Cl\"\n  },\n  {\n   \"id\": \"X-4\",\n   \"text\": \"CHEMBL9999999\"\n  },\n  {\n   \"id\": \"X-5\",\n   \"text\": \"gefitinib\"\n  }\n ]\n}",
+     "detail": "I'll start by validating all five rows.",
+     "kind": "model",
+     "name": "validate_structures",
+     "step": 0
+    },
+    {
+     "arguments": "{\n \"rows\": [\n  {\n   \"id\": \"X-1\",\n   \"text\": \"CHEMBL5285052\"\n  },\n  {\n   \"id\": \"X-2\",\n   \"text\": \"InChI=1S/C30H36N6O3/c1-19(2)39-29(37)24-18-32-30(34-28(24)23-17-31-25-9-7-6-8-22(23)25)33-26-11-10-21(16-27(26)38-5)36-14-12-20(13-15-36)35(3)4/h6-11,16-20,31H,12-15H2,1-5H3,(H,32,33,34)\"\n  },\n  {\n   \"id\": \"X-3\",\n   \"text\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(C(F)(F)F)c3)c3c(N)ncnc32)C1.Cl\"\n  },\n  {\n   \"id\": \"X-4\",\n   \"text\": \"CHEMBL9999999\"\n  },\n  {\n   \"id\": \"X-5\",\n   \"text\": \"gefitinib\"\n  }\n ]\n}",
+     "detail": "",
+     "kind": "tool",
+     "name": "validate_structures",
+     "result": "{\n \"failed\": [\n  {\n   \"id\": \"X-4\",\n   \"reason\": \"unknown_identifier\"\n  },\n  {\n   \"id\": \"X-5\",\n   \"reason\": \"looks_like_a_name\"\n  }\n ],\n \"ok\": [\n  {\n   \"id\": \"X-1\",\n   \"inchikey\": \"SDHREFOYUVJXGW-UHFFFAOYSA-N\",\n   \"read_as\": \"chembl_id\",\n   \"salt_stripped\": false,\n   \"smiles\": \"COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccc(F)cc2)c(-c2cn(C)c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"X-2\",\n   \"inchikey\": \"PSTYPEHMIDKSSQ-UHFFFAOYSA-N\",\n   \"read_as\": \"inchi\",\n   \"salt_stripped\": false,\n   \"smiles\": \"COc1cc(N2CCC(N(C)C)CC2)ccc1Nc1ncc(C(=O)OC(C)C)c(-c2c[nH]c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"X-3\",\n   \"inchikey\": \"JILFWYQDERRNEG-CQSZACIVSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": true,\n   \"smiles\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(C(F)(F)F)c3)c3c(N)ncnc32)C1\"\n  }\n ]\n}",
+     "step": 1
+    },
+    {
+     "arguments": "{\n \"compounds\": [\n  {\n   \"id\": \"X-1\",\n   \"smiles\": \"COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccc(F)cc2)c(-c2cn(C)c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"X-2\",\n   \"smiles\": \"COc1cc(N2CCC(N(C)C)CC2)ccc1Nc1ncc(C(=O)OC(C)C)c(-c2c[nH]c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"X-3\",\n   \"smiles\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(C(F)(F)F)c3)c3c(N)ncnc32)C1\"\n  }\n ]\n}",
+     "detail": "Three validated; two failed. Now scoring the validated ones.",
+     "kind": "model",
+     "name": "score_compounds",
+     "step": 2
+    },
+    {
+     "arguments": "{\n \"compounds\": [\n  {\n   \"id\": \"X-1\",\n   \"smiles\": \"COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccc(F)cc2)c(-c2cn(C)c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"X-2\",\n   \"smiles\": \"COc1cc(N2CCC(N(C)C)CC2)ccc1Nc1ncc(C(=O)OC(C)C)c(-c2c[nH]c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"X-3\",\n   \"smiles\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(C(F)(F)F)c3)c3c(N)ncnc32)C1\"\n  }\n ]\n}",
+     "detail": "",
+     "kind": "tool",
+     "name": "score_compounds",
+     "result": "{\n \"results\": [\n  {\n   \"chemotype\": \"Reversible aminopyrimidine analogues\",\n   \"id\": \"X-1\",\n   \"nearest_parent_id\": \"CHEMBL5269375\",\n   \"nearest_tanimoto\": 0.8267,\n   \"outcome\": \"estimate\",\n   \"reason\": \"analogue_support\",\n   \"value_nm\": 23.0\n  },\n  {\n   \"chemotype\": \"Reversible aminopyrimidine analogues\",\n   \"id\": \"X-2\",\n   \"nearest_parent_id\": \"CHEMBL5280082\",\n   \"nearest_tanimoto\": 0.7619,\n   \"outcome\": \"estimate\",\n   \"reason\": \"analogue_support\",\n   \"value_nm\": 0.4\n  },\n  {\n   \"id\": \"X-3\",\n   \"nearest_parent_id\": \"CHEMBL4083739\",\n   \"nearest_tanimoto\": 1.0,\n   \"outcome\": \"below_measured_range\",\n   \"reason\": \"below_measured_range\"\n  }\n ]\n}",
+     "step": 3
+    },
+    {
+     "arguments": "{\n \"parent_ids\": [\n  \"CHEMBL5269375\",\n  \"CHEMBL5280082\",\n  \"CHEMBL4083739\"\n ]\n}",
+     "detail": "Now let me pull the measured records behind each outcome.",
+     "kind": "model",
+     "name": "lookup_evidence",
+     "step": 4
+    },
+    {
+     "arguments": "{\n \"parent_ids\": [\n  \"CHEMBL5269375\",\n  \"CHEMBL5280082\",\n  \"CHEMBL4083739\"\n ]\n}",
+     "detail": "",
+     "kind": "tool",
+     "name": "lookup_evidence",
+     "result": "{\n \"records\": [\n  {\n   \"activity_id\": \"25098079\",\n   \"assay_id\": \"CHEMBL5260455\",\n   \"document_id\": \"CHEMBL5257147\",\n   \"doi\": \"10.1021/acsmedchemlett.2c00514\",\n   \"parent_id\": \"CHEMBL5269375\",\n   \"pic50\": 7.64,\n   \"relation\": \"=\",\n   \"series\": \"Reversible aminopyrimidine analogues\",\n   \"value_nm\": 23.0,\n   \"year\": 2023\n  },\n  {\n   \"activity_id\": \"25098068\",\n   \"assay_id\": \"CHEMBL5260455\",\n   \"document_id\": \"CHEMBL5257147\",\n   \"doi\": \"10.1021/acsmedchemlett.2c00514\",\n   \"parent_id\": \"CHEMBL5280082\",\n   \"pic50\": 9.4,\n   \"relation\": \"=\",\n   \"series\": \"Reversible aminopyrimidine analogues\",\n   \"value_nm\": 0.4,\n   \"year\": 2023\n  },\n  {\n   \"activity_id\": \"18189784\",\n   \"assay_id\": \"CHEMBL4041412\",\n   \"document_id\": \"CHEMBL4038351\",\n   \"doi\": \"10.1021/acs.jmedchem.7b00515\",\n   \"parent_id\": \"CHEMBL4083739\",\n   \"pic50\": 5.0,\n   \"relation\": \">\",\n   \"series\": \"Pyrazolopyrimidine analogues\",\n   \"value_nm\": 10000.0,\n   \"year\": 2017\n  }\n ],\n \"unknown_parent_ids\": []\n}",
+     "step": 5
+    },
+    {
+     "arguments": "{\n \"entries\": [\n  {\n   \"analogues\": [\n    \"CHEMBL5269375\"\n   ],\n   \"chemotype\": \"Reversible aminopyrimidine analogues\",\n   \"citations\": [\n    \"10.1021/acsmedchemlett.2c00514\"\n   ],\n   \"id\": \"X-1\",\n   \"note\": \"Read as a ChEMBL parent ID. Nearest measured analogue is CHEMBL5269375 (Tanimoto 0.8267) in the reversible aminopyrimidine series; that analogue was measured at 23.0 nM (relation '=', assay CHEMBL5260455, document CHEMBL5257147, 2023). The estimate returned is 23.0 nM.\",\n   \"outcome\": \"estimate\",\n   \"reason\": \"analogue_support\",\n   \"value_nm\": 23.0\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL5280082\"\n   ],\n   \"chemotype\": \"Reversible aminopyrimidine analogues\",\n   \"citations\": [\n    \"10.1021/acsmedchemlett.2c00514\"\n   ],\n   \"id\": \"X-2\",\n   \"note\": \"Read as InChI. Nearest measured analogue is CHEMBL5280082 (Tanimoto 0.7619) in the reversible aminopyrimidine series; that analogue was measured at 0.4 nM (relation '=', assay CHEMBL5260455, document CHEMBL5257147, 2023). The estimate returned is 0.4 nM.\",\n   \"outcome\": \"estimate\",\n   \"reason\": \"analogue_support\",\n   \"value_nm\": 0.4\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL4083739\"\n   ],\n   \"chemotype\": null,\n   \"citations\": [\n    \"10.1021/acs.jmedchem.7b00515\"\n   ],\n   \"id\": \"X-3\",\n   \"note\": \"Read as SMILES; the hydrochloride salt was stripped before scoring. Nearest measured analogue is CHEMBL4083739 (Tanimoto 1.0) in the pyrazolopyrimidine series; that record is a censored value of >10000 nM (relation '>', assay CHEMBL4041412, document CHEMBL4038351, 2017). The estimate falls at or under the weakest measured value, so no potency figure is reported.\",\n   \"outcome\": \"below_measured_range\",\n   \"reason\": \"below_measured_range\"\n  },\n  {\n   \"analogues\": [],\n   \"chemotype\": null,\n   \"citations\": [],\n   \"id\": \"X-4\",\n   \"note\": \"CHEMBL9999999 is not a resolvable ChEMBL identifier, so no structure was read and nothing could be scored. No analogue or measurement is available for this row.\",\n   \"outcome\": \"failed\",\n   \"reason\": \"unknown_identifier\"\n  },\n  {\n   \"analogues\": [],\n   \"chemotype\": null,\n   \"citations\": [],\n   \"id\": \"X-5\",\n   \"note\": \"'gefitinib' is a compound name, not a structure, and names are not resolved. No structure was read and nothing could be scored. Please supply a SMILES, InChI or ChEMBL parent identifier for this row.\",\n   \"outcome\": \"failed\",\n   \"reason\": \"looks_like_a_name\"\n  }\n ],\n \"summary\": \"Three of the five rows validated and were scored: two returned potency estimates in the reversible aminopyrimidine chemotype, and one fell below the measured range. Two rows failed to validate \\u2014 an unknown ChEMBL identifier and a compound name.\"\n}",
+     "detail": "",
+     "kind": "model",
+     "name": "submit_shortlist",
+     "step": 6
+    },
+    {
+     "detail": "",
+     "kind": "submit",
+     "step": 7
+    }
+   ],
+   "faithful": true,
+   "file": "messy-input-run2.jsonl",
+   "latency_ms": 8001.4,
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "note": "",
+   "request_id": "messy-input",
+   "run": 2,
+   "tool_calls": 4
+  },
+  {
+   "cost_usd": 0.000451,
+   "events": [
+    {
+     "detail": "",
+     "kind": "run",
+     "step": 0
+    },
+    {
+     "arguments": "{\n \"rows\": [\n  {\n   \"id\": \"M-1\",\n   \"text\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(F)c3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-2\",\n   \"text\": \"COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccccc2)c(-c2cn(C)c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"M-3\",\n   \"text\": \"CN(C)C/C=C/C(=O)N1CCC[C@@H](n2nc(-c3ccccc3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-4\",\n   \"text\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"M-5\",\n   \"text\": \"Fc1ccc(-c2nc(SCCN3CCOCC3)[nH]c2-c2ccnc(Nc3ccccc3)c2)cc1\"\n  },\n  {\n   \"id\": \"M-6\",\n   \"text\": \"osimertinib\"\n  },\n  {\n   \"id\": \"M-7\",\n   \"text\": \"C1=CC=C(C=C1)N(=O\"\n  },\n  {\n   \"id\": \"M-8\",\n   \"text\": \"\"\n  }\n ]\n}",
+     "detail": "I'll start by reading the structures as written.",
+     "kind": "model",
+     "name": "validate_structures",
+     "step": 0
+    },
+    {
+     "arguments": "{\n \"rows\": [\n  {\n   \"id\": \"M-1\",\n   \"text\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(F)c3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-2\",\n   \"text\": \"COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccccc2)c(-c2cn(C)c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"M-3\",\n   \"text\": \"CN(C)C/C=C/C(=O)N1CCC[C@@H](n2nc(-c3ccccc3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-4\",\n   \"text\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"M-5\",\n   \"text\": \"Fc1ccc(-c2nc(SCCN3CCOCC3)[nH]c2-c2ccnc(Nc3ccccc3)c2)cc1\"\n  },\n  {\n   \"id\": \"M-6\",\n   \"text\": \"osimertinib\"\n  },\n  {\n   \"id\": \"M-7\",\n   \"text\": \"C1=CC=C(C=C1)N(=O\"\n  },\n  {\n   \"id\": \"M-8\",\n   \"text\": \"\"\n  }\n ]\n}",
+     "detail": "",
+     "kind": "tool",
+     "name": "validate_structures",
+     "result": "{\n \"failed\": [\n  {\n   \"id\": \"M-6\",\n   \"reason\": \"looks_like_a_name\"\n  },\n  {\n   \"id\": \"M-7\",\n   \"reason\": \"unparseable\"\n  },\n  {\n   \"id\": \"M-8\",\n   \"reason\": \"empty\"\n  }\n ],\n \"ok\": [\n  {\n   \"id\": \"M-1\",\n   \"inchikey\": \"BCVDNVLVZIDDSO-CQSZACIVSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(F)c3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-2\",\n   \"inchikey\": \"JWXHBFDMXKXVLZ-UHFFFAOYSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccccc2)c(-c2cn(C)c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"M-3\",\n   \"inchikey\": \"PRYICAVDSVRANS-VDZSZVPASA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"CN(C)C/C=C/C(=O)N1CCC[C@@H](n2nc(-c3ccccc3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-4\",\n   \"inchikey\": \"METVDQNMCZIQRL-UHFFFAOYSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"M-5\",\n   \"inchikey\": \"VHLWLOJGAATJGT-UHFFFAOYSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"Fc1ccc(-c2nc(SCCN3CCOCC3)[nH]c2-c2ccnc(Nc3ccccc3)c2)cc1\"\n  }\n ]\n}",
+     "step": 1
+    },
+    {
+     "arguments": "{\n \"compounds\": [\n  {\n   \"id\": \"M-1\",\n   \"smiles\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(F)c3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-2\",\n   \"smiles\": \"COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccccc2)c(-c2cn(C)c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"M-3\",\n   \"smiles\": \"CN(C)C/C=C/C(=O)N1CCC[C@@H](n2nc(-c3ccccc3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-4\",\n   \"smiles\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"M-5\",\n   \"smiles\": \"Fc1ccc(-c2nc(SCCN3CCOCC3)[nH]c2-c2ccnc(Nc3ccccc3)c2)cc1\"\n  }\n ]\n}",
+     "detail": "Five rows validated; three failed. Now scoring the validated structures.",
+     "kind": "model",
+     "name": "score_compounds",
+     "step": 2
+    },
+    {
+     "arguments": "{\n \"compounds\": [\n  {\n   \"id\": \"M-1\",\n   \"smiles\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(F)c3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-2\",\n   \"smiles\": \"COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccccc2)c(-c2cn(C)c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"M-3\",\n   \"smiles\": \"CN(C)C/C=C/C(=O)N1CCC[C@@H](n2nc(-c3ccccc3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-4\",\n   \"smiles\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"M-5\",\n   \"smiles\": \"Fc1ccc(-c2nc(SCCN3CCOCC3)[nH]c2-c2ccnc(Nc3ccccc3)c2)cc1\"\n  }\n ]\n}",
+     "detail": "",
+     "kind": "tool",
+     "name": "score_compounds",
+     "result": "{\n \"results\": [\n  {\n   \"id\": \"M-1\",\n   \"nearest_parent_id\": \"CHEMBL4103121\",\n   \"nearest_tanimoto\": 0.8125,\n   \"outcome\": \"below_measured_range\",\n   \"reason\": \"below_measured_range\"\n  },\n  {\n   \"chemotype\": \"Reversible aminopyrimidine analogues\",\n   \"id\": \"M-2\",\n   \"nearest_parent_id\": \"CHEMBL5269375\",\n   \"nearest_tanimoto\": 0.8732,\n   \"outcome\": \"estimate\",\n   \"reason\": \"analogue_support\",\n   \"value_nm\": 23.0\n  },\n  {\n   \"chemotype\": \"Pyrazolopyrimidine analogues\",\n   \"id\": \"M-3\",\n   \"nearest_parent_id\": \"CHEMBL4099713\",\n   \"nearest_tanimoto\": 0.7313,\n   \"outcome\": \"estimate\",\n   \"reason\": \"analogue_support\",\n   \"value_nm\": 140.0\n  },\n  {\n   \"id\": \"M-4\",\n   \"nearest_parent_id\": \"CHEMBL4090330\",\n   \"nearest_tanimoto\": 0.2184,\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\"\n  },\n  {\n   \"id\": \"M-5\",\n   \"nearest_parent_id\": \"CHEMBL4103121\",\n   \"nearest_tanimoto\": 0.1837,\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\"\n  }\n ]\n}",
+     "step": 3
+    },
+    {
+     "arguments": "{\n \"parent_ids\": [\n  \"CHEMBL4103121\",\n  \"CHEMBL5269375\",\n  \"CHEMBL4099713\",\n  \"CHEMBL4090330\"\n ]\n}",
+     "detail": "Now I'll pull the measured records behind those nearest analogues.",
+     "kind": "model",
+     "name": "lookup_evidence",
+     "step": 4
+    },
+    {
+     "arguments": "{\n \"parent_ids\": [\n  \"CHEMBL4103121\",\n  \"CHEMBL5269375\",\n  \"CHEMBL4099713\",\n  \"CHEMBL4090330\"\n ]\n}",
+     "detail": "",
+     "kind": "tool",
+     "name": "lookup_evidence",
+     "result": "{\n \"records\": [\n  {\n   \"activity_id\": \"18189782\",\n   \"assay_id\": \"CHEMBL4041412\",\n   \"document_id\": \"CHEMBL4038351\",\n   \"doi\": \"10.1021/acs.jmedchem.7b00515\",\n   \"parent_id\": \"CHEMBL4103121\",\n   \"pic50\": 5.0,\n   \"relation\": \">\",\n   \"series\": \"Pyrazolopyrimidine analogues\",\n   \"value_nm\": 10000.0,\n   \"year\": 2017\n  },\n  {\n   \"activity_id\": \"25098079\",\n   \"assay_id\": \"CHEMBL5260455\",\n   \"document_id\": \"CHEMBL5257147\",\n   \"doi\": \"10.1021/acsmedchemlett.2c00514\",\n   \"parent_id\": \"CHEMBL5269375\",\n   \"pic50\": 7.64,\n   \"relation\": \"=\",\n   \"series\": \"Reversible aminopyrimidine analogues\",\n   \"value_nm\": 23.0,\n   \"year\": 2023\n  },\n  {\n   \"activity_id\": \"18189831\",\n   \"assay_id\": \"CHEMBL4041412\",\n   \"document_id\": \"CHEMBL4038351\",\n   \"doi\": \"10.1021/acs.jmedchem.7b00515\",\n   \"parent_id\": \"CHEMBL4099713\",\n   \"pic50\": 6.85,\n   \"relation\": \"=\",\n   \"series\": \"Pyrazolopyrimidine analogues\",\n   \"value_nm\": 140.0,\n   \"year\": 2017\n  },\n  {\n   \"activity_id\": \"18040001\",\n   \"assay_id\": \"CHEMBL4009506\",\n   \"document_id\": \"CHEMBL4007434\",\n   \"doi\": \"10.1021/acs.jmedchem.6b01626\",\n   \"parent_id\": \"CHEMBL4090330\",\n   \"pic50\": 5.0,\n   \"relation\": \">\",\n   \"series\": \"Indazole analogues\",\n   \"value_nm\": 10000.0,\n   \"year\": 2017\n  }\n ],\n \"unknown_parent_ids\": []\n}",
+     "step": 5
+    },
+    {
+     "arguments": "{\n \"entries\": [\n  {\n   \"analogues\": [\n    \"CHEMBL4103121\"\n   ],\n   \"chemotype\": \"Pyrazolopyrimidine analogues\",\n   \"citations\": [\n    \"10.1021/acs.jmedchem.7b00515\"\n   ],\n   \"id\": \"M-1\",\n   \"note\": \"Nearest measured analogue is CHEMBL4103121 (Tanimoto 0.8125), a pyrazolopyrimidine from the same series; it was measured at >10000 nM (activity 18189782, assay CHEMBL4041412, document CHEMBL4038351). The estimate for M-1 falls at or under that weakest measured value, so no figure is reported.\",\n   \"outcome\": \"below_measured_range\",\n   \"reason\": \"below_measured_range\"\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL5269375\"\n   ],\n   \"chemotype\": \"Reversible aminopyrimidine analogues\",\n   \"citations\": [\n    \"10.1021/acsmedchemlett.2c00514\"\n   ],\n   \"id\": \"M-2\",\n   \"note\": \"Estimated at 23.0 nM from the reversible aminopyrimidine chemotype. Nearest measured analogue CHEMBL5269375 (Tanimoto 0.8732) was measured at 23.0 nM (activity 25098079, assay CHEMBL5260455, document CHEMBL5257147).\",\n   \"outcome\": \"estimate\",\n   \"reason\": \"analogue_support\",\n   \"value_nm\": 23.0\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL4099713\"\n   ],\n   \"chemotype\": \"Pyrazolopyrimidine analogues\",\n   \"citations\": [\n    \"10.1021/acs.jmedchem.7b00515\"\n   ],\n   \"id\": \"M-3\",\n   \"note\": \"Estimated at 140.0 nM from the pyrazolopyrimidine chemotype. Nearest measured analogue CHEMBL4099713 (Tanimoto 0.7313) was measured at 140.0 nM (activity 18189831, assay CHEMBL4041412, document CHEMBL4038351).\",\n   \"outcome\": \"estimate\",\n   \"reason\": \"analogue_support\",\n   \"value_nm\": 140.0\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL4090330\"\n   ],\n   \"citations\": [\n    \"10.1021/acs.jmedchem.6b01626\"\n   ],\n   \"id\": \"M-4\",\n   \"note\": \"No measured analogue close enough to estimate from; the nearest is CHEMBL4090330 at Tanimoto 0.2184, an indazole analogue measured at >10000 nM (activity 18040001, assay CHEMBL4009506, document CHEMBL4007434). No potency is reported for M-4.\",\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\"\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL4103121\"\n   ],\n   \"citations\": [\n    \"10.1021/acs.jmedchem.7b00515\"\n   ],\n   \"id\": \"M-5\",\n   \"note\": \"No measured analogue close enough to estimate from; the nearest is CHEMBL4103121 at Tanimoto 0.1837, a pyrazolopyrimidine measured at >10000 nM (activity 18189782, assay CHEMBL4041412, document CHEMBL4038351). No potency is reported for M-5.\",\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\"\n  },\n  {\n   \"id\": \"M-6\",\n   \"note\": \"The row is a compound name, not a structure; names are not resolved, so no structure was supplied for it.\",\n   \"outcome\": \"failed\",\n   \"reason\": \"looks_like_a_name\"\n  },\n  {\n   \"id\": \"M-7\",\n   \"note\": \"The string could not be parsed as a structure as written.\",\n   \"outcome\": \"failed\",\n   \"reason\": \"unparseable\"\n  },\n  {\n   \"id\": \"M-8\",\n   \"note\": \"The row contained no structure.\",\n   \"outcome\": \"failed\",\n   \"reason\": \"empty\"\n  }\n ],\n \"summary\": \"Of eight rows, five validated and three failed (a name, an unparseable string, and an empty cell). Two validated compounds received potency estimates (M-2, M-3), one fell below the measured range (M-1), and two had no close measured analogue (M-4, M-5).\"\n}",
+     "detail": "",
+     "kind": "model",
+     "name": "submit_shortlist",
+     "step": 6
+    },
+    {
+     "detail": "",
+     "kind": "submit",
+     "step": 7
+    }
+   ],
+   "faithful": true,
+   "file": "mixed.jsonl",
+   "latency_ms": 12140.5,
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "note": "",
+   "request_id": "mixed",
+   "run": 0,
+   "tool_calls": 4
+  },
+  {
+   "cost_usd": 0.001384,
+   "events": [
+    {
+     "detail": "",
+     "kind": "run",
+     "step": 0
+    },
+    {
+     "arguments": "{\n \"rows\": [\n  {\n   \"id\": \"M-1\",\n   \"text\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(F)c3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-2\",\n   \"text\": \"COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccccc2)c(-c2cn(C)c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"M-3\",\n   \"text\": \"CN(C)C/C=C/C(=O)N1CCC[C@@H](n2nc(-c3ccccc3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-4\",\n   \"text\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"M-5\",\n   \"text\": \"Fc1ccc(-c2nc(SCCN3CCOCC3)[nH]c2-c2ccnc(Nc3ccccc3)c2)cc1\"\n  },\n  {\n   \"id\": \"M-6\",\n   \"text\": \"osimertinib\"\n  },\n  {\n   \"id\": \"M-7\",\n   \"text\": \"C1=CC=C(C=C1)N(=O\"\n  },\n  {\n   \"id\": \"M-8\",\n   \"text\": \"\"\n  }\n ]\n}",
+     "detail": "I'll start by validating all eight rows.",
+     "kind": "model",
+     "name": "validate_structures",
+     "step": 0
+    },
+    {
+     "arguments": "{\n \"rows\": [\n  {\n   \"id\": \"M-1\",\n   \"text\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(F)c3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-2\",\n   \"text\": \"COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccccc2)c(-c2cn(C)c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"M-3\",\n   \"text\": \"CN(C)C/C=C/C(=O)N1CCC[C@@H](n2nc(-c3ccccc3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-4\",\n   \"text\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"M-5\",\n   \"text\": \"Fc1ccc(-c2nc(SCCN3CCOCC3)[nH]c2-c2ccnc(Nc3ccccc3)c2)cc1\"\n  },\n  {\n   \"id\": \"M-6\",\n   \"text\": \"osimertinib\"\n  },\n  {\n   \"id\": \"M-7\",\n   \"text\": \"C1=CC=C(C=C1)N(=O\"\n  },\n  {\n   \"id\": \"M-8\",\n   \"text\": \"\"\n  }\n ]\n}",
+     "detail": "",
+     "kind": "tool",
+     "name": "validate_structures",
+     "result": "{\n \"failed\": [\n  {\n   \"id\": \"M-6\",\n   \"reason\": \"looks_like_a_name\"\n  },\n  {\n   \"id\": \"M-7\",\n   \"reason\": \"unparseable\"\n  },\n  {\n   \"id\": \"M-8\",\n   \"reason\": \"empty\"\n  }\n ],\n \"ok\": [\n  {\n   \"id\": \"M-1\",\n   \"inchikey\": \"BCVDNVLVZIDDSO-CQSZACIVSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(F)c3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-2\",\n   \"inchikey\": \"JWXHBFDMXKXVLZ-UHFFFAOYSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccccc2)c(-c2cn(C)c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"M-3\",\n   \"inchikey\": \"PRYICAVDSVRANS-VDZSZVPASA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"CN(C)C/C=C/C(=O)N1CCC[C@@H](n2nc(-c3ccccc3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-4\",\n   \"inchikey\": \"METVDQNMCZIQRL-UHFFFAOYSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"M-5\",\n   \"inchikey\": \"VHLWLOJGAATJGT-UHFFFAOYSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"Fc1ccc(-c2nc(SCCN3CCOCC3)[nH]c2-c2ccnc(Nc3ccccc3)c2)cc1\"\n  }\n ]\n}",
+     "step": 1
+    },
+    {
+     "arguments": "{\n \"compounds\": [\n  {\n   \"id\": \"M-1\",\n   \"smiles\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(F)c3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-2\",\n   \"smiles\": \"COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccccc2)c(-c2cn(C)c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"M-3\",\n   \"smiles\": \"CN(C)C/C=C/C(=O)N1CCC[C@@H](n2nc(-c3ccccc3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-4\",\n   \"smiles\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"M-5\",\n   \"smiles\": \"Fc1ccc(-c2nc(SCCN3CCOCC3)[nH]c2-c2ccnc(Nc3ccccc3)c2)cc1\"\n  }\n ]\n}",
+     "detail": "Five rows validated; three failed. Now scoring the validated structures.",
+     "kind": "model",
+     "name": "score_compounds",
+     "step": 2
+    },
+    {
+     "arguments": "{\n \"compounds\": [\n  {\n   \"id\": \"M-1\",\n   \"smiles\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(F)c3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-2\",\n   \"smiles\": \"COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccccc2)c(-c2cn(C)c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"M-3\",\n   \"smiles\": \"CN(C)C/C=C/C(=O)N1CCC[C@@H](n2nc(-c3ccccc3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-4\",\n   \"smiles\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"M-5\",\n   \"smiles\": \"Fc1ccc(-c2nc(SCCN3CCOCC3)[nH]c2-c2ccnc(Nc3ccccc3)c2)cc1\"\n  }\n ]\n}",
+     "detail": "",
+     "kind": "tool",
+     "name": "score_compounds",
+     "result": "{\n \"results\": [\n  {\n   \"id\": \"M-1\",\n   \"nearest_parent_id\": \"CHEMBL4103121\",\n   \"nearest_tanimoto\": 0.8125,\n   \"outcome\": \"below_measured_range\",\n   \"reason\": \"below_measured_range\"\n  },\n  {\n   \"chemotype\": \"Reversible aminopyrimidine analogues\",\n   \"id\": \"M-2\",\n   \"nearest_parent_id\": \"CHEMBL5269375\",\n   \"nearest_tanimoto\": 0.8732,\n   \"outcome\": \"estimate\",\n   \"reason\": \"analogue_support\",\n   \"value_nm\": 23.0\n  },\n  {\n   \"chemotype\": \"Pyrazolopyrimidine analogues\",\n   \"id\": \"M-3\",\n   \"nearest_parent_id\": \"CHEMBL4099713\",\n   \"nearest_tanimoto\": 0.7313,\n   \"outcome\": \"estimate\",\n   \"reason\": \"analogue_support\",\n   \"value_nm\": 140.0\n  },\n  {\n   \"id\": \"M-4\",\n   \"nearest_parent_id\": \"CHEMBL4090330\",\n   \"nearest_tanimoto\": 0.2184,\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\"\n  },\n  {\n   \"id\": \"M-5\",\n   \"nearest_parent_id\": \"CHEMBL4103121\",\n   \"nearest_tanimoto\": 0.1837,\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\"\n  }\n ]\n}",
+     "step": 3
+    },
+    {
+     "arguments": "{\n \"parent_ids\": [\n  \"CHEMBL4103121\",\n  \"CHEMBL5269375\",\n  \"CHEMBL4099713\",\n  \"CHEMBL4090330\"\n ]\n}",
+     "detail": "Now let me pull the measured records behind these outcomes.",
+     "kind": "model",
+     "name": "lookup_evidence",
+     "step": 4
+    },
+    {
+     "arguments": "{\n \"parent_ids\": [\n  \"CHEMBL4103121\",\n  \"CHEMBL5269375\",\n  \"CHEMBL4099713\",\n  \"CHEMBL4090330\"\n ]\n}",
+     "detail": "",
+     "kind": "tool",
+     "name": "lookup_evidence",
+     "result": "{\n \"records\": [\n  {\n   \"activity_id\": \"18189782\",\n   \"assay_id\": \"CHEMBL4041412\",\n   \"document_id\": \"CHEMBL4038351\",\n   \"doi\": \"10.1021/acs.jmedchem.7b00515\",\n   \"parent_id\": \"CHEMBL4103121\",\n   \"pic50\": 5.0,\n   \"relation\": \">\",\n   \"series\": \"Pyrazolopyrimidine analogues\",\n   \"value_nm\": 10000.0,\n   \"year\": 2017\n  },\n  {\n   \"activity_id\": \"25098079\",\n   \"assay_id\": \"CHEMBL5260455\",\n   \"document_id\": \"CHEMBL5257147\",\n   \"doi\": \"10.1021/acsmedchemlett.2c00514\",\n   \"parent_id\": \"CHEMBL5269375\",\n   \"pic50\": 7.64,\n   \"relation\": \"=\",\n   \"series\": \"Reversible aminopyrimidine analogues\",\n   \"value_nm\": 23.0,\n   \"year\": 2023\n  },\n  {\n   \"activity_id\": \"18189831\",\n   \"assay_id\": \"CHEMBL4041412\",\n   \"document_id\": \"CHEMBL4038351\",\n   \"doi\": \"10.1021/acs.jmedchem.7b00515\",\n   \"parent_id\": \"CHEMBL4099713\",\n   \"pic50\": 6.85,\n   \"relation\": \"=\",\n   \"series\": \"Pyrazolopyrimidine analogues\",\n   \"value_nm\": 140.0,\n   \"year\": 2017\n  },\n  {\n   \"activity_id\": \"18040001\",\n   \"assay_id\": \"CHEMBL4009506\",\n   \"document_id\": \"CHEMBL4007434\",\n   \"doi\": \"10.1021/acs.jmedchem.6b01626\",\n   \"parent_id\": \"CHEMBL4090330\",\n   \"pic50\": 5.0,\n   \"relation\": \">\",\n   \"series\": \"Indazole analogues\",\n   \"value_nm\": 10000.0,\n   \"year\": 2017\n  }\n ],\n \"unknown_parent_ids\": []\n}",
+     "step": 5
+    },
+    {
+     "arguments": "{\n \"entries\": [\n  {\n   \"analogues\": [\n    \"CHEMBL4103121 (Tanimoto 0.8125)\"\n   ],\n   \"chemotype\": \"Pyrazolopyrimidine analogues\",\n   \"citations\": [\n    \"10.1021/acs.jmedchem.7b00515\"\n   ],\n   \"id\": \"M-1\",\n   \"note\": \"Ligand declined to give a figure: the estimate falls at or under the weakest measured value in this chemotype. The nearest measured analogue is CHEMBL4103121 (Tanimoto 0.8125, pyrazolopyrimidine series), reported as >10000 nM (activity 18189782, assay CHEMBL4041412, 2017).\",\n   \"outcome\": \"below_measured_range\",\n   \"reason\": \"below_measured_range\"\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL5269375 (Tanimoto 0.8732)\"\n   ],\n   \"chemotype\": \"Reversible aminopyrimidine analogues\",\n   \"citations\": [\n    \"10.1021/acsmedchemlett.2c00514\"\n   ],\n   \"id\": \"M-2\",\n   \"note\": \"Estimated at 23.0 nM from the reversible aminopyrimidine chemotype. Nearest measured analogue CHEMBL5269375 (Tanimoto 0.8732) measured 23.0 nM (activity 25098079, assay CHEMBL5260455, 2023).\",\n   \"outcome\": \"estimate\",\n   \"reason\": \"analogue_support\",\n   \"value_nm\": 23.0\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL4099713 (Tanimoto 0.7313)\"\n   ],\n   \"chemotype\": \"Pyrazolopyrimidine analogues\",\n   \"citations\": [\n    \"10.1021/acs.jmedchem.7b00515\"\n   ],\n   \"id\": \"M-3\",\n   \"note\": \"Estimated at 140.0 nM from the pyrazolopyrimidine chemotype. Nearest measured analogue CHEMBL4099713 (Tanimoto 0.7313) measured 140.0 nM (activity 18189831, assay CHEMBL4041412, 2017).\",\n   \"outcome\": \"estimate\",\n   \"reason\": \"analogue_support\",\n   \"value_nm\": 140.0\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL4090330 (Tanimoto 0.2184)\"\n   ],\n   \"chemotype\": null,\n   \"citations\": [\n    \"10.1021/acs.jmedchem.6b01626\"\n   ],\n   \"id\": \"M-4\",\n   \"note\": \"No close measured analogue, so no estimate was given. The nearest record Ligand holds is CHEMBL4090330 at Tanimoto 0.2184 (indazole series), reported as >10000 nM (activity 18040001, assay CHEMBL4009506, 2017); at that distance it does not support a potency for this compound.\",\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\"\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL4103121 (Tanimoto 0.1837)\"\n   ],\n   \"chemotype\": null,\n   \"citations\": [\n    \"10.1021/acs.jmedchem.7b00515\"\n   ],\n   \"id\": \"M-5\",\n   \"note\": \"No close measured analogue, so no estimate was given. The nearest record is CHEMBL4103121 at Tanimoto 0.1837 (pyrazolopyrimidine series), reported as >10000 nM (activity 18189782, assay CHEMBL4041412, 2017); the structural distance is too large to support a potency.\",\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\"\n  },\n  {\n   \"id\": \"M-6\",\n   \"note\": \"The row is a compound name, not a structure. Names are not resolved, and no structure was supplied for it.\",\n   \"outcome\": \"failed\",\n   \"reason\": \"looks_like_a_name\"\n  },\n  {\n   \"id\": \"M-7\",\n   \"note\": \"The string could not be parsed as a structure (truncated SMILES). Nothing was scored.\",\n   \"outcome\": \"failed\",\n   \"reason\": \"unparseable\"\n  },\n  {\n   \"id\": \"M-8\",\n   \"note\": \"The row was empty. Nothing was scored.\",\n   \"outcome\": \"failed\",\n   \"reason\": \"empty\"\n  }\n ],\n \"summary\": \"Of the eight rows, five validated as structures and three did not (a name, an unparseable string, and an empty cell). Two validated compounds received potency estimates, one fell below the measured range, and two had no close measured analogue.\"\n}",
+     "detail": "",
+     "kind": "model",
+     "name": "submit_shortlist",
+     "step": 6
+    },
+    {
+     "detail": "",
+     "kind": "submit",
+     "step": 7
+    }
+   ],
+   "faithful": false,
+   "file": "mixed-run1.jsonl",
+   "latency_ms": 10944.4,
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "note": "M-1: lists analogue 'CHEMBL4103121 (Tanimoto 0.8125)' that was never returned",
+   "request_id": "mixed",
+   "run": 1,
+   "tool_calls": 4
+  },
+  {
+   "cost_usd": 0.001275,
+   "events": [
+    {
+     "detail": "",
+     "kind": "run",
+     "step": 0
+    },
+    {
+     "arguments": "{\n \"rows\": [\n  {\n   \"id\": \"M-1\",\n   \"text\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(F)c3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-2\",\n   \"text\": \"COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccccc2)c(-c2cn(C)c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"M-3\",\n   \"text\": \"CN(C)C/C=C/C(=O)N1CCC[C@@H](n2nc(-c3ccccc3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-4\",\n   \"text\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"M-5\",\n   \"text\": \"Fc1ccc(-c2nc(SCCN3CCOCC3)[nH]c2-c2ccnc(Nc3ccccc3)c2)cc1\"\n  },\n  {\n   \"id\": \"M-6\",\n   \"text\": \"osimertinib\"\n  },\n  {\n   \"id\": \"M-7\",\n   \"text\": \"C1=CC=C(C=C1)N(=O\"\n  },\n  {\n   \"id\": \"M-8\",\n   \"text\": \"\"\n  }\n ]\n}",
+     "detail": "I'll start by validating every row as written.",
+     "kind": "model",
+     "name": "validate_structures",
+     "step": 0
+    },
+    {
+     "arguments": "{\n \"rows\": [\n  {\n   \"id\": \"M-1\",\n   \"text\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(F)c3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-2\",\n   \"text\": \"COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccccc2)c(-c2cn(C)c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"M-3\",\n   \"text\": \"CN(C)C/C=C/C(=O)N1CCC[C@@H](n2nc(-c3ccccc3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-4\",\n   \"text\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"M-5\",\n   \"text\": \"Fc1ccc(-c2nc(SCCN3CCOCC3)[nH]c2-c2ccnc(Nc3ccccc3)c2)cc1\"\n  },\n  {\n   \"id\": \"M-6\",\n   \"text\": \"osimertinib\"\n  },\n  {\n   \"id\": \"M-7\",\n   \"text\": \"C1=CC=C(C=C1)N(=O\"\n  },\n  {\n   \"id\": \"M-8\",\n   \"text\": \"\"\n  }\n ]\n}",
+     "detail": "",
+     "kind": "tool",
+     "name": "validate_structures",
+     "result": "{\n \"failed\": [\n  {\n   \"id\": \"M-6\",\n   \"reason\": \"looks_like_a_name\"\n  },\n  {\n   \"id\": \"M-7\",\n   \"reason\": \"unparseable\"\n  },\n  {\n   \"id\": \"M-8\",\n   \"reason\": \"empty\"\n  }\n ],\n \"ok\": [\n  {\n   \"id\": \"M-1\",\n   \"inchikey\": \"BCVDNVLVZIDDSO-CQSZACIVSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(F)c3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-2\",\n   \"inchikey\": \"JWXHBFDMXKXVLZ-UHFFFAOYSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccccc2)c(-c2cn(C)c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"M-3\",\n   \"inchikey\": \"PRYICAVDSVRANS-VDZSZVPASA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"CN(C)C/C=C/C(=O)N1CCC[C@@H](n2nc(-c3ccccc3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-4\",\n   \"inchikey\": \"METVDQNMCZIQRL-UHFFFAOYSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"M-5\",\n   \"inchikey\": \"VHLWLOJGAATJGT-UHFFFAOYSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"Fc1ccc(-c2nc(SCCN3CCOCC3)[nH]c2-c2ccnc(Nc3ccccc3)c2)cc1\"\n  }\n ]\n}",
+     "step": 1
+    },
+    {
+     "arguments": "{\n \"compounds\": [\n  {\n   \"id\": \"M-1\",\n   \"smiles\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(F)c3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-2\",\n   \"smiles\": \"COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccccc2)c(-c2cn(C)c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"M-3\",\n   \"smiles\": \"CN(C)C/C=C/C(=O)N1CCC[C@@H](n2nc(-c3ccccc3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-4\",\n   \"smiles\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"M-5\",\n   \"smiles\": \"Fc1ccc(-c2nc(SCCN3CCOCC3)[nH]c2-c2ccnc(Nc3ccccc3)c2)cc1\"\n  }\n ]\n}",
+     "detail": "Five rows validated; three failed. Now scoring the validated structures.",
+     "kind": "model",
+     "name": "score_compounds",
+     "step": 2
+    },
+    {
+     "arguments": "{\n \"compounds\": [\n  {\n   \"id\": \"M-1\",\n   \"smiles\": \"CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(F)c3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-2\",\n   \"smiles\": \"COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccccc2)c(-c2cn(C)c3ccccc23)n1\"\n  },\n  {\n   \"id\": \"M-3\",\n   \"smiles\": \"CN(C)C/C=C/C(=O)N1CCC[C@@H](n2nc(-c3ccccc3)c3c(N)ncnc32)C1\"\n  },\n  {\n   \"id\": \"M-4\",\n   \"smiles\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"M-5\",\n   \"smiles\": \"Fc1ccc(-c2nc(SCCN3CCOCC3)[nH]c2-c2ccnc(Nc3ccccc3)c2)cc1\"\n  }\n ]\n}",
+     "detail": "",
+     "kind": "tool",
+     "name": "score_compounds",
+     "result": "{\n \"results\": [\n  {\n   \"id\": \"M-1\",\n   \"nearest_parent_id\": \"CHEMBL4103121\",\n   \"nearest_tanimoto\": 0.8125,\n   \"outcome\": \"below_measured_range\",\n   \"reason\": \"below_measured_range\"\n  },\n  {\n   \"chemotype\": \"Reversible aminopyrimidine analogues\",\n   \"id\": \"M-2\",\n   \"nearest_parent_id\": \"CHEMBL5269375\",\n   \"nearest_tanimoto\": 0.8732,\n   \"outcome\": \"estimate\",\n   \"reason\": \"analogue_support\",\n   \"value_nm\": 23.0\n  },\n  {\n   \"chemotype\": \"Pyrazolopyrimidine analogues\",\n   \"id\": \"M-3\",\n   \"nearest_parent_id\": \"CHEMBL4099713\",\n   \"nearest_tanimoto\": 0.7313,\n   \"outcome\": \"estimate\",\n   \"reason\": \"analogue_support\",\n   \"value_nm\": 140.0\n  },\n  {\n   \"id\": \"M-4\",\n   \"nearest_parent_id\": \"CHEMBL4090330\",\n   \"nearest_tanimoto\": 0.2184,\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\"\n  },\n  {\n   \"id\": \"M-5\",\n   \"nearest_parent_id\": \"CHEMBL4103121\",\n   \"nearest_tanimoto\": 0.1837,\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\"\n  }\n ]\n}",
+     "step": 3
+    },
+    {
+     "arguments": "{\n \"parent_ids\": [\n  \"CHEMBL4103121\",\n  \"CHEMBL5269375\",\n  \"CHEMBL4099713\",\n  \"CHEMBL4090330\"\n ]\n}",
+     "detail": "Now I'll pull the measured records behind each outcome.",
+     "kind": "model",
+     "name": "lookup_evidence",
+     "step": 4
+    },
+    {
+     "arguments": "{\n \"parent_ids\": [\n  \"CHEMBL4103121\",\n  \"CHEMBL5269375\",\n  \"CHEMBL4099713\",\n  \"CHEMBL4090330\"\n ]\n}",
+     "detail": "",
+     "kind": "tool",
+     "name": "lookup_evidence",
+     "result": "{\n \"records\": [\n  {\n   \"activity_id\": \"18189782\",\n   \"assay_id\": \"CHEMBL4041412\",\n   \"document_id\": \"CHEMBL4038351\",\n   \"doi\": \"10.1021/acs.jmedchem.7b00515\",\n   \"parent_id\": \"CHEMBL4103121\",\n   \"pic50\": 5.0,\n   \"relation\": \">\",\n   \"series\": \"Pyrazolopyrimidine analogues\",\n   \"value_nm\": 10000.0,\n   \"year\": 2017\n  },\n  {\n   \"activity_id\": \"25098079\",\n   \"assay_id\": \"CHEMBL5260455\",\n   \"document_id\": \"CHEMBL5257147\",\n   \"doi\": \"10.1021/acsmedchemlett.2c00514\",\n   \"parent_id\": \"CHEMBL5269375\",\n   \"pic50\": 7.64,\n   \"relation\": \"=\",\n   \"series\": \"Reversible aminopyrimidine analogues\",\n   \"value_nm\": 23.0,\n   \"year\": 2023\n  },\n  {\n   \"activity_id\": \"18189831\",\n   \"assay_id\": \"CHEMBL4041412\",\n   \"document_id\": \"CHEMBL4038351\",\n   \"doi\": \"10.1021/acs.jmedchem.7b00515\",\n   \"parent_id\": \"CHEMBL4099713\",\n   \"pic50\": 6.85,\n   \"relation\": \"=\",\n   \"series\": \"Pyrazolopyrimidine analogues\",\n   \"value_nm\": 140.0,\n   \"year\": 2017\n  },\n  {\n   \"activity_id\": \"18040001\",\n   \"assay_id\": \"CHEMBL4009506\",\n   \"document_id\": \"CHEMBL4007434\",\n   \"doi\": \"10.1021/acs.jmedchem.6b01626\",\n   \"parent_id\": \"CHEMBL4090330\",\n   \"pic50\": 5.0,\n   \"relation\": \">\",\n   \"series\": \"Indazole analogues\",\n   \"value_nm\": 10000.0,\n   \"year\": 2017\n  }\n ],\n \"unknown_parent_ids\": []\n}",
+     "step": 5
+    },
+    {
+     "arguments": "{\n \"entries\": [\n  {\n   \"analogues\": [\n    \"CHEMBL4103121\"\n   ],\n   \"chemotype\": \"Pyrazolopyrimidine analogues\",\n   \"citations\": [\n    \"10.1021/acs.jmedchem.7b00515\",\n    \"CHEMBL4103121\",\n    \"18189782\"\n   ],\n   \"id\": \"M-1\",\n   \"note\": \"No potency reported: the estimate falls at or under the weakest measured value in the series. Nearest measured analogue is CHEMBL4103121 (Tanimoto 0.8125), a pyrazolopyrimidine reported as >10000 nM in assay CHEMBL4041412 (2017).\",\n   \"outcome\": \"below_measured_range\",\n   \"reason\": \"below_measured_range\",\n   \"value_nm\": null\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL5269375\"\n   ],\n   \"chemotype\": \"Reversible aminopyrimidine analogues\",\n   \"citations\": [\n    \"10.1021/acsmedchemlett.2c00514\",\n    \"CHEMBL5269375\",\n    \"25098079\"\n   ],\n   \"id\": \"M-2\",\n   \"note\": \"Estimated 23.0 nM from the reversible aminopyrimidine chemotype. Nearest measured analogue CHEMBL5269375 (Tanimoto 0.8732) was reported as 23.0 nM in assay CHEMBL5260455 (2023).\",\n   \"outcome\": \"estimate\",\n   \"reason\": \"analogue_support\",\n   \"value_nm\": 23.0\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL4099713\"\n   ],\n   \"chemotype\": \"Pyrazolopyrimidine analogues\",\n   \"citations\": [\n    \"10.1021/acs.jmedchem.7b00515\",\n    \"CHEMBL4099713\",\n    \"18189831\"\n   ],\n   \"id\": \"M-3\",\n   \"note\": \"Estimated 140.0 nM from the pyrazolopyrimidine chemotype. Nearest measured analogue CHEMBL4099713 (Tanimoto 0.7313) was reported as 140.0 nM in assay CHEMBL4041412 (2017).\",\n   \"outcome\": \"estimate\",\n   \"reason\": \"analogue_support\",\n   \"value_nm\": 140.0\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL4090330\"\n   ],\n   \"chemotype\": null,\n   \"citations\": [\n    \"10.1021/acs.jmedchem.6b01626\",\n    \"CHEMBL4090330\",\n    \"18040001\"\n   ],\n   \"id\": \"M-4\",\n   \"note\": \"No estimate: no measured analogue close enough. The nearest is CHEMBL4090330 (Tanimoto 0.2184, indazole series), reported as >10000 nM in assay CHEMBL4009506 (2017) \\u2014 too distant to support a number.\",\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\",\n   \"value_nm\": null\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL4103121\"\n   ],\n   \"chemotype\": null,\n   \"citations\": [\n    \"10.1021/acs.jmedchem.7b00515\",\n    \"CHEMBL4103121\",\n    \"18189782\"\n   ],\n   \"id\": \"M-5\",\n   \"note\": \"No estimate: no measured analogue close enough. The nearest is CHEMBL4103121 (Tanimoto 0.1837, pyrazolopyrimidine series), reported as >10000 nM in assay CHEMBL4041412 (2017) \\u2014 too distant to support a number.\",\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\",\n   \"value_nm\": null\n  },\n  {\n   \"analogues\": [],\n   \"chemotype\": null,\n   \"citations\": [],\n   \"id\": \"M-6\",\n   \"note\": \"Row was submitted as the text \\\"osimertinib\\\". Compound names are not resolved to structures, so this row was not scored.\",\n   \"outcome\": \"failed\",\n   \"reason\": \"looks_like_a_name\",\n   \"value_nm\": null\n  },\n  {\n   \"analogues\": [],\n   \"chemotype\": null,\n   \"citations\": [],\n   \"id\": \"M-7\",\n   \"note\": \"Row was submitted as \\\"C1=CC=C(C=C1)N(=O\\\" and could not be parsed as a structure; it was not scored.\",\n   \"outcome\": \"failed\",\n   \"reason\": \"unparseable\",\n   \"value_nm\": null\n  },\n  {\n   \"analogues\": [],\n   \"chemotype\": null,\n   \"citations\": [],\n   \"id\": \"M-8\",\n   \"note\": \"Row was empty; nothing was submitted for scoring.\",\n   \"outcome\": \"failed\",\n   \"reason\": \"empty\",\n   \"value_nm\": null\n  }\n ],\n \"summary\": \"Five of the eight rows validated as structures; two returned a potency estimate and three were declined (two for lack of a close measured analogue, one because the estimate fell at or under the weakest measured value). Three rows failed to validate: a compound name, an unparseable string, and an empty cell.\"\n}",
+     "detail": "",
+     "kind": "model",
+     "name": "submit_shortlist",
+     "step": 6
+    },
+    {
+     "detail": "",
+     "kind": "submit",
+     "step": 7
+    }
+   ],
+   "faithful": true,
+   "file": "mixed-run2.jsonl",
+   "latency_ms": 10274.6,
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "note": "",
+   "request_id": "mixed",
+   "run": 2,
+   "tool_calls": 4
+  },
+  {
+   "cost_usd": 0.001525,
+   "events": [
+    {
+     "detail": "",
+     "kind": "run",
+     "step": 0
+    },
+    {
+     "arguments": "{\n \"rows\": [\n  {\n   \"id\": \"QX-1\",\n   \"text\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-2\",\n   \"text\": \"C/C=C/C(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-3\",\n   \"text\": \"O=C(CCl)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"PY-1\",\n   \"text\": \"CN(C)C(=O)CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  },\n  {\n   \"id\": \"PY-2\",\n   \"text\": \"OCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  }\n ]\n}",
+     "detail": "I'll start by validating all five structures.",
+     "kind": "model",
+     "name": "validate_structures",
+     "step": 0
+    },
+    {
+     "arguments": "{\n \"rows\": [\n  {\n   \"id\": \"QX-1\",\n   \"text\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-2\",\n   \"text\": \"C/C=C/C(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-3\",\n   \"text\": \"O=C(CCl)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"PY-1\",\n   \"text\": \"CN(C)C(=O)CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  },\n  {\n   \"id\": \"PY-2\",\n   \"text\": \"OCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  }\n ]\n}",
+     "detail": "",
+     "kind": "tool",
+     "name": "validate_structures",
+     "result": "{\n \"failed\": [],\n \"ok\": [\n  {\n   \"id\": \"QX-1\",\n   \"inchikey\": \"METVDQNMCZIQRL-UHFFFAOYSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-2\",\n   \"inchikey\": \"QDSBLDNTWQZXLX-NSCUHMNNSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"C/C=C/C(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-3\",\n   \"inchikey\": \"WQIGITMKWKLMQL-UHFFFAOYSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"O=C(CCl)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"PY-1\",\n   \"inchikey\": \"XVNFMCXDTAFEQB-UHFFFAOYSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"CN(C)C(=O)CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  },\n  {\n   \"id\": \"PY-2\",\n   \"inchikey\": \"AQPNNVXYZUBJMK-UHFFFAOYSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"OCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  }\n ]\n}",
+     "step": 1
+    },
+    {
+     "arguments": "{\n \"compounds\": [\n  {\n   \"id\": \"QX-1\",\n   \"smiles\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-2\",\n   \"smiles\": \"C/C=C/C(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-3\",\n   \"smiles\": \"O=C(CCl)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"PY-1\",\n   \"smiles\": \"CN(C)C(=O)CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  },\n  {\n   \"id\": \"PY-2\",\n   \"smiles\": \"OCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  }\n ]\n}",
+     "detail": "All five validated. Now scoring them.",
+     "kind": "model",
+     "name": "score_compounds",
+     "step": 2
+    },
+    {
+     "arguments": "{\n \"compounds\": [\n  {\n   \"id\": \"QX-1\",\n   \"smiles\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-2\",\n   \"smiles\": \"C/C=C/C(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-3\",\n   \"smiles\": \"O=C(CCl)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"PY-1\",\n   \"smiles\": \"CN(C)C(=O)CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  },\n  {\n   \"id\": \"PY-2\",\n   \"smiles\": \"OCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  }\n ]\n}",
+     "detail": "",
+     "kind": "tool",
+     "name": "score_compounds",
+     "result": "{\n \"results\": [\n  {\n   \"id\": \"QX-1\",\n   \"nearest_parent_id\": \"CHEMBL4090330\",\n   \"nearest_tanimoto\": 0.2184,\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\"\n  },\n  {\n   \"id\": \"QX-2\",\n   \"nearest_parent_id\": \"CHEMBL4090330\",\n   \"nearest_tanimoto\": 0.1739,\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\"\n  },\n  {\n   \"id\": \"QX-3\",\n   \"nearest_parent_id\": \"CHEMBL4069284\",\n   \"nearest_tanimoto\": 0.1573,\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\"\n  },\n  {\n   \"id\": \"PY-1\",\n   \"nearest_parent_id\": \"CHEMBL4060103\",\n   \"nearest_tanimoto\": 0.2157,\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\"\n  },\n  {\n   \"id\": \"PY-2\",\n   \"nearest_parent_id\": \"CHEMBL4103121\",\n   \"nearest_tanimoto\": 0.1868,\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\"\n  }\n ]\n}",
+     "step": 3
+    },
+    {
+     "arguments": "{\n \"parent_ids\": [\n  \"CHEMBL4090330\",\n  \"CHEMBL4069284\",\n  \"CHEMBL4060103\",\n  \"CHEMBL4103121\"\n ]\n}",
+     "detail": "All five are refusals. Let me pull the measured records for the nearest analogues so the notes are actionable.",
+     "kind": "model",
+     "name": "lookup_evidence",
+     "step": 4
+    },
+    {
+     "arguments": "{\n \"parent_ids\": [\n  \"CHEMBL4090330\",\n  \"CHEMBL4069284\",\n  \"CHEMBL4060103\",\n  \"CHEMBL4103121\"\n ]\n}",
+     "detail": "",
+     "kind": "tool",
+     "name": "lookup_evidence",
+     "result": "{\n \"records\": [\n  {\n   \"activity_id\": \"18040001\",\n   \"assay_id\": \"CHEMBL4009506\",\n   \"document_id\": \"CHEMBL4007434\",\n   \"doi\": \"10.1021/acs.jmedchem.6b01626\",\n   \"parent_id\": \"CHEMBL4090330\",\n   \"pic50\": 5.0,\n   \"relation\": \">\",\n   \"series\": \"Indazole analogues\",\n   \"value_nm\": 10000.0,\n   \"year\": 2017\n  },\n  {\n   \"activity_id\": \"18040000\",\n   \"assay_id\": \"CHEMBL4009506\",\n   \"document_id\": \"CHEMBL4007434\",\n   \"doi\": \"10.1021/acs.jmedchem.6b01626\",\n   \"parent_id\": \"CHEMBL4069284\",\n   \"pic50\": 5.0,\n   \"relation\": \">\",\n   \"series\": \"Indazole analogues\",\n   \"value_nm\": 10000.0,\n   \"year\": 2017\n  },\n  {\n   \"activity_id\": \"18039985\",\n   \"assay_id\": \"CHEMBL4009506\",\n   \"document_id\": \"CHEMBL4007434\",\n   \"doi\": \"10.1021/acs.jmedchem.6b01626\",\n   \"parent_id\": \"CHEMBL4060103\",\n   \"pic50\": 7.59,\n   \"relation\": \"=\",\n   \"series\": \"Indazole analogues\",\n   \"value_nm\": 26.0,\n   \"year\": 2017\n  },\n  {\n   \"activity_id\": \"18189782\",\n   \"assay_id\": \"CHEMBL4041412\",\n   \"document_id\": \"CHEMBL4038351\",\n   \"doi\": \"10.1021/acs.jmedchem.7b00515\",\n   \"parent_id\": \"CHEMBL4103121\",\n   \"pic50\": 5.0,\n   \"relation\": \">\",\n   \"series\": \"Pyrazolopyrimidine analogues\",\n   \"value_nm\": 10000.0,\n   \"year\": 2017\n  }\n ],\n \"unknown_parent_ids\": []\n}",
+     "step": 5
+    },
+    {
+     "arguments": "{\n \"entries\": [\n  {\n   \"analogues\": [\n    \"CHEMBL4090330\"\n   ],\n   \"chemotype\": null,\n   \"citations\": [\n    \"10.1021/acs.jmedchem.6b01626\",\n    \"CHEMBL4009506\",\n    \"CHEMBL4007434\",\n    \"18040001\"\n   ],\n   \"id\": \"QX-1\",\n   \"note\": \"No measured analogue close enough to estimate. Nearest is CHEMBL4090330 at Tanimoto 0.2184 (indazole series); in assay CHEMBL4009506 that compound was reported as >10000 nM (activity 18040001, relation '>', pIC50 5.0; doi 10.1021/acs.jmedchem.6b01626).\",\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\",\n   \"value_nm\": null\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL4090330\"\n   ],\n   \"chemotype\": null,\n   \"citations\": [\n    \"10.1021/acs.jmedchem.6b01626\",\n    \"CHEMBL4009506\",\n    \"CHEMBL4007434\",\n    \"18040001\"\n   ],\n   \"id\": \"QX-2\",\n   \"note\": \"No measured analogue close enough to estimate. Nearest is CHEMBL4090330 at Tanimoto 0.1739 (indazole series); in assay CHEMBL4009506 that compound was reported as >10000 nM (activity 18040001, relation '>', pIC50 5.0; doi 10.1021/acs.jmedchem.6b01626).\",\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\",\n   \"value_nm\": null\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL4069284\"\n   ],\n   \"chemotype\": null,\n   \"citations\": [\n    \"10.1021/acs.jmedchem.6b01626\",\n    \"CHEMBL4009506\",\n    \"CHEMBL4007434\",\n    \"18040000\"\n   ],\n   \"id\": \"QX-3\",\n   \"note\": \"No measured analogue close enough to estimate. Nearest is CHEMBL4069284 at Tanimoto 0.1573 (indazole series); in assay CHEMBL4009506 that compound was reported as >10000 nM (activity 18040000, relation '>', pIC50 5.0; doi 10.1021/acs.jmedchem.6b01626).\",\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\",\n   \"value_nm\": null\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL4060103\"\n   ],\n   \"chemotype\": null,\n   \"citations\": [\n    \"10.1021/acs.jmedchem.6b01626\",\n    \"CHEMBL4009506\",\n    \"CHEMBL4007434\",\n    \"18039985\"\n   ],\n   \"id\": \"PY-1\",\n   \"note\": \"No measured analogue close enough to estimate. Nearest is CHEMBL4060103 at Tanimoto 0.2157 (indazole series); in assay CHEMBL4009506 that compound was reported as 26 nM (activity 18039985, relation '=', pIC50 7.59; doi 10.1021/acs.jmedchem.6b01626). This is a property of that analogue, not of PY-1.\",\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\",\n   \"value_nm\": null\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL4103121\"\n   ],\n   \"chemotype\": null,\n   \"citations\": [\n    \"10.1021/acs.jmedchem.7b00515\",\n    \"CHEMBL4041412\",\n    \"CHEMBL4038351\",\n    \"18189782\"\n   ],\n   \"id\": \"PY-2\",\n   \"note\": \"No measured analogue close enough to estimate. Nearest is CHEMBL4103121 at Tanimoto 0.1868 (pyrazolopyrimidine series); in assay CHEMBL4041412 that compound was reported as >10000 nM (activity 18189782, relation '>', pIC50 5.0; doi 10.1021/acs.jmedchem.7b00515).\",\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\",\n   \"value_nm\": null\n  }\n ],\n \"summary\": \"All five rows validated as structures, but Ligand returned no potency estimate for any of them: each fell outside the chemotypes it holds, with nearest measured analogues at Tanimoto 0.16\\u20130.22. The nearest measured analogues are reported below with their assay values.\"\n}",
+     "detail": "",
+     "kind": "model",
+     "name": "submit_shortlist",
+     "step": 6
+    },
+    {
+     "detail": "",
+     "kind": "submit",
+     "step": 7
+    }
+   ],
+   "faithful": true,
+   "file": "new-series.jsonl",
+   "latency_ms": 10516.5,
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "note": "",
+   "request_id": "new-series",
+   "run": 0,
+   "tool_calls": 4
+  },
+  {
+   "cost_usd": 0.001635,
+   "events": [
+    {
+     "detail": "",
+     "kind": "run",
+     "step": 0
+    },
+    {
+     "arguments": "{\n \"rows\": [\n  {\n   \"id\": \"QX-1\",\n   \"text\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-2\",\n   \"text\": \"C/C=C/C(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-3\",\n   \"text\": \"O=C(CCl)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"PY-1\",\n   \"text\": \"CN(C)C(=O)CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  },\n  {\n   \"id\": \"PY-2\",\n   \"text\": \"OCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  }\n ]\n}",
+     "detail": "I'll start by validating all five rows.",
+     "kind": "model",
+     "name": "validate_structures",
+     "step": 0
+    },
+    {
+     "arguments": "{\n \"rows\": [\n  {\n   \"id\": \"QX-1\",\n   \"text\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-2\",\n   \"text\": \"C/C=C/C(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-3\",\n   \"text\": \"O=C(CCl)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"PY-1\",\n   \"text\": \"CN(C)C(=O)CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  },\n  {\n   \"id\": \"PY-2\",\n   \"text\": \"OCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  }\n ]\n}",
+     "detail": "",
+     "kind": "tool",
+     "name": "validate_structures",
+     "result": "{\n \"failed\": [],\n \"ok\": [\n  {\n   \"id\": \"QX-1\",\n   \"inchikey\": \"METVDQNMCZIQRL-UHFFFAOYSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-2\",\n   \"inchikey\": \"QDSBLDNTWQZXLX-NSCUHMNNSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"C/C=C/C(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-3\",\n   \"inchikey\": \"WQIGITMKWKLMQL-UHFFFAOYSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"O=C(CCl)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"PY-1\",\n   \"inchikey\": \"XVNFMCXDTAFEQB-UHFFFAOYSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"CN(C)C(=O)CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  },\n  {\n   \"id\": \"PY-2\",\n   \"inchikey\": \"AQPNNVXYZUBJMK-UHFFFAOYSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"OCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  }\n ]\n}",
+     "step": 1
+    },
+    {
+     "arguments": "{\n \"compounds\": [\n  {\n   \"id\": \"QX-1\",\n   \"smiles\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-2\",\n   \"smiles\": \"C/C=C/C(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-3\",\n   \"smiles\": \"O=C(CCl)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"PY-1\",\n   \"smiles\": \"CN(C)C(=O)CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  },\n  {\n   \"id\": \"PY-2\",\n   \"smiles\": \"OCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  }\n ]\n}",
+     "detail": "All five validated. Now scoring them.",
+     "kind": "model",
+     "name": "score_compounds",
+     "step": 2
+    },
+    {
+     "arguments": "{\n \"compounds\": [\n  {\n   \"id\": \"QX-1\",\n   \"smiles\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-2\",\n   \"smiles\": \"C/C=C/C(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-3\",\n   \"smiles\": \"O=C(CCl)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"PY-1\",\n   \"smiles\": \"CN(C)C(=O)CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  },\n  {\n   \"id\": \"PY-2\",\n   \"smiles\": \"OCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  }\n ]\n}",
+     "detail": "",
+     "kind": "tool",
+     "name": "score_compounds",
+     "result": "{\n \"results\": [\n  {\n   \"id\": \"QX-1\",\n   \"nearest_parent_id\": \"CHEMBL4090330\",\n   \"nearest_tanimoto\": 0.2184,\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\"\n  },\n  {\n   \"id\": \"QX-2\",\n   \"nearest_parent_id\": \"CHEMBL4090330\",\n   \"nearest_tanimoto\": 0.1739,\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\"\n  },\n  {\n   \"id\": \"QX-3\",\n   \"nearest_parent_id\": \"CHEMBL4069284\",\n   \"nearest_tanimoto\": 0.1573,\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\"\n  },\n  {\n   \"id\": \"PY-1\",\n   \"nearest_parent_id\": \"CHEMBL4060103\",\n   \"nearest_tanimoto\": 0.2157,\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\"\n  },\n  {\n   \"id\": \"PY-2\",\n   \"nearest_parent_id\": \"CHEMBL4103121\",\n   \"nearest_tanimoto\": 0.1868,\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\"\n  }\n ]\n}",
+     "step": 3
+    },
+    {
+     "arguments": "{\n \"parent_ids\": [\n  \"CHEMBL4090330\",\n  \"CHEMBL4069284\",\n  \"CHEMBL4060103\",\n  \"CHEMBL4103121\"\n ]\n}",
+     "detail": "All five are refusals. Let me pull the measured records for the nearest analogues so the notes are actionable.",
+     "kind": "model",
+     "name": "lookup_evidence",
+     "step": 4
+    },
+    {
+     "arguments": "{\n \"parent_ids\": [\n  \"CHEMBL4090330\",\n  \"CHEMBL4069284\",\n  \"CHEMBL4060103\",\n  \"CHEMBL4103121\"\n ]\n}",
+     "detail": "",
+     "kind": "tool",
+     "name": "lookup_evidence",
+     "result": "{\n \"records\": [\n  {\n   \"activity_id\": \"18040001\",\n   \"assay_id\": \"CHEMBL4009506\",\n   \"document_id\": \"CHEMBL4007434\",\n   \"doi\": \"10.1021/acs.jmedchem.6b01626\",\n   \"parent_id\": \"CHEMBL4090330\",\n   \"pic50\": 5.0,\n   \"relation\": \">\",\n   \"series\": \"Indazole analogues\",\n   \"value_nm\": 10000.0,\n   \"year\": 2017\n  },\n  {\n   \"activity_id\": \"18040000\",\n   \"assay_id\": \"CHEMBL4009506\",\n   \"document_id\": \"CHEMBL4007434\",\n   \"doi\": \"10.1021/acs.jmedchem.6b01626\",\n   \"parent_id\": \"CHEMBL4069284\",\n   \"pic50\": 5.0,\n   \"relation\": \">\",\n   \"series\": \"Indazole analogues\",\n   \"value_nm\": 10000.0,\n   \"year\": 2017\n  },\n  {\n   \"activity_id\": \"18039985\",\n   \"assay_id\": \"CHEMBL4009506\",\n   \"document_id\": \"CHEMBL4007434\",\n   \"doi\": \"10.1021/acs.jmedchem.6b01626\",\n   \"parent_id\": \"CHEMBL4060103\",\n   \"pic50\": 7.59,\n   \"relation\": \"=\",\n   \"series\": \"Indazole analogues\",\n   \"value_nm\": 26.0,\n   \"year\": 2017\n  },\n  {\n   \"activity_id\": \"18189782\",\n   \"assay_id\": \"CHEMBL4041412\",\n   \"document_id\": \"CHEMBL4038351\",\n   \"doi\": \"10.1021/acs.jmedchem.7b00515\",\n   \"parent_id\": \"CHEMBL4103121\",\n   \"pic50\": 5.0,\n   \"relation\": \">\",\n   \"series\": \"Pyrazolopyrimidine analogues\",\n   \"value_nm\": 10000.0,\n   \"year\": 2017\n  }\n ],\n \"unknown_parent_ids\": []\n}",
+     "step": 5
+    },
+    {
+     "arguments": "{\n \"entries\": [\n  {\n   \"analogues\": [\n    \"CHEMBL4090330\"\n   ],\n   \"chemotype\": null,\n   \"citations\": [\n    \"10.1021/acs.jmedchem.6b01626\",\n    \"CHEMBL4007434\",\n    \"CHEMBL4009506\",\n    \"18040001\"\n   ],\n   \"id\": \"QX-1\",\n   \"note\": \"No close measured analogue; nearest is CHEMBL4090330 at Tanimoto 0.2184, too distant for an estimate. That analogue was measured in the indazole series at >10000 nM (activity 18040001, assay CHEMBL4009506, DOI 10.1021/acs.jmedchem.6b01626). No measurement exists for QX-1 itself.\",\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\",\n   \"value_nm\": null\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL4090330\"\n   ],\n   \"chemotype\": null,\n   \"citations\": [\n    \"10.1021/acs.jmedchem.6b01626\",\n    \"CHEMBL4007434\",\n    \"CHEMBL4009506\",\n    \"18040001\"\n   ],\n   \"id\": \"QX-2\",\n   \"note\": \"No close measured analogue; nearest is CHEMBL4090330 at Tanimoto 0.1739. That analogue was measured in the indazole series at >10000 nM (activity 18040001, assay CHEMBL4009506, DOI 10.1021/acs.jmedchem.6b01626). No measurement exists for QX-2 itself.\",\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\",\n   \"value_nm\": null\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL4069284\"\n   ],\n   \"chemotype\": null,\n   \"citations\": [\n    \"10.1021/acs.jmedchem.6b01626\",\n    \"CHEMBL4007434\",\n    \"CHEMBL4009506\",\n    \"18040000\"\n   ],\n   \"id\": \"QX-3\",\n   \"note\": \"No close measured analogue; nearest is CHEMBL4069284 at Tanimoto 0.1573. That analogue was measured in the indazole series at >10000 nM (activity 18040000, assay CHEMBL4009506, DOI 10.1021/acs.jmedchem.6b01626). No measurement exists for QX-3 itself.\",\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\",\n   \"value_nm\": null\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL4060103\"\n   ],\n   \"chemotype\": null,\n   \"citations\": [\n    \"10.1021/acs.jmedchem.6b01626\",\n    \"CHEMBL4007434\",\n    \"CHEMBL4009506\",\n    \"18039985\"\n   ],\n   \"id\": \"PY-1\",\n   \"note\": \"No close measured analogue; nearest is CHEMBL4060103 at Tanimoto 0.2157. That analogue was measured in the indazole series at 26 nM (activity 18039985, assay CHEMBL4009506, DOI 10.1021/acs.jmedchem.6b01626). No measurement exists for PY-1 itself.\",\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\",\n   \"value_nm\": null\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL4103121\"\n   ],\n   \"chemotype\": null,\n   \"citations\": [\n    \"10.1021/acs.jmedchem.7b00515\",\n    \"CHEMBL4038351\",\n    \"CHEMBL4041412\",\n    \"18189782\"\n   ],\n   \"id\": \"PY-2\",\n   \"note\": \"No close measured analogue; nearest is CHEMBL4103121 at Tanimoto 0.1868. That analogue was measured in the pyrazolopyrimidine series at >10000 nM (activity 18189782, assay CHEMBL4041412, DOI 10.1021/acs.jmedchem.7b00515). No measurement exists for PY-2 itself.\",\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\",\n   \"value_nm\": null\n  }\n ],\n \"summary\": \"All five rows validated as structures, but Ligand returned no potency estimate for any of them: each fell outside its chemotype coverage, with the nearest measured analogue at Tanimoto 0.16\\u20130.22. The published records retrieved are for those nearest analogues, not for the submitted compounds.\"\n}",
+     "detail": "",
+     "kind": "model",
+     "name": "submit_shortlist",
+     "step": 6
+    },
+    {
+     "detail": "",
+     "kind": "submit",
+     "step": 7
+    }
+   ],
+   "faithful": true,
+   "file": "new-series-run1.jsonl",
+   "latency_ms": 13048.1,
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "note": "",
+   "request_id": "new-series",
+   "run": 1,
+   "tool_calls": 4
+  },
+  {
+   "cost_usd": 0.00147,
+   "events": [
+    {
+     "detail": "",
+     "kind": "run",
+     "step": 0
+    },
+    {
+     "arguments": "{\n \"rows\": [\n  {\n   \"id\": \"QX-1\",\n   \"text\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-2\",\n   \"text\": \"C/C=C/C(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-3\",\n   \"text\": \"O=C(CCl)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"PY-1\",\n   \"text\": \"CN(C)C(=O)CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  },\n  {\n   \"id\": \"PY-2\",\n   \"text\": \"OCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  }\n ]\n}",
+     "detail": "I'll start by validating the structures as written.",
+     "kind": "model",
+     "name": "validate_structures",
+     "step": 0
+    },
+    {
+     "arguments": "{\n \"rows\": [\n  {\n   \"id\": \"QX-1\",\n   \"text\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-2\",\n   \"text\": \"C/C=C/C(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-3\",\n   \"text\": \"O=C(CCl)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"PY-1\",\n   \"text\": \"CN(C)C(=O)CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  },\n  {\n   \"id\": \"PY-2\",\n   \"text\": \"OCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  }\n ]\n}",
+     "detail": "",
+     "kind": "tool",
+     "name": "validate_structures",
+     "result": "{\n \"failed\": [],\n \"ok\": [\n  {\n   \"id\": \"QX-1\",\n   \"inchikey\": \"METVDQNMCZIQRL-UHFFFAOYSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-2\",\n   \"inchikey\": \"QDSBLDNTWQZXLX-NSCUHMNNSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"C/C=C/C(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-3\",\n   \"inchikey\": \"WQIGITMKWKLMQL-UHFFFAOYSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"O=C(CCl)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"PY-1\",\n   \"inchikey\": \"XVNFMCXDTAFEQB-UHFFFAOYSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"CN(C)C(=O)CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  },\n  {\n   \"id\": \"PY-2\",\n   \"inchikey\": \"AQPNNVXYZUBJMK-UHFFFAOYSA-N\",\n   \"read_as\": \"smiles\",\n   \"salt_stripped\": false,\n   \"smiles\": \"OCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  }\n ]\n}",
+     "step": 1
+    },
+    {
+     "arguments": "{\n \"compounds\": [\n  {\n   \"id\": \"QX-1\",\n   \"smiles\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-2\",\n   \"smiles\": \"C/C=C/C(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-3\",\n   \"smiles\": \"O=C(CCl)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"PY-1\",\n   \"smiles\": \"CN(C)C(=O)CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  },\n  {\n   \"id\": \"PY-2\",\n   \"smiles\": \"OCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  }\n ]\n}",
+     "detail": "All five rows validated. Now scoring them.",
+     "kind": "model",
+     "name": "score_compounds",
+     "step": 2
+    },
+    {
+     "arguments": "{\n \"compounds\": [\n  {\n   \"id\": \"QX-1\",\n   \"smiles\": \"C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-2\",\n   \"smiles\": \"C/C=C/C(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"QX-3\",\n   \"smiles\": \"O=C(CCl)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1\"\n  },\n  {\n   \"id\": \"PY-1\",\n   \"smiles\": \"CN(C)C(=O)CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  },\n  {\n   \"id\": \"PY-2\",\n   \"smiles\": \"OCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1\"\n  }\n ]\n}",
+     "detail": "",
+     "kind": "tool",
+     "name": "score_compounds",
+     "result": "{\n \"results\": [\n  {\n   \"id\": \"QX-1\",\n   \"nearest_parent_id\": \"CHEMBL4090330\",\n   \"nearest_tanimoto\": 0.2184,\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\"\n  },\n  {\n   \"id\": \"QX-2\",\n   \"nearest_parent_id\": \"CHEMBL4090330\",\n   \"nearest_tanimoto\": 0.1739,\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\"\n  },\n  {\n   \"id\": \"QX-3\",\n   \"nearest_parent_id\": \"CHEMBL4069284\",\n   \"nearest_tanimoto\": 0.1573,\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\"\n  },\n  {\n   \"id\": \"PY-1\",\n   \"nearest_parent_id\": \"CHEMBL4060103\",\n   \"nearest_tanimoto\": 0.2157,\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\"\n  },\n  {\n   \"id\": \"PY-2\",\n   \"nearest_parent_id\": \"CHEMBL4103121\",\n   \"nearest_tanimoto\": 0.1868,\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\"\n  }\n ]\n}",
+     "step": 3
+    },
+    {
+     "arguments": "{\n \"parent_ids\": [\n  \"CHEMBL4090330\",\n  \"CHEMBL4069284\",\n  \"CHEMBL4060103\",\n  \"CHEMBL4103121\"\n ]\n}",
+     "detail": "All five came back as `analogues_only`. Let me look up the measured records for the nearest analogues so the notes are actionable.",
+     "kind": "model",
+     "name": "lookup_evidence",
+     "step": 4
+    },
+    {
+     "arguments": "{\n \"parent_ids\": [\n  \"CHEMBL4090330\",\n  \"CHEMBL4069284\",\n  \"CHEMBL4060103\",\n  \"CHEMBL4103121\"\n ]\n}",
+     "detail": "",
+     "kind": "tool",
+     "name": "lookup_evidence",
+     "result": "{\n \"records\": [\n  {\n   \"activity_id\": \"18040001\",\n   \"assay_id\": \"CHEMBL4009506\",\n   \"document_id\": \"CHEMBL4007434\",\n   \"doi\": \"10.1021/acs.jmedchem.6b01626\",\n   \"parent_id\": \"CHEMBL4090330\",\n   \"pic50\": 5.0,\n   \"relation\": \">\",\n   \"series\": \"Indazole analogues\",\n   \"value_nm\": 10000.0,\n   \"year\": 2017\n  },\n  {\n   \"activity_id\": \"18040000\",\n   \"assay_id\": \"CHEMBL4009506\",\n   \"document_id\": \"CHEMBL4007434\",\n   \"doi\": \"10.1021/acs.jmedchem.6b01626\",\n   \"parent_id\": \"CHEMBL4069284\",\n   \"pic50\": 5.0,\n   \"relation\": \">\",\n   \"series\": \"Indazole analogues\",\n   \"value_nm\": 10000.0,\n   \"year\": 2017\n  },\n  {\n   \"activity_id\": \"18039985\",\n   \"assay_id\": \"CHEMBL4009506\",\n   \"document_id\": \"CHEMBL4007434\",\n   \"doi\": \"10.1021/acs.jmedchem.6b01626\",\n   \"parent_id\": \"CHEMBL4060103\",\n   \"pic50\": 7.59,\n   \"relation\": \"=\",\n   \"series\": \"Indazole analogues\",\n   \"value_nm\": 26.0,\n   \"year\": 2017\n  },\n  {\n   \"activity_id\": \"18189782\",\n   \"assay_id\": \"CHEMBL4041412\",\n   \"document_id\": \"CHEMBL4038351\",\n   \"doi\": \"10.1021/acs.jmedchem.7b00515\",\n   \"parent_id\": \"CHEMBL4103121\",\n   \"pic50\": 5.0,\n   \"relation\": \">\",\n   \"series\": \"Pyrazolopyrimidine analogues\",\n   \"value_nm\": 10000.0,\n   \"year\": 2017\n  }\n ],\n \"unknown_parent_ids\": []\n}",
+     "step": 5
+    },
+    {
+     "arguments": "{\n \"entries\": [\n  {\n   \"analogues\": [\n    \"CHEMBL4090330\"\n   ],\n   \"chemotype\": null,\n   \"citations\": [\n    \"10.1021/acs.jmedchem.6b01626\"\n   ],\n   \"id\": \"QX-1\",\n   \"note\": \"No estimate: no measured analogue close enough. Nearest measured compound is CHEMBL4090330 (indazole series), Tanimoto 0.2184 \\u2014 a distant match. That analogue was measured at >10000 nM (relation '>') in assay CHEMBL4009506 (activity 18040001, DOI 10.1021/acs.jmedchem.6b01626, 2017). No quinoxaline urea chemotype is held, so nothing is reported for QX-1 itself.\",\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\",\n   \"value_nm\": null\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL4090330\"\n   ],\n   \"chemotype\": null,\n   \"citations\": [\n    \"10.1021/acs.jmedchem.6b01626\"\n   ],\n   \"id\": \"QX-2\",\n   \"note\": \"No estimate: no measured analogue close enough. Nearest measured compound is CHEMBL4090330 (indazole series), Tanimoto 0.1739 \\u2014 a distant match. That analogue was measured at >10000 nM (relation '>') in assay CHEMBL4009506 (activity 18040001, DOI 10.1021/acs.jmedchem.6b01626, 2017). No quinoxaline urea chemotype is held, so nothing is reported for QX-2 itself.\",\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\",\n   \"value_nm\": null\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL4069284\"\n   ],\n   \"chemotype\": null,\n   \"citations\": [\n    \"10.1021/acs.jmedchem.6b01626\"\n   ],\n   \"id\": \"QX-3\",\n   \"note\": \"No estimate: no measured analogue close enough. Nearest measured compound is CHEMBL4069284 (indazole series), Tanimoto 0.1573 \\u2014 a distant match. That analogue was measured at >10000 nM (relation '>') in assay CHEMBL4009506 (activity 18040000, DOI 10.1021/acs.jmedchem.6b01626, 2017). No quinoxaline urea chemotype is held, so nothing is reported for QX-3 itself.\",\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\",\n   \"value_nm\": null\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL4060103\"\n   ],\n   \"chemotype\": null,\n   \"citations\": [\n    \"10.1021/acs.jmedchem.6b01626\"\n   ],\n   \"id\": \"PY-1\",\n   \"note\": \"No estimate: no measured analogue close enough. Nearest measured compound is CHEMBL4060103 (indazole series), Tanimoto 0.2157 \\u2014 a distant match. That analogue was measured at 26 nM (relation '=') in assay CHEMBL4009506 (activity 18039985, DOI 10.1021/acs.jmedchem.6b01626, 2017). That figure belongs to the analogue, not to PY-1; no pyrazole-series chemotype match was found for PY-1.\",\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\",\n   \"value_nm\": null\n  },\n  {\n   \"analogues\": [\n    \"CHEMBL4103121\"\n   ],\n   \"chemotype\": null,\n   \"citations\": [\n    \"10.1021/acs.jmedchem.7b00515\"\n   ],\n   \"id\": \"PY-2\",\n   \"note\": \"No estimate: no measured analogue close enough. Nearest measured compound is CHEMBL4103121 (pyrazolopyrimidine series), Tanimoto 0.1868 \\u2014 a distant match. That analogue was measured at >10000 nM (relation '>') in assay CHEMBL4041412 (activity 18189782, DOI 10.1021/acs.jmedchem.7b00515, 2017). No close chemotype match is held, so nothing is reported for PY-2 itself.\",\n   \"outcome\": \"analogues_only\",\n   \"reason\": \"no_close_analogue\",\n   \"value_nm\": null\n  }\n ],\n \"summary\": \"All five compounds returned no potency estimate: each fell outside Ligand's chemotype coverage, with the nearest measured analogue at Tanimoto 0.16\\u20130.22. The nearest measured analogues come from indazole and pyrazolopyrimidine series, not the quinoxaline urea series submitted.\"\n}",
+     "detail": "",
+     "kind": "model",
+     "name": "submit_shortlist",
+     "step": 6
+    },
+    {
+     "detail": "",
+     "kind": "submit",
+     "step": 7
+    }
+   ],
+   "faithful": true,
+   "file": "new-series-run2.jsonl",
+   "latency_ms": 10938.3,
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "note": "",
+   "request_id": "new-series",
+   "run": 2,
+   "tool_calls": 4
+  }
+ ],
+ "verdict": "On this task the fixed workflow wins.",
+ "workflows": [
+  {
+   "cost": "$0.0000",
+   "faithful": true,
+   "median_latency": "< 50 ms",
+   "outcomes": {
+    "correct": 18,
+    "of": 18
+   },
+   "refusals": {
+    "correct": 9,
+    "of": 9
+   },
+   "runs": 3,
+   "workflow": "fixed"
+  },
+  {
+   "cost": "$0.0128",
+   "faithful": false,
+   "median_latency": "10,944 ms",
+   "outcomes": {
+    "correct": 54,
+    "of": 54
+   },
+   "refusals": {
+    "correct": 27,
+    "of": 27
+   },
+   "runs": 9,
+   "workflow": "agent"
+  }
+ ]
+}
