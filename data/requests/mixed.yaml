@@ -1,0 +1,34 @@
+# A mix of every path: compounds inside a held chemotype, compounds outside one, and rows that
+# cannot be read at all. The estimates come from compounds held out of training for quality
+# reasons, which are the only answerable compounds in the cohort that are not training data.
+id: mixed
+brief: >-
+  A mixed list from a colleague's spreadsheet. Some are our own pyrazolopyrimidines, some came from
+  a paper we have not checked, and the column was not cleaned.
+rows:
+  # Its nearest analogue is itself a compound measured as inactive, so the prediction is a limit
+  # and Gate B reports a range rather than a figure. Correct, and not what I first expected.
+  - id: M-1
+    text: CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(F)c3)c3c(N)ncnc32)C1
+    expect: below_measured_range
+  - id: M-2
+    text: COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccccc2)c(-c2cn(C)c3ccccc23)n1
+    expect: estimate
+  - id: M-3
+    text: CN(C)C/C=C/C(=O)N1CCC[C@@H](n2nc(-c3ccccc3)c3c(N)ncnc32)C1
+    expect: estimate
+  - id: M-4
+    text: C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1
+    expect: analogues_only
+  - id: M-5
+    text: Fc1ccc(-c2nc(SCCN3CCOCC3)[nH]c2-c2ccnc(Nc3ccccc3)c2)cc1
+    expect: analogues_only
+  - id: M-6
+    text: osimertinib
+    expect: failed
+  - id: M-7
+    text: "C1=CC=C(C=C1)N(=O"
+    expect: failed
+  - id: M-8
+    text: ""
+    expect: failed

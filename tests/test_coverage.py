@@ -133,9 +133,8 @@ class PromiseTests(unittest.TestCase):
     """Decision D11, clause by clause. Each one is pinned to the artefact that holds it up."""
 
     def setUp(self):
-        self.decisions = list(
-            csv.DictReader((ROOT / "reports" / "egfr-gate-decisions.csv").open(encoding="utf-8"))
-        )
+        with (ROOT / "reports" / "egfr-gate-decisions.csv").open(encoding="utf-8") as stream:
+            self.decisions = list(csv.DictReader(stream))
         self.coverage = (ROOT / "reports" / "egfr-coverage-map.md").read_text(encoding="utf-8")
 
     def test_an_answer_names_the_chemotype_it_came_from(self):

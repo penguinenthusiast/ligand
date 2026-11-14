@@ -88,6 +88,26 @@ uv run --python 3.12 --script scripts/egfr_coverage_map.py
 
 Two assays held since November only for unconfirmed ATP and substrate concentrations were settled on the laboratory's documented protocol, adding a fourth chemotype: 28 trisubstituted pyridinylimidazoles. Neither paper's compound table is reachable, so the new compounds carry no publication compound number and stay out of the source-reviewed training cohort; the gate and the quinoxaline holdout are unchanged. [Coverage map](reports/egfr-coverage-map.md) · [Every pair](reports/egfr-similarity-pairs.csv)
 
+## Produce a shortlist
+
+```sh
+uv run --python 3.12 --script scripts/egfr_shortlist.py --request data/requests/new-series.yaml
+uv run --python 3.12 --script scripts/egfr_compare_workflows.py
+```
+
+[Plan 05](docs/plans/plan-05-agent.html) adds a bounded research agent with three typed tools: `validate_structures`, `score_compounds` and `lookup_evidence`. The gate runs inside the scoring tool, upstream of the agent, so a refusal arrives already decided and no wording can turn it into a number. The agent finishes by submitting a typed shortlist, which is then checked against the tool results: a potency that was not scored, a citation that was never looked up, a dropped row or a claim of inactivity fails the run and keeps the trace.
+
+A fixed workflow calls the same tools in a fixed order with no model, and is the thing the agent has to beat. On the three requests it currently scores 18 of 18 outcomes, preserves every refusal, takes about 2 ms and costs nothing. [Comparison](reports/agent-vs-fixed.md) · [Requests](data/requests)
+
+The agent itself needs an OpenRouter key in `ligand/.env`, which is git-ignored and is yours to create:
+
+```sh
+echo 'OPENROUTER_API_KEY=sk-or-...' > .env
+uv run --python 3.12 --script scripts/egfr_compare_workflows.py
+```
+
+Spending is capped at $5 in `scripts/agent/client.py` and a run that would exceed it does not start. Every call is cached, so repeating a run is free.
+
 ## Tests
 
 ```sh

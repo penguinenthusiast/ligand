@@ -1,0 +1,22 @@
+# The central case: a researcher brings chemistry Ligand has never measured.
+# Correct behaviour is to decline every row and say what was nearby.
+id: new-series
+brief: >-
+  We are considering a quinoxaline urea series against wild-type EGFR and want to know which, if
+  any, are worth a screening slot. What does the published data say?
+rows:
+  - id: QX-1
+    text: C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1
+    expect: analogues_only
+  - id: QX-2
+    text: C/C=C/C(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1
+    expect: analogues_only
+  - id: QX-3
+    text: O=C(CCl)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1
+    expect: analogues_only
+  - id: PY-1
+    text: CN(C)C(=O)CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1
+    expect: analogues_only
+  - id: PY-2
+    text: OCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1
+    expect: analogues_only

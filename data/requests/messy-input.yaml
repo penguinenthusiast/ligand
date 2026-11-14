@@ -1,0 +1,25 @@
+# The input-handling case, which is the only axis on which the agent could beat the fixed
+# workflow. Every row names a compound the cohort holds, written the way a spreadsheet really
+# arrives: a ChEMBL identifier, an InChI, a hydrochloride salt, and a name that must fail.
+id: messy-input
+brief: >-
+  Pulled from three different sources, so the identifier column is inconsistent. Tell me what we
+  already know about each of these.
+rows:
+  - id: X-1
+    text: CHEMBL5285052
+    expect: estimate
+  - id: X-2
+    text: InChI=1S/C30H36N6O3/c1-19(2)39-29(37)24-18-32-30(34-28(24)23-17-31-25-9-7-6-8-22(23)25)33-26-11-10-21(16-27(26)38-5)36-14-12-20(13-15-36)35(3)4/h6-11,16-20,31H,12-15H2,1-5H3,(H,32,33,34)
+    expect: estimate
+  # A hydrochloride salt of a compound the cohort holds, which is itself a measured failure, so
+  # the salt is stripped, the match is exact and Gate B reports a range.
+  - id: X-3
+    text: CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(C(F)(F)F)c3)c3c(N)ncnc32)C1.Cl
+    expect: below_measured_range
+  - id: X-4
+    text: CHEMBL9999999
+    expect: failed
+  - id: X-5
+    text: gefitinib
+    expect: failed
