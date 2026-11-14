@@ -82,11 +82,15 @@ class Client:
     api_key: str = ""
     cache: Path | None = None
     ledger: Ledger | None = None
+    # Replicates must reach the model. Without this the cache would return the first run's
+    # reply and three independent runs would be one run reported three times.
+    nonce: str = ""
     _client: object = field(default=None, repr=False)
 
     def _key(self, messages: list, tools: list) -> str:
         blob = json.dumps(
-            {"model": self.model, "messages": messages, "tools": tools}, sort_keys=True
+            {"model": self.model, "messages": messages, "tools": tools, "nonce": self.nonce},
+            sort_keys=True,
         )
         return sha256(blob.encode("utf-8")).hexdigest()
 

@@ -162,6 +162,28 @@ class LoopTests(unittest.TestCase):
         with self.assertRaisesRegex(AnswerError, "which no tool result contained"):
             check(shortlist, calls["validated"], calls["scored"], calls["evidence"])
 
+    def test_every_identifier_a_record_carries_is_citable(self):
+        """The first agent run cited an assay id, which the check wrongly rejected."""
+        from agent.answer import Entry, Shortlist, check
+
+        scored = [
+            {"id": "q", "outcome": "analogues_only", "reason": "no_close_analogue",
+             "nearest_parent_id": "CHEMBL5269375", "nearest_tanimoto": 0.2}
+        ]
+        evidence = [
+            {"activity_id": "25098079", "parent_id": "CHEMBL5269375", "relation": "=",
+             "value_nm": 23.0, "assay_id": "CHEMBL5260455", "document_id": "CHEMBL5257147",
+             "doi": "10.1021/acsmedchemlett.2c00514"}
+        ]
+        for citation in ("25098079", "CHEMBL5260455", "CHEMBL5257147",
+                         "10.1021/acsmedchemlett.2c00514", "CHEMBL5269375"):
+            with self.subTest(citation=citation):
+                shortlist = Shortlist(
+                    entries=[Entry(id="q", outcome="analogues_only", reason="no_close_analogue",
+                                   citations=[citation])]
+                )
+                check(shortlist, {"ok": [{"id": "q"}], "failed": []}, scored, evidence)
+
     def test_an_unreadable_row_survives_and_stays_empty(self):
         from agent.answer import AnswerError, check
 

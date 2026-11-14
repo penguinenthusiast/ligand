@@ -73,8 +73,13 @@ def check(
     by_id = _scored_index(scored)
     failed_ids = {row["id"] for row in validated.get("failed", [])}
     known_parents = {record["parent_id"] for record in evidence}
+    # Every identifier a lookup_evidence record carries is citable, including the assay. Leaving
+    # assay_id out of this set rejected a correct citation on the agent's first run: the check was
+    # wrong about what the tool returns, not the agent about what it may cite.
     known_citations = known_parents | {
-        str(record[key]) for record in evidence for key in ("activity_id", "document_id", "doi")
+        str(record[key])
+        for record in evidence
+        for key in ("activity_id", "assay_id", "document_id", "doi")
         if record.get(key)
     }
     limits = {

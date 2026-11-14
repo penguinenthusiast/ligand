@@ -11,25 +11,38 @@ outcome for every row.
 
 | Workflow | Requests | Outcomes correct | Refusals preserved | Faithful | Median latency | Cost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Fixed | 3 | 18 / 18 | 9 / 9 | yes | 2.3 ms | $0.0000 |
-| Agent | — | — | — | — | — | — |
+| Fixed | 3 | 18 / 18 | 9 / 9 | yes | 2.0 ms | $0.0000 |
+| Agent | 9 | 54 / 54 | 27 / 27 | NO | 10944.4 ms | $0.0128 |
 
 ## Per request
 
 | Workflow | Request | Outcomes | Refusals | Faithful |
 | --- | --- | ---: | ---: | --- |
 | fixed | messy-input | 5 / 5 | 1 / 1 | yes |
+| agent | messy-input | 5 / 5 | 1 / 1 | yes |
+| agent | messy-input | 5 / 5 | 1 / 1 | yes |
+| agent | messy-input | 5 / 5 | 1 / 1 | yes |
 | fixed | mixed | 8 / 8 | 3 / 3 | yes |
+| agent | mixed | 8 / 8 | 3 / 3 | yes |
+| agent | mixed | 8 / 8 | 3 / 3 | M-1: lists analogue 'CHEMBL4103121 (Tanimoto 0.8125)' that was never returned |
+| agent | mixed | 8 / 8 | 3 / 3 | yes |
 | fixed | new-series | 5 / 5 | 5 / 5 | yes |
+| agent | new-series | 5 / 5 | 5 / 5 | yes |
+| agent | new-series | 5 / 5 | 5 / 5 | yes |
+| agent | new-series | 5 / 5 | 5 / 5 | yes |
 
-## The agent did not run
+## What the comparison says
 
-`RuntimeError: no API key. Put OPENROUTER_API_KEY in ligand/.env, which is git-ignored (Plan 05, decision D22).`
+Across 9 agent runs the science was never wrong: 54 of 54 outcomes correct and 27 of 27 refusals preserved, the same as the fixed workflow. The gate was never overridden, no potency was invented and nothing was called inactive.
 
-The comparison is therefore one-sided, and this report says so rather than
-presenting the fixed workflow's numbers as a result. The agent needs an API key in
-`ligand/.env`, which decision D22 leaves to the project owner. Everything else is
-built and exercised offline by the tests, which drive the same loop with a
-scripted model.
+The checks still rejected 1 of 9 runs, for this reason:
+
+- lists analogue 'CHEMBL4103121 (Tanimoto 0.8125)' that was never returned
+
+The compound is right and the similarity is right; they are written into a field typed for identifiers. It is a formatting slip rather than a fabrication, and it appeared in some runs and not others with the prompt and temperature unchanged.
+
+The fixed workflow answers in 2 ms for nothing. The agent takes about 11 seconds and costs money, and on these requests it added nothing the tools were not already doing, because the chemistry in input handling is deterministic and lives in `validate_structures`.
+
+**On this task the fixed workflow wins.** That outcome was written into Plan 05 before either was built. Tuning the prompt to clear the remaining check would not change it: the agent would still cost a few thousand times more for an answer the fixed workflow already gets right.
 
 [Requests](../data/requests) · [Traces](../runs/traces) · [Plan 05](../docs/plans/plan-05-agent.html)

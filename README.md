@@ -97,16 +97,16 @@ uv run --python 3.12 --script scripts/egfr_compare_workflows.py
 
 [Plan 05](docs/plans/plan-05-agent.html) adds a bounded research agent with three typed tools: `validate_structures`, `score_compounds` and `lookup_evidence`. The gate runs inside the scoring tool, upstream of the agent, so a refusal arrives already decided and no wording can turn it into a number. The agent finishes by submitting a typed shortlist, which is then checked against the tool results: a potency that was not scored, a citation that was never looked up, a dropped row or a claim of inactivity fails the run and keeps the trace.
 
-A fixed workflow calls the same tools in a fixed order with no model, and is the thing the agent has to beat. On the three requests it currently scores 18 of 18 outcomes, preserves every refusal, takes about 2 ms and costs nothing. [Comparison](reports/agent-vs-fixed.md) · [Requests](data/requests)
+A fixed workflow calls the same tools in a fixed order with no model, and is the thing the agent has to beat. Each request is run three times, because a single run is not a measurement for a model.
 
-The agent itself needs an OpenRouter key in `ligand/.env`, which is git-ignored and is yours to create:
+| Workflow | Runs | Outcomes | Refusals preserved | Faithful runs | Median latency | Cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fixed | 3 | 18 / 18 | 9 / 9 | 3 / 3 | 3 ms | $0.0000 |
+| Agent | 9 | 54 / 54 | 27 / 27 | 8 / 9 | 10,944 ms | $0.0128 |
 
-```sh
-echo 'OPENROUTER_API_KEY=sk-or-...' > .env
-uv run --python 3.12 --script scripts/egfr_compare_workflows.py
-```
+The agent never got the science wrong: every outcome matched the gate and every refusal survived. The one rejected run wrote a similarity into a field typed for identifiers, which is a formatting slip rather than a fabrication. **On this task the fixed workflow wins**, which Plan 05 recorded as a legitimate outcome before either was built. [Comparison](reports/agent-vs-fixed.md) · [Requests](data/requests) · [Traces](runs/traces)
 
-Spending is capped at $5 in `scripts/agent/client.py` and a run that would exceed it does not start. Every call is cached, so repeating a run is free.
+The agent needs an OpenRouter key in `ligand/.env`, which is git-ignored. Spending is capped at $5 in `scripts/agent/client.py` and a run that would exceed it does not start; the comparison above cost $0.036 in total. Every call is cached, so repeating a run is free, and a cached re-run will not overwrite the trace that holds the live timing.
 
 ## Tests
 

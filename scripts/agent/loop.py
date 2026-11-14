@@ -10,6 +10,7 @@ against the tool results, so a violation fails the run with the trace intact.
 """
 
 import json
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -78,6 +79,9 @@ class AgentRun:
     tool_calls: int = 0
     tokens: tuple = (0, 0)
     cost_usd: float = 0.0
+    latency_ms: float = 0.0
+    cached: bool = True
+    run_index: int = 0
     error: str | None = None
 
 
@@ -86,7 +90,9 @@ def _rows_message(request: dict, rows: list[dict]) -> str:
     return f"Brief: {request.get('brief', '').strip()}\n\nRows:\n{listed}"
 
 
-def run_agent(ctx, request: dict, rows: list[dict], client=None, traces: Path | None = None):
+def run_agent(
+    ctx, request: dict, rows: list[dict], client=None, traces: Path | None = None, run: int = 0
+):
     """Run the loop and return the shortlist plus the tool results it was built from."""
     if client is None:
         from .client import load_client
@@ -98,7 +104,10 @@ def run_agent(ctx, request: dict, rows: list[dict], client=None, traces: Path | 
         {"role": "user", "content": _rows_message(request, rows)},
     ]
     tools = [*SCHEMAS, SUBMIT]
+    index = run
     run = AgentRun(request_id=request.get("id", "request"), model=client.model)
+    run.run_index = index
+    started = time.monotonic()
     collected = {"validated": {"ok": [], "failed": []}, "scored": [], "evidence": []}
     shortlist = None
 
@@ -106,6 +115,7 @@ def run_agent(ctx, request: dict, rows: list[dict], client=None, traces: Path | 
         reply = client.complete(messages, tools)
         run.tokens = (run.tokens[0] + reply.tokens[0], run.tokens[1] + reply.tokens[1])
         run.cost_usd += reply.cost
+        run.cached = run.cached and reply.cached
         run.steps.append(
             {
                 "kind": "model",
@@ -165,6 +175,7 @@ def run_agent(ctx, request: dict, rows: list[dict], client=None, traces: Path | 
         if shortlist is not None:
             break
 
+    run.latency_ms = (time.monotonic() - started) * 1000
     if shortlist is None and run.error is None:
         run.error = f"no shortlist within {MAX_TOOL_CALLS} tool calls"
     if traces:
@@ -207,15 +218,23 @@ def _build(args: dict) -> Shortlist:
 
 def write_trace(run: AgentRun, folder: Path) -> Path:
     folder.mkdir(parents=True, exist_ok=True)
-    path = folder / f"{run.request_id}.jsonl"
+    suffix = "" if run.run_index == 0 else f"-run{run.run_index}"
+    path = folder / f"{run.request_id}{suffix}.jsonl"
+    # A re-score served entirely from cache measures the cache. Overwriting the trace would throw
+    # away the live timing and cost it was written to preserve, so leave the record alone.
+    if run.cached and path.exists():
+        return path
     header = {
         "kind": "run",
         "request_id": run.request_id,
+        "run": run.run_index,
         "agent_version": AGENT_VERSION,
         "model": run.model,
         "tool_calls": run.tool_calls,
         "tokens": list(run.tokens),
         "cost_usd": round(run.cost_usd, 6),
+        "latency_ms": round(run.latency_ms, 1),
+        "cached": run.cached,
         "error": run.error,
     }
     lines = [json.dumps(header)] + [

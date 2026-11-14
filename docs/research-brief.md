@@ -115,3 +115,13 @@ The submitted shortlist is checked against the tool results and the run fails, w
 Writing the requests corrected the plan that proposed them. Two expected answers were wrong and the system right: a compound whose nearest analogue is itself a measured failure comes back as a range rather than a figure, because the prediction is a limit. Of the 34 cohort compounds that are not training data, five yield an estimate and one a range.
 
 The agent has not been run. It needs an OpenRouter key in `ligand/.env`, which decision D22 leaves to the project owner, and the comparison report states the gap rather than presenting the fixed workflow's numbers as a result. [Comparison](../reports/agent-vs-fixed.md) · [Requests](../data/requests)
+
+### The comparison, run · 13 November 2026
+
+The agent ran against the fixed workflow on the three requests, three times each, for $0.036 of the $5 cap. Across nine runs it never got the science wrong: 54 of 54 outcomes matched the gate and all 27 refusals survived. It never invented a potency, never overrode a decline and never called a compound inactive.
+
+The checks rejected one run of nine. The failure is always the same shape, a similarity written into a field typed for identifiers, `'CHEMBL4103121 (Tanimoto 0.8125)'` rather than the bare identifier: the compound is right and the number is right, and it is a formatting slip rather than a fabrication. It appeared in some runs and not others with the prompt and temperature unchanged, which is why each request is now run three times rather than once.
+
+One of the first comparison's two failures was the check's fault, not the agent's. It cited a ChEMBL assay identifier that `lookup_evidence` had returned, and the check refused it because its list of citable fields omitted `assay_id`. The check now accepts every identifier a record carries, with a test for each. A guard that rejects correct work is worth fixing quickly, and it was visible only because the trace recorded what the tool had returned.
+
+The fixed workflow answers in 3 ms for nothing and is right every time; the agent takes about 11 seconds and costs about $0.0014 a run. On these requests it added nothing the tools were not already doing, because the chemistry in input handling is deterministic and sits inside `validate_structures`. **On this task the fixed workflow wins**, which Plan 05 pre-registered as a legitimate outcome. The prompt has not been tuned to clear the remaining slip, because doing so would not change that conclusion. [Comparison](../reports/agent-vs-fixed.md)

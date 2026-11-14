@@ -245,7 +245,7 @@ section li a, td a { overflow-wrap: anywhere; }
 <nav class="toc" aria-label="Contents">
   <div class="eyebrow">Contents</div>
   <ol><li><a href="#overview">Overview</a></li><li><a href="#reading">How to read this plan</a></li><li><a href="#progress">Where this step sits</a></li><li><a href="#system">System at a glance</a></li><li><a href="#flows">The four flows</a><ol><li><a href="#data-processing">Data processing</a></li><li><a href="#eda">Exploratory analysis</a></li><li><a href="#ai-modeling">ML and AI modeling</a></li><li><a href="#backend-frontend">Backend and frontend</a></li></ol></li><li><a href="#evidence">What the agent has to work with</a></li><li><a href="#design">The three tools</a></li><li><a href="#scoring">What would count as success</a></li><li><a href="#build">What gets built</a></li><li><a href="#results">What it bought</a></li><li><a href="#tests">Checks and review</a></li><li><a href="#decisions">Decisions for you</a></li><li><a href="#boundaries">Not in this plan</a></li><li><a href="#glossary">Glossary</a></li></ol>
-  <span class="pill approved toc-status">Built, agent not yet run</span>
+  <span class="pill approved toc-status">Built and compared</span>
 </nav>
 
 <div class="page">
@@ -254,7 +254,7 @@ section li a, td a { overflow-wrap: anywhere; }
   <div class="eyebrow">Project 02 · Ligand · Molecular research workbench · Plan 05</div>
   <h1>An agent that cannot overrule the gate</h1>
   <p class="lede">M3 adds the research agent. Before designing one it is worth counting what it would have to do, and the count is sobering: the gate answers for three chemotypes, and the whole cohort holds six compounds it would answer for that are not already training data. So this plan gives the agent the job it can actually do honestly, and sets up the test that could conclude it adds nothing.</p>
-  <div class="meta"><span class="pill approved">Built, agent not yet run</span><span>Revision 2 · 13 Nov 2026</span><span>M3 · Bounded tools</span></div>
+  <div class="meta"><span class="pill approved">Built and compared</span><span>Revision 3 · 13 Nov 2026</span><span>M3 · Bounded tools</span></div>
 </header>
 
 <section id="reading">
@@ -669,16 +669,27 @@ out  records: [{activity_id,
     <p class="prose">The tools, the fixed workflow and the checks are built and exercised. The agent is built and tested offline but has not been run, because it needs a key that decision D22 leaves to you. This section says which numbers exist and which do not.</p>
   </div>
 
-  <h3 style="margin:8px 0 0">The fixed workflow, measured</h3>
-  <div class="tablewrap" tabindex="0" role="region" aria-label="Fixed workflow results">
+  <h3 style="margin:8px 0 0">Both workflows, measured</h3>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="The comparison">
     <table>
-      <thead><tr><th>Workflow</th><th>Outcomes correct</th><th>Refusals preserved</th><th>Faithful</th><th>Latency</th><th>Cost</th></tr></thead>
+      <thead><tr><th>Workflow</th><th>Runs</th><th>Outcomes correct</th><th>Refusals preserved</th><th>Faithful runs</th><th>Median latency</th><th>Cost</th></tr></thead>
       <tbody>
-        <tr><td class="tag">Fixed</td><td class="num">18 / 18</td><td class="num">9 / 9</td><td>yes</td><td class="num">2.3 ms</td><td class="num">$0.0000</td></tr>
-        <tr><td class="tag">Agent</td><td colspan="5">Not run. No API key, so the comparison is one-sided and the report says so.</td></tr>
+        <tr><td class="tag">Fixed</td><td class="num">3</td><td class="num">18 / 18</td><td class="num">9 / 9</td><td class="num">3 / 3</td><td class="num">3 ms</td><td class="num">$0.0000</td></tr>
+        <tr><td class="tag">Agent</td><td class="num">9</td><td class="num">54 / 54</td><td class="num">27 / 27</td><td class="num"><b>8 / 9</b></td><td class="num">10,944 ms</td><td class="num">$0.0128</td></tr>
       </tbody>
     </table>
   </div>
+  <p class="prose"><b>The agent never got the science wrong.</b> Across nine runs it matched the gate on every outcome and preserved every refusal. It never invented a potency, never overrode a decline and never called a compound inactive.</p>
+  <p class="prose">The checks rejected one run of nine, and the recurring failure is always the same: the similarity written into a field typed for identifiers, <code>'CHEMBL4103121 (Tanimoto 0.8125)'</code> instead of the bare identifier. The compound is right and the number is right. It is a formatting slip, not a fabrication, and it appeared in some runs and not others with the prompt and temperature unchanged.</p>
+
+  <div class="basics">
+    <div class="label">In plain terms · one run is not a measurement for a model</div>
+    <p>The first live run showed this slip on one request. The second, with nothing changed, did not. That is why every request is now run three times, as Variant runs its held-out cases: a single run would have reported either a clean sweep or a failure, and both would have been true of that run and misleading about the system.</p>
+  </div>
+
+  <h3 style="margin:8px 0 0">One of the first failures was mine</h3>
+  <p class="prose">The first comparison rejected two runs. One was the slip above. The other was an agent citing a ChEMBL assay identifier that <code>lookup_evidence</code> had returned, which the check refused because its list of citable fields omitted <code>assay_id</code>. The agent was right and the check was wrong; it now accepts every identifier a record carries, and a test pins each one.</p>
+  <p class="prose note">Worth saying plainly, because a guard that rejects correct work is the failure mode that quietly erodes trust in the guard. It was found only because the trace recorded exactly what the tool had returned.</p>
   <p class="prose">Three requests, written before either workflow existed, each recording the correct outcome for every row: a new chemical series where everything should be declined, a mixed spreadsheet exercising all five outcomes, and a messy identifier column with a salt, an InChI, a ChEMBL identifier and two rows that must fail.</p>
 
   <div class="basics">
@@ -690,6 +701,10 @@ out  records: [{activity_id,
   <h3 style="margin:8px 0 0">Writing the requests corrected this plan</h3>
   <p class="prose">Two of the expected answers I wrote were wrong, and the system was right in both cases. <code>CHEMBL4084214</code> and a hydrochloride salt of <code>CHEMBL4083739</code> both come back as a range rather than a figure, because their nearest analogue is itself a compound measured as inactive: the prediction is a limit, so Gate B reports it as one.</p>
   <p class="prose">That also corrects a count above. Of the 34 cohort compounds that are not training data, <b>5 yield a potency estimate and 1 a range</b>, not six estimates. Finding 2 said six compounds are a fair test of the answered path, which is still true; the number of them that produce a figure is five.</p>
+
+  <h3 style="margin:8px 0 0">The verdict</h3>
+  <p class="prose">The fixed workflow answers in 3 ms for nothing and is right every time. The agent takes about 11 seconds, costs about $0.0014 a run, and on these requests added nothing the tools were not already doing, because the chemistry in input handling is deterministic and lives inside <code>validate_structures</code>.</p>
+  <p class="prose"><b>On this task the fixed workflow wins</b>, which this plan wrote down as a legitimate outcome before either was built. Tuning the prompt to clear the remaining slip would not change it: the agent would still cost a few thousand times more for an answer the fixed workflow already gets right. So the prompt has not been tuned, and these three requests remain unused for that purpose.</p>
 
   <h3 style="margin:8px 0 0">What the checks refuse</h3>
   <div class="tablewrap" tabindex="0" role="region" aria-label="Enforced checks">
@@ -744,8 +759,8 @@ out  records: [{activity_id,
     <h2>Decisions for you</h2>
   </div>
   <div class="decisions">
-    <div class="decision"><span class="k">D22</span><div class="q">Open, and blocking · Which model, and how is it paid for?</div>
-      <p class="rec">Recommendation: OpenRouter with the same model Variant used, so the two projects are comparable and the economics are known: roughly $0.002 to $0.006 a run and 7 to 15 seconds, with Variant's whole evaluation costing $0.98 across 1,274 calls. The key goes in <code>ligand/.env</code>, which is git-ignored, and it is yours to create. The model identifier is configuration and is recorded in every trace.</p>
+    <div class="decision settled"><span class="k">D22</span><div class="q">Settled · Which model, and how is it paid for?</div>
+      <p class="rec">OpenRouter with the model Variant uses, and the owner chose to reuse Variant's key rather than mint a new one. Measured here: about $0.0014 a run and 7 to 29 seconds, $0.036 in total against the $5 cap. The key lives in <code>ligand/.env</code>, which is git-ignored; the model identifier is recorded in every trace.</p>
     </div>
     <div class="decision settled"><span class="k">D23</span><div class="q">Settled · Does the agent accept compound names?</div>
       <p class="rec">Recommendation: no, not in M3. Names need a resolution service, and a model that guesses one produces a plausible wrong molecule, which would make everything downstream correct about the wrong compound. SMILES, InChI and ChEMBL identifiers resolve offline; anything else is a reported failure. Adding name resolution later is a decision with its own evidence.</p>
@@ -787,7 +802,7 @@ out  records: [{activity_id,
 </section>
 
 <footer>
-  Ligand · Plan 05 · revision 1 · an agent that cannot overrule the gate. Counts measured by running the frozen gate over the committed cohort; no model has been run at any point, and the comparison it sets up is still one-sided.
+  Ligand · Plan 05 · revision 1 · an agent that cannot overrule the gate. Counts measured by running the frozen gate over the committed cohort. The comparison ran on 13 November: 9 agent runs across 3 requests, $0.036 of a $5 cap.
 </footer>
 
 </div>
