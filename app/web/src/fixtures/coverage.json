@@ -1,0 +1,110 @@
+{
+ "chemotypes": [
+  {
+   "answerable": false,
+   "censored": 0,
+   "compounds": 28,
+   "exact": 28,
+   "name": "Pyridinylimidazole analogues",
+   "nearest_in_series": {
+    "max": 0.926,
+    "median": 0.787,
+    "min": 0.327
+   },
+   "short": "Pyridinylimidazoles",
+   "source_reviewed": 0
+  },
+  {
+   "answerable": true,
+   "censored": 3,
+   "compounds": 26,
+   "exact": 23,
+   "name": "Pyrazolopyrimidine analogues",
+   "nearest_in_series": {
+    "max": 0.85,
+    "median": 0.806,
+    "min": 0.655
+   },
+   "short": "Pyrazolopyrimidines",
+   "source_reviewed": 23
+  },
+  {
+   "answerable": true,
+   "censored": 3,
+   "compounds": 18,
+   "exact": 15,
+   "name": "Indazole analogues",
+   "nearest_in_series": {
+    "max": 0.893,
+    "median": 0.867,
+    "min": 0.77
+   },
+   "short": "Indazoles",
+   "source_reviewed": 18
+  },
+  {
+   "answerable": true,
+   "censored": 0,
+   "compounds": 10,
+   "exact": 10,
+   "name": "Reversible aminopyrimidine analogues",
+   "nearest_in_series": {
+    "max": 0.893,
+    "median": 0.864,
+    "min": 0.681
+   },
+   "short": "Reversible aminopyrimidines",
+   "source_reviewed": 7
+  }
+ ],
+ "cohort": {
+  "alongside": [
+   {
+    "compounds": 6,
+    "name": "Covalent screening panel"
+   },
+   {
+    "compounds": 7,
+    "name": "Reference controls"
+   }
+  ],
+  "answerable": 3,
+  "chemotypes": 4,
+  "compounds": 82,
+  "source_reviewed": 48
+ },
+ "pairs": {
+  "across": {
+   "clearing": 0,
+   "max": 0.468,
+   "median": 0.148,
+   "min": 0.05,
+   "pairs": 2420
+  },
+  "within": {
+   "clearing": 233,
+   "max": 0.926,
+   "median": 0.592,
+   "min": 0.126,
+   "pairs": 901
+  }
+ },
+ "promise": "Ligand estimates potency for a compound that belongs to a chemotype it holds, measured under one assay protocol. For anything else it returns the measured analogues it does have, names the chemotypes it holds, and gives no number. It never reports a compound as inactive.",
+ "reach": {
+  "inside": {
+   "clearing": 79,
+   "of": 82
+  },
+  "outside": {
+   "clearing": 0,
+   "of": 82
+  }
+ },
+ "target": "wild-type EGFR",
+ "threshold": {
+  "analogue_similarity": 0.7,
+  "frozen_on": "2026-11-13",
+  "measured_failures": 5,
+  "measured_floor_pic50": 5.03282658
+ }
+}

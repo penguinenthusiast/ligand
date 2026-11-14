@@ -3,7 +3,13 @@ name = "ligand"
 version = "0.1.0"
 description = "An auditable compound screening workbench for discovery research"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "fastapi>=0.162.7",
+    "python-multipart>=0.0.33",
+    "pyyaml==6.0.3",
+    "rdkit==2026.9.1",
+    "uvicorn[standard]>=0.54.0",
+]
 
 [project.scripts]
 ligand = "ligand.audit:main"
@@ -11,3 +17,9 @@ ligand = "ligand.audit:main"
 [build-system]
 requires = ["uv_build>=0.13.5,<0.14"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=9.2.0",
+]

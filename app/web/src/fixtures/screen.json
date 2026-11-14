@@ -1,0 +1,199 @@
+{
+ "columns": {
+  "identifier": "Internal ID",
+  "structure": "Structure (SMILES)"
+ },
+ "counts": {
+  "analogues_only": 4,
+  "below_measured_range": 2,
+  "estimate": 5,
+  "failed": 3
+ },
+ "csv": "rank,id,input,outcome,estimate_nm,chemotype,nearest_analogue,tanimoto,citations,reason,note\n1,RAP-011,COc1cc(N2CCC(N(C)C)CC2)ccc1Nc1ncc(C(=O)OC(C)C)c(-c2c[nH]c3ccccc23)n1,estimate,0.4,Reversible aminopyrimidine analogues,CHEMBL5280082,0.7619,10.1021/acsmedchemlett.2c00514,analogue_support,\"Estimated from the measured analogue CHEMBL5280082 at Tanimoto 0.76, within the reversible aminopyrimidine analogues that Ligand holds. Its nearest analogue CHEMBL5280082 was measured at = 0.4 nM.\"\n2,RAP-002,COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccccc2)c(-c2cn(C)c3ccccc23)n1,estimate,23,Reversible aminopyrimidine analogues,CHEMBL5269375,0.8732,10.1021/acsmedchemlett.2c00514,analogue_support,\"Estimated from the measured analogue CHEMBL5269375 at Tanimoto 0.87, within the reversible aminopyrimidine analogues that Ligand holds. Its nearest analogue CHEMBL5269375 was measured at = 23 nM.\"\n3,RAP-007,COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccc(F)cc2)c(-c2cn(C)c3ccccc23)n1,estimate,23,Reversible aminopyrimidine analogues,CHEMBL5269375,0.8267,10.1021/acsmedchemlett.2c00514,analogue_support,\"Estimated from the measured analogue CHEMBL5269375 at Tanimoto 0.83, within the reversible aminopyrimidine analogues that Ligand holds. Its nearest analogue CHEMBL5269375 was measured at = 23 nM.\"\n4,REF-CHEMBL,CHEMBL5285052,estimate,23,Reversible aminopyrimidine analogues,CHEMBL5269375,0.8267,10.1021/acsmedchemlett.2c00514,analogue_support,\"Estimated from the measured analogue CHEMBL5269375 at Tanimoto 0.83, within the reversible aminopyrimidine analogues that Ligand holds. Its nearest analogue CHEMBL5269375 was measured at = 23 nM.\"\n5,PZP-021,CN(C)C/C=C/C(=O)N1CCC[C@@H](n2nc(-c3ccccc3)c3c(N)ncnc32)C1,estimate,140,Pyrazolopyrimidine analogues,CHEMBL4099713,0.7313,10.1021/acs.jmedchem.7b00515,analogue_support,\"Estimated from the measured analogue CHEMBL4099713 at Tanimoto 0.73, within the pyrazolopyrimidine analogues that Ligand holds. Its nearest analogue CHEMBL4099713 was measured at = 140 nM.\"\n,PZP-014,CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(F)c3)c3c(N)ncnc32)C1,below_measured_range,,,CHEMBL4103121,0.8125,10.1021/acs.jmedchem.7b00515,below_measured_range,\"The closest analogue CHEMBL4103121 sits at or below the weakest measurement in the cohort, so Ligand reports a range rather than a figure. Its nearest analogue CHEMBL4103121 was measured at > 10000 nM.\"\n,SALT-01,CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(C(F)(F)F)c3)c3c(N)ncnc32)C1.Cl,below_measured_range,,,CHEMBL4083739,1.0,10.1021/acs.jmedchem.7b00515,below_measured_range,\"The closest analogue CHEMBL4083739 sits at or below the weakest measurement in the cohort, so Ligand reports a range rather than a figure. Its nearest analogue CHEMBL4083739 was measured at > 10000 nM.\"\n,PYI-003,CN(C)C(=O)CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,analogues_only,,,CHEMBL4060103,0.2157,10.1021/acs.jmedchem.6b01626,no_close_analogue,No measured analogue is close enough for an estimate; the nearest is CHEMBL4060103 at Tanimoto 0.22. Its nearest analogue CHEMBL4060103 was measured at = 26 nM.\n,PYI-009,OCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1,analogues_only,,,CHEMBL4103121,0.1868,10.1021/acs.jmedchem.7b00515,no_close_analogue,No measured analogue is close enough for an estimate; the nearest is CHEMBL4103121 at Tanimoto 0.19. Its nearest analogue CHEMBL4103121 was measured at > 10000 nM.\n,QX-7a,C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1,analogues_only,,,CHEMBL4090330,0.2184,10.1021/acs.jmedchem.6b01626,no_close_analogue,No measured analogue is close enough for an estimate; the nearest is CHEMBL4090330 at Tanimoto 0.22. Its nearest analogue CHEMBL4090330 was measured at > 10000 nM.\n,QX-7b,C/C=C/C(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1,analogues_only,,,CHEMBL4090330,0.1739,10.1021/acs.jmedchem.6b01626,no_close_analogue,No measured analogue is close enough for an estimate; the nearest is CHEMBL4090330 at Tanimoto 0.17. Its nearest analogue CHEMBL4090330 was measured at > 10000 nM.\n,BAD-01,C1=CC=C(C=C1)N(=O,failed,,,,,,unparseable,\"This text is not a structure Ligand can read as SMILES, InChI or a ChEMBL id.\"\n,BLANK-01,,failed,,,,,,empty,No structure was given for this row.\n,REF-OSI,osimertinib,failed,,,,,,looks_like_a_name,\"This looks like a compound name. Ligand does not resolve names, because a guessed structure would make everything downstream correct about the wrong compound.\"\n",
+ "entries": [
+  {
+   "chemotype": "Reversible aminopyrimidine analogues",
+   "citations": [
+    "10.1021/acsmedchemlett.2c00514"
+   ],
+   "estimate_nm": 0.4,
+   "id": "RAP-011",
+   "input": "COc1cc(N2CCC(N(C)C)CC2)ccc1Nc1ncc(C(=O)OC(C)C)c(-c2c[nH]c3ccccc23)n1",
+   "nearest_analogue": "CHEMBL5280082",
+   "note": "Estimated from the measured analogue CHEMBL5280082 at Tanimoto 0.76, within the reversible aminopyrimidine analogues that Ligand holds. Its nearest analogue CHEMBL5280082 was measured at = 0.4 nM.",
+   "outcome": "estimate",
+   "rank": 1,
+   "reason": "analogue_support",
+   "source_index": 4,
+   "tanimoto": 0.7619
+  },
+  {
+   "chemotype": "Reversible aminopyrimidine analogues",
+   "citations": [
+    "10.1021/acsmedchemlett.2c00514"
+   ],
+   "estimate_nm": 23.0,
+   "id": "RAP-002",
+   "input": "COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccccc2)c(-c2cn(C)c3ccccc23)n1",
+   "nearest_analogue": "CHEMBL5269375",
+   "note": "Estimated from the measured analogue CHEMBL5269375 at Tanimoto 0.87, within the reversible aminopyrimidine analogues that Ligand holds. Its nearest analogue CHEMBL5269375 was measured at = 23 nM.",
+   "outcome": "estimate",
+   "rank": 2,
+   "reason": "analogue_support",
+   "source_index": 1,
+   "tanimoto": 0.8732
+  },
+  {
+   "chemotype": "Reversible aminopyrimidine analogues",
+   "citations": [
+    "10.1021/acsmedchemlett.2c00514"
+   ],
+   "estimate_nm": 23.0,
+   "id": "RAP-007",
+   "input": "COc1cc(N2CCN(C)CC2)ccc1Nc1ncc(C(=O)Oc2ccc(F)cc2)c(-c2cn(C)c3ccccc23)n1",
+   "nearest_analogue": "CHEMBL5269375",
+   "note": "Estimated from the measured analogue CHEMBL5269375 at Tanimoto 0.83, within the reversible aminopyrimidine analogues that Ligand holds. Its nearest analogue CHEMBL5269375 was measured at = 23 nM.",
+   "outcome": "estimate",
+   "rank": 3,
+   "reason": "analogue_support",
+   "source_index": 2,
+   "tanimoto": 0.8267
+  },
+  {
+   "chemotype": "Reversible aminopyrimidine analogues",
+   "citations": [
+    "10.1021/acsmedchemlett.2c00514"
+   ],
+   "estimate_nm": 23.0,
+   "id": "REF-CHEMBL",
+   "input": "CHEMBL5285052",
+   "nearest_analogue": "CHEMBL5269375",
+   "note": "Estimated from the measured analogue CHEMBL5269375 at Tanimoto 0.83, within the reversible aminopyrimidine analogues that Ligand holds. Its nearest analogue CHEMBL5269375 was measured at = 23 nM.",
+   "outcome": "estimate",
+   "rank": 4,
+   "reason": "analogue_support",
+   "source_index": 11,
+   "tanimoto": 0.8267
+  },
+  {
+   "chemotype": "Pyrazolopyrimidine analogues",
+   "citations": [
+    "10.1021/acs.jmedchem.7b00515"
+   ],
+   "estimate_nm": 140.0,
+   "id": "PZP-021",
+   "input": "CN(C)C/C=C/C(=O)N1CCC[C@@H](n2nc(-c3ccccc3)c3c(N)ncnc32)C1",
+   "nearest_analogue": "CHEMBL4099713",
+   "note": "Estimated from the measured analogue CHEMBL4099713 at Tanimoto 0.73, within the pyrazolopyrimidine analogues that Ligand holds. Its nearest analogue CHEMBL4099713 was measured at = 140 nM.",
+   "outcome": "estimate",
+   "rank": 5,
+   "reason": "analogue_support",
+   "source_index": 3,
+   "tanimoto": 0.7313
+  },
+  {
+   "citations": [
+    "10.1021/acs.jmedchem.7b00515"
+   ],
+   "id": "PZP-014",
+   "input": "CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(F)c3)c3c(N)ncnc32)C1",
+   "nearest_analogue": "CHEMBL4103121",
+   "note": "The closest analogue CHEMBL4103121 sits at or below the weakest measurement in the cohort, so Ligand reports a range rather than a figure. Its nearest analogue CHEMBL4103121 was measured at > 10000 nM.",
+   "outcome": "below_measured_range",
+   "reason": "below_measured_range",
+   "source_index": 0,
+   "tanimoto": 0.8125
+  },
+  {
+   "citations": [
+    "10.1021/acs.jmedchem.7b00515"
+   ],
+   "id": "SALT-01",
+   "input": "CCC(=O)N1CCC[C@@H](n2nc(-c3cccc(C(F)(F)F)c3)c3c(N)ncnc32)C1.Cl",
+   "nearest_analogue": "CHEMBL4083739",
+   "note": "The closest analogue CHEMBL4083739 sits at or below the weakest measurement in the cohort, so Ligand reports a range rather than a figure. Its nearest analogue CHEMBL4083739 was measured at > 10000 nM.",
+   "outcome": "below_measured_range",
+   "reason": "below_measured_range",
+   "source_index": 9,
+   "tanimoto": 1.0
+  },
+  {
+   "citations": [
+    "10.1021/acs.jmedchem.6b01626"
+   ],
+   "id": "PYI-003",
+   "input": "CN(C)C(=O)CSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1",
+   "nearest_analogue": "CHEMBL4060103",
+   "note": "No measured analogue is close enough for an estimate; the nearest is CHEMBL4060103 at Tanimoto 0.22. Its nearest analogue CHEMBL4060103 was measured at = 26 nM.",
+   "outcome": "analogues_only",
+   "reason": "no_close_analogue",
+   "source_index": 7,
+   "tanimoto": 0.2157
+  },
+  {
+   "citations": [
+    "10.1021/acs.jmedchem.7b00515"
+   ],
+   "id": "PYI-009",
+   "input": "OCCSc1nc(-c2ccc(F)cc2)c(-c2ccnc(Nc3ccccc3)c2)[nH]1",
+   "nearest_analogue": "CHEMBL4103121",
+   "note": "No measured analogue is close enough for an estimate; the nearest is CHEMBL4103121 at Tanimoto 0.19. Its nearest analogue CHEMBL4103121 was measured at > 10000 nM.",
+   "outcome": "analogues_only",
+   "reason": "no_close_analogue",
+   "source_index": 8,
+   "tanimoto": 0.1868
+  },
+  {
+   "citations": [
+    "10.1021/acs.jmedchem.6b01626"
+   ],
+   "id": "QX-7a",
+   "input": "C=CC(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1",
+   "nearest_analogue": "CHEMBL4090330",
+   "note": "No measured analogue is close enough for an estimate; the nearest is CHEMBL4090330 at Tanimoto 0.22. Its nearest analogue CHEMBL4090330 was measured at > 10000 nM.",
+   "outcome": "analogues_only",
+   "reason": "no_close_analogue",
+   "source_index": 5,
+   "tanimoto": 0.2184
+  },
+  {
+   "citations": [
+    "10.1021/acs.jmedchem.6b01626"
+   ],
+   "id": "QX-7b",
+   "input": "C/C=C/C(=O)Nc1ccc2ncc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)nc2c1",
+   "nearest_analogue": "CHEMBL4090330",
+   "note": "No measured analogue is close enough for an estimate; the nearest is CHEMBL4090330 at Tanimoto 0.17. Its nearest analogue CHEMBL4090330 was measured at > 10000 nM.",
+   "outcome": "analogues_only",
+   "reason": "no_close_analogue",
+   "source_index": 6,
+   "tanimoto": 0.1739
+  },
+  {
+   "id": "BAD-01",
+   "input": "C1=CC=C(C=C1)N(=O",
+   "note": "This text is not a structure Ligand can read as SMILES, InChI or a ChEMBL id.",
+   "outcome": "failed",
+   "reason": "unparseable",
+   "source_index": 12
+  },
+  {
+   "id": "BLANK-01",
+   "input": "",
+   "note": "No structure was given for this row.",
+   "outcome": "failed",
+   "reason": "empty",
+   "source_index": 13
+  },
+  {
+   "id": "REF-OSI",
+   "input": "osimertinib",
+   "note": "This looks like a compound name. Ligand does not resolve names, because a guessed structure would make everything downstream correct about the wrong compound.",
+   "outcome": "failed",
+   "reason": "looks_like_a_name",
+   "source_index": 10
+  }
+ ],
+ "filename": "example-screen.csv",
+ "rows": 14
+}

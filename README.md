@@ -124,11 +124,42 @@ uv run --python 3.12 --script scripts/egfr_retrospective.py
 
 A scientist does not need an accurate potency, they need the right compounds at the top. Inside a chemotype Ligand holds, the order it produces correlates with measured potency at Spearman +0.30 to +0.44 — informative rather than reliable. Pooling the three chemotypes gives +0.601, and that figure flatters by about a third, because part of the agreement comes from placing a family rather than a compound. Enrichment is reported beside the ceiling the base rate allows. [Retrospective](reports/egfr-retrospective.md)
 
+## Run the workbench
+
+```sh
+uv run uvicorn app.api.main:app --reload
+```
+
+```sh
+cd app/web && npm install && npm run dev
+```
+
+[Plan 07](docs/plans/plan-07-workbench.html) puts the three approved screens in a browser: the coverage map, the screening intake and the shortlist. The first command serves three endpoints on port 8000, the second serves the interface on 5173 and proxies to it. There is no chemistry in the API — it imports the same functions the command line runs, and every figure on the coverage map is parsed out of a committed report, so the interface cannot drift from the measurements. Uploads are read in memory and never written to disk.
+
+To serve the interface from one process instead, build it first with `cd app/web && npm run build`; FastAPI then serves it at the API's own port.
+
+## Publish the screens without a server
+
+```sh
+uv run python scripts/build_fixtures.py
+```
+
+```sh
+cd app/web && npm run build:fixtures
+```
+
+Decision D34: hosting the live API needs a machine with RDKit and the cohort snapshot, so the three screens also build as a static copy that serves the API's own frozen answers from `app/web/src/fixtures/`. The fixtures are measured output rather than a mock-up, a test fails if they stop matching what the API returns, and the interface says plainly that your own spreadsheet cannot be screened there.
+
 ## Tests
 
 ```sh
-uv run --offline python -m unittest discover -s tests
-uv run --python 3.12 --with rdkit==2026.9.1 --with pyyaml==6.0.3 python -m unittest discover -s tests
+uv run python -m unittest discover -s tests
 ```
 
-The first command runs the audit tests; the tests for the gate, censored labels and coverage skip, because those scripts pin their dependencies in their own headers. The second runs them all.
+```sh
+cd app/web && npm test
+```
+
+The first command runs all 103 Python tests in the project environment, which now carries RDKit and FastAPI for the API. Run `uv run --offline python -m unittest discover -s tests` instead and the tests whose scripts pin dependencies in their own headers will skip. The second runs the 8 interface tests, which check that only an estimate ever renders a potency figure.
+
+Two of the API tests are the ones worth reading. One compares the screening response with `reports/egfr-shortlist.csv` row for row, and one re-reads the coverage map with its own parser and compares every figure the interface shows. Between them they fail the build the moment the workbench and the measurements disagree, which is the one failure this project has actually suffered: a true number, correctly computed, then retyped into prose and left behind when the data moved.

@@ -18,6 +18,7 @@ the estimates, with the reason attached.
 
 import argparse
 import csv
+import io
 import sys
 from pathlib import Path
 
@@ -81,8 +82,12 @@ def find_columns(rows: list[dict]) -> tuple[str, str | None]:
 
 
 def read_screen(path: Path) -> tuple[list[dict], str, str | None]:
-    with path.open(encoding="utf-8-sig", newline="") as stream:
-        rows = list(csv.DictReader(stream))
+    return rows_from_text(path.read_text(encoding="utf-8-sig"))
+
+
+def rows_from_text(text: str) -> tuple[list[dict], str, str | None]:
+    """The same reading, from a string. The API screens an upload without storing it."""
+    rows = list(csv.DictReader(io.StringIO(text, newline="")))
     structure, identifier = find_columns(rows)
     prepared = []
     for index, row in enumerate(rows, start=1):
@@ -119,10 +124,7 @@ def main() -> int:
     scored = {result["id"]: result for result in calls["scored"]}
     text = {row["id"]: row["text"] for row in rows}
 
-    entries = sorted(
-        shortlist.entries,
-        key=lambda e: (ORDER[e.outcome], e.value_nm if e.value_nm is not None else 0, e.id),
-    )
+    entries = order_entries(shortlist.entries)
     write_csv(args.out, entries, scored, text)
     write_page(args.page, args.screen, entries, scored, structure, identifier, len(rows))
 
@@ -133,31 +135,59 @@ def main() -> int:
     return 0
 
 
-def write_csv(path: Path, entries: list, scored: dict, text: dict) -> None:
-    fields = (
-        "rank", "id", "input", "outcome", "estimate_nm", "chemotype",
-        "nearest_analogue", "tanimoto", "citations", "reason", "note",
+FIELDS = (
+    "rank", "id", "input", "outcome", "estimate_nm", "chemotype",
+    "nearest_analogue", "tanimoto", "citations", "reason", "note",
+)
+
+
+def shortlist_rows(entries: list, scored: dict, text: dict) -> list[dict]:
+    """One row per entry, in FIELDS order.
+
+    The CSV writer and the API both read this, so the file a scientist opens and the JSON the
+    interface draws cannot describe the same screen differently.
+    """
+    rows = []
+    for position, entry in enumerate(entries, start=1):
+        result = scored.get(entry.id, {})
+        rows.append(
+            {
+                "rank": position if entry.outcome == "estimate" else "",
+                "id": entry.id,
+                "input": text.get(entry.id, ""),
+                "outcome": entry.outcome,
+                "estimate_nm": "" if entry.value_nm is None else f"{entry.value_nm:g}",
+                "chemotype": entry.chemotype or "",
+                "nearest_analogue": result.get("nearest_parent_id", ""),
+                "tanimoto": result.get("nearest_tanimoto", ""),
+                "citations": "; ".join(entry.citations),
+                "reason": entry.reason,
+                "note": entry.note,
+            }
+        )
+    return rows
+
+
+def order_entries(entries: list) -> list:
+    """Estimates first and most potent at the top, then the refusals, then the unreadable."""
+    return sorted(
+        entries,
+        key=lambda e: (ORDER[e.outcome], e.value_nm if e.value_nm is not None else 0, e.id),
     )
-    with path.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.writer(stream, lineterminator="\n")
-        writer.writerow(fields)
-        for position, entry in enumerate(entries, start=1):
-            result = scored.get(entry.id, {})
-            writer.writerow(
-                (
-                    position if entry.outcome == "estimate" else "",
-                    entry.id,
-                    text.get(entry.id, ""),
-                    entry.outcome,
-                    "" if entry.value_nm is None else f"{entry.value_nm:g}",
-                    entry.chemotype or "",
-                    result.get("nearest_parent_id", ""),
-                    result.get("nearest_tanimoto", ""),
-                    "; ".join(entry.citations),
-                    entry.reason,
-                    entry.note,
-                )
-            )
+
+
+def shortlist_csv(entries: list, scored: dict, text: dict) -> str:
+    """The shortlist as CSV text. The file on disk and the file the browser downloads are this."""
+    buffer = io.StringIO()
+    writer = csv.writer(buffer, lineterminator="\n")
+    writer.writerow(FIELDS)
+    for row in shortlist_rows(entries, scored, text):
+        writer.writerow(tuple(row[field] for field in FIELDS))
+    return buffer.getvalue()
+
+
+def write_csv(path: Path, entries: list, scored: dict, text: dict) -> None:
+    path.write_text(shortlist_csv(entries, scored, text), encoding="utf-8", newline="")
 
 
 def write_page(
