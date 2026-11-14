@@ -244,8 +244,8 @@ section li a, td a { overflow-wrap: anywhere; }
 <div class="shell">
 <nav class="toc" aria-label="Contents">
   <div class="eyebrow">Contents</div>
-  <ol><li><a href="#overview">Overview</a></li><li><a href="#reading">How to read this plan</a></li><li><a href="#progress">Where this step sits</a></li><li><a href="#system">System at a glance</a></li><li><a href="#flows">The four flows</a><ol><li><a href="#data-processing">Data processing</a></li><li><a href="#eda">Exploratory analysis</a></li><li><a href="#ai-modeling">ML and AI modeling</a></li><li><a href="#backend-frontend">Backend and frontend</a></li></ol></li><li><a href="#evidence">Can Ligand rank?</a></li><li><a href="#design">What M4 would build</a></li><li><a href="#case">The case study</a></li><li><a href="#build">Project layout</a></li><li><a href="#tests">Checks and review</a></li><li><a href="#decisions">Decisions for you</a></li><li><a href="#boundaries">Not in this plan</a></li><li><a href="#glossary">Glossary</a></li></ol>
-  <span class="pill wait toc-status">Awaiting your approval</span>
+  <ol><li><a href="#overview">Overview</a></li><li><a href="#reading">How to read this plan</a></li><li><a href="#progress">Where this step sits</a></li><li><a href="#system">System at a glance</a></li><li><a href="#flows">The four flows</a><ol><li><a href="#data-processing">Data processing</a></li><li><a href="#eda">Exploratory analysis</a></li><li><a href="#ai-modeling">ML and AI modeling</a></li><li><a href="#backend-frontend">Backend and frontend</a></li></ol></li><li><a href="#evidence">Can Ligand rank?</a></li><li><a href="#design">What M4 would build</a></li><li><a href="#case">The case study</a></li><li><a href="#build">Project layout</a></li><li><a href="#results">What it bought</a></li><li><a href="#tests">Checks and review</a></li><li><a href="#decisions">Decisions for you</a></li><li><a href="#boundaries">Not in this plan</a></li><li><a href="#glossary">Glossary</a></li></ol>
+  <span class="pill approved toc-status">Built · M4 complete</span>
 </nav>
 
 <div class="page">
@@ -254,7 +254,7 @@ section li a, td a { overflow-wrap: anywhere; }
   <div class="eyebrow">Project 02 · Ligand · Molecular research workbench · Plan 06</div>
   <h1>What it can do, said plainly</h1>
   <p class="lede">Five plans have measured what Ligand cannot do. M4 asks the opposite question and gets the project's first clearly positive answer: inside a <a class="term" href="#g-chemotype">chemotype</a> it holds, Ligand ranks compounds usefully. This plan builds the demonstration, the failure review and the case study, and it leads with the number that is smaller and truer rather than the one that flatters.</p>
-  <div class="meta"><span class="pill wait">Awaiting your approval</span><span>Revision 1 · 13 Nov 2026</span><span>M4 · Evaluate and demonstrate</span></div>
+  <div class="meta"><span class="pill approved">Built · M4 complete</span><span>Revision 2 · 13 Nov 2026</span><span>M4 · Evaluate and demonstrate</span></div>
 </header>
 
 <section id="reading">
@@ -601,6 +601,55 @@ base rate at ≤10 nM: 31%</div>
   </div>
 </section>
 
+<section id="results">
+  <div class="section-head">
+    <div class="eyebrow">13 November 2026 · Built</div>
+    <h2>What it bought</h2>
+    <p class="prose">The retrospective, the screening command and the case study are built, and the four decisions were taken as recommended. No model call was made: the screening command uses the fixed workflow that won in M3.</p>
+  </div>
+
+  <h3 style="margin:8px 0 0">The shortlist, on a deliberately messy spreadsheet</h3>
+  <p class="prose">Fourteen rows with columns named as a colleague would name them, mixing in-house pyrazolopyrimidines and reversible aminopyrimidines with literature quinoxalines, a hydrochloride salt, a ChEMBL identifier, a compound name, a structure truncated by an export and a blank.</p>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="The example screen">
+    <table>
+      <thead><tr><th>Outcome</th><th>Rows</th><th>What the scientist sees</th></tr></thead>
+      <tbody>
+        <tr><td class="tag">Estimate</td><td class="num">5</td><td>Ordered most potent first, each with its nearest measured analogue and how close it is</td></tr>
+        <tr><td class="tag">At or below the measured range</td><td class="num">2</td><td>The closest analogue is itself a measured failure, so a range rather than a figure</td></tr>
+        <tr><td class="tag">No close analogue</td><td class="num">4</td><td>The nearest analogue named, so the distance can be judged</td></tr>
+        <tr><td class="tag">Could not be read</td><td class="num">3</td><td>The name, the truncated structure and the blank, each with its reason</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose"><b>Nothing is dropped.</b> Nine of the fourteen rows get no number, which is the system working, and the output is arranged so that is visible rather than looking like a short list of five.</p>
+  <p class="prose note">Given a file whose structure column cannot be identified, the command stops and names the columns it did find. Screening the wrong column silently would be worse than refusing.</p>
+
+  <h3 style="margin:8px 0 0">The decisions, as taken</h3>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="How the four decisions were taken">
+    <table>
+      <thead><tr><th></th><th>Taken</th></tr></thead>
+      <tbody>
+        <tr><td class="tag">D26</td><td>All three definitions of active are reported, each beside its ceiling, and ≤ 10 nM is the one quoted. At ≤ 100 nM the result sits exactly on a 1.50× ceiling, which looks perfect and means little.</td></tr>
+        <tr><td class="tag">D27</td><td>The per-chemotype correlations lead. The pooled +0.601 appears underneath with the explanation that it flatters by about a third.</td></tr>
+        <tr><td class="tag">D28</td><td>Leave-one-out, labelled precisely as answering “given everything else measured, could we have called this one”. No new held series was written.</td></tr>
+        <tr><td class="tag">D29</td><td>Command line. No web service.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin:8px 0 0">Two defects found while building</h3>
+  <p class="prose">The comparison report stopped reproducing byte for byte, because the fixed workflow's latency is wall-clock and varied between runs. Precision there was false as well as unstable: the contrast is milliseconds against seconds, so it now reads “&lt; 50 ms”. Separately, a loop variable named <code>_latency</code> shadowed the function of the same name and the report builder crashed; the function was renamed.</p>
+  <p class="prose note">Both were caught by the rebuild-twice check rather than by reading the code, which is the argument for having it.</p>
+
+  <h3 style="margin:8px 0 0">The case study</h3>
+  <p class="prose"><code>docs/case-study.html</code> covers the project end to end for a reader with ten minutes: the decision, the data and what it cost to trust it, the baselines, the gate, the agent comparison, what it can and cannot do, a section on what was got wrong, and what comes next. A test reads its stated figures back out of the page and compares them with the data, because prose is where this project's numbers have drifted twice.</p>
+
+  <div class="basics">
+    <div class="label">In plain terms · the section that was hardest to write</div>
+    <p>“Where I was wrong” lists four things, including a guard of mine that rejected correct work and a rule that would have returned a threshold on evidence that did not cover it. Every one was caught by a measurement rather than by review, which is the whole argument for building the measurements first, and that is why it earns a place in the case study rather than being quietly fixed.</p>
+  </div>
+</section>
+
 <section id="tests">
   <div class="section-head">
     <div class="eyebrow">Implementation review</div>
@@ -618,6 +667,7 @@ base rate at ≤10 nM: 31%</div>
       <li>Re-run every existing script and confirm this plan changed none of their output.</li>
       <li>Rebuild twice and confirm every report reproduces byte for byte.</li>
     </ol>
+    <p class="note">All of these ran. <code>tests/test_screen.py</code> adds 17 checks covering the rank statistics on known orderings, the column detection and its refusal, the shortlist's ordering and completeness, and the case study's figures against the data. The suite is 77 tests and passes, skipping to the 5 audit tests under the plain environment. Every report reproduces byte for byte on a second rebuild, which is how both defects above were found.</p>
   </div>
   <div class="basics">
     <div class="label">In plain terms · the check that protects the reader</div>
@@ -631,16 +681,16 @@ base rate at ≤10 nM: 31%</div>
     <h2>Decisions for you</h2>
   </div>
   <div class="decisions">
-    <div class="decision"><span class="k">D26</span><div class="q">Open · Which definition of “active” does the case study use?</div>
+    <div class="decision settled"><span class="k">D26</span><div class="q">Settled · Which definition of “active” does the case study use?</div>
       <p class="rec">Recommendation: report all three and lead with ≤10 nM. At ≤100 nM the ceiling is 1.50× and the result sits on it, which looks like a perfect score and means almost nothing. At ≤10 nM the base rate is 31%, the ceiling is 3.25× and the measured 1.95× is a real result with room to have failed.</p>
     </div>
-    <div class="decision"><span class="k">D27</span><div class="q">Open · Which ranking number leads?</div>
+    <div class="decision settled"><span class="k">D27</span><div class="q">Settled · Which ranking number leads?</div>
       <p class="rec">Recommendation: the per-family figures, +0.30 to +0.44, with the pooled +0.60 shown underneath and explained. The pooled number is a third larger and answers a question no researcher asks. Leading with it would be the most defensible-looking thing in the project and the least honest, and every plan so far has gone the other way.</p>
     </div>
-    <div class="decision"><span class="k">D28</span><div class="q">Open · Is leave-one-out enough, or does M4 need a fresh held series?</div>
+    <div class="decision settled"><span class="k">D28</span><div class="q">Settled · Is leave-one-out enough, or does M4 need a fresh held series?</div>
       <p class="rec">Recommendation: ship leave-one-out, labelled precisely, and do not write a new series for this. It answers “given everything else measured, could we have called this one”, which is a fair question and the one the gate's promise rests on. A fresh series would test generalisation to new chemistry, which the quinoxalines already answered with a no, so a second no would cost a week and teach little.</p>
     </div>
-    <div class="decision"><span class="k">D29</span><div class="q">Open · Command line only, or the API the roadmap mentioned?</div>
+    <div class="decision settled"><span class="k">D29</span><div class="q">Settled · Command line only, or the API the roadmap mentioned?</div>
       <p class="rec">Recommendation: command line. A command that reads a CSV and writes a shortlist demonstrates the whole workflow, and the evidence behind the answer is what makes this project interesting rather than the transport. If you would rather have the API because interviewers expect to see one, say so and it becomes its own small plan.</p>
     </div>
   </div>
@@ -674,7 +724,7 @@ base rate at ≤10 nM: 31%</div>
 </section>
 
 <footer>
-  Ligand · Plan 06 · revision 1 · what it can do, said plainly. Ranking measured by leave-one-out over the frozen cohort at <code>9c1617c</code>; no model was involved and no system was re-run.
+  Ligand · Plan 06 · revision 1 · what it can do, said plainly. Ranking measured by leave-one-out over the frozen cohort; no model was involved and no model call was made by anything in this plan.
 </footer>
 
 </div>

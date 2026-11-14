@@ -11,8 +11,8 @@ outcome for every row.
 
 | Workflow | Requests | Outcomes correct | Refusals preserved | Faithful | Median latency | Cost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Fixed | 3 | 18 / 18 | 9 / 9 | yes | 2.0 ms | $0.0000 |
-| Agent | 9 | 54 / 54 | 27 / 27 | NO | 10944.4 ms | $0.0128 |
+| Fixed | 3 | 18 / 18 | 9 / 9 | yes | < 50 ms | $0.0000 |
+| Agent | 9 | 54 / 54 | 27 / 27 | NO | 10,944 ms | $0.0128 |
 
 ## Per request
 
@@ -41,7 +41,7 @@ The checks still rejected 1 of 9 runs, for this reason:
 
 The compound is right and the similarity is right; they are written into a field typed for identifiers. It is a formatting slip rather than a fabrication, and it appeared in some runs and not others with the prompt and temperature unchanged.
 
-The fixed workflow answers in 2 ms for nothing. The agent takes about 11 seconds and costs money, and on these requests it added nothing the tools were not already doing, because the chemistry in input handling is deterministic and lives in `validate_structures`.
+The fixed workflow answers in milliseconds for nothing. The agent takes about 11 seconds and costs money, and on these requests it added nothing the tools were not already doing, because the chemistry in input handling is deterministic and lives in `validate_structures`.
 
 **On this task the fixed workflow wins.** That outcome was written into Plan 05 before either was built. Tuning the prompt to clear the remaining check would not change it: the agent would still cost a few thousand times more for an answer the fixed workflow already gets right.
 

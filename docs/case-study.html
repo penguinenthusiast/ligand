@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ligand · A compound workbench that mostly says no</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+/* Layout: sticky table of contents on the left (220px) + one reading column with wide diagram panels.
+   Stacks to a single column under 960px, with the contents list moved above the page.
+   Palette follows Ligand's roadmap colour (#446e4e moss green) with a cool, blue-biased neutral. */
+:root {
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --fg: #1d2a33;
+  --muted: #5a6b78;
+  --line: #cfd8e0;
+  --accent: #446e4e;
+  --accent-wash: #e5ebda;
+  --done: #2f7a5b;
+  --done-wash: #e1f0e8;
+  --warn: #9a6a12;
+  --warn-wash: #f6ecd8;
+  --learn: #6b4f8a;
+  --learn-wash: #efe9f6;
+  --code-bg: #eef2f6;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12181d; --surface: #1a2229; --fg: #e3e9ee; --muted: #9aabb8; --line: #33414c;
+    --accent: #aad0a4; --accent-wash: #22382d; --done: #74c39e; --done-wash: #1d3329;
+    --warn: #e0b45e; --warn-wash: #3a2f1a; --learn: #c3a9e3; --learn-wash: #2b2337;
+    --code-bg: #1f2931; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12181d; --surface: #1a2229; --fg: #e3e9ee; --muted: #9aabb8; --line: #33414c;
+  --accent: #aad0a4; --accent-wash: #22382d; --done: #74c39e; --done-wash: #1d3329;
+  --warn: #e0b45e; --warn-wash: #3a2f1a; --learn: #c3a9e3; --learn-wash: #2b2337;
+  --code-bg: #1f2931; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 24px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 400 16px/1.6 var(--sans);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 80px;
+}
+.shell { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; }
+.page { display: grid; gap: 64px; min-width: 0; }
+.prose { max-width: 70ch; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(2rem, 5vw, 2.75rem); }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.15rem; }
+p { margin: 0; }
+.eyebrow { font: 500 0.75rem/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+code, .mono { font-family: var(--mono); font-size: 0.88em; }
+code { background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a.term { color: inherit; text-decoration: underline dotted var(--learn); text-underline-offset: 3px; }
+a.term:hover { color: var(--learn); }
+
+section { display: grid; gap: 20px; }
+.section-head { display: grid; gap: 8px; }
+.lede { font-size: 1.1rem; color: var(--muted); max-width: 65ch; }
+
+/* Table of contents */
+nav.toc { position: sticky; top: max(24px, env(safe-area-inset-top, 0px)); align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; display: grid; gap: 14px; font-size: 0.9rem; }
+nav.toc .eyebrow { padding-left: 12px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav.toc ol ol { padding-left: 14px; margin-top: 2px; }
+nav.toc a { display: block; padding: 5px 12px; border-left: 2px solid var(--line); color: var(--muted); text-decoration: none; line-height: 1.35; }
+nav.toc a:hover { color: var(--fg); border-left-color: var(--muted); }
+nav.toc a.active { color: var(--accent); border-left-color: var(--accent); font-weight: 500; }
+nav.toc .toc-status { margin-left: 12px; }
+@media (max-width: 960px) {
+  .shell { grid-template-columns: 1fr; gap: 32px; }
+  nav.toc { position: static; max-height: none; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 12px; }
+  nav.toc > ol { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+}
+@media (max-width: 520px) { nav.toc > ol { grid-template-columns: 1fr; } }
+
+/* Header */
+header.top { display: grid; gap: 18px; border-bottom: 1px solid var(--line); padding-bottom: 32px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 24px; font: 400 0.85rem/1.4 var(--mono); color: var(--muted); align-items: center; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font: 500 0.75rem/1 var(--mono); letter-spacing: 0.04em;
+  padding: 6px 10px; border-radius: 999px; border: 1px solid currentColor; }
+.pill.wait { color: var(--warn); background: var(--warn-wash); }
+.pill.approved { color: var(--done); background: var(--done-wash); }
+.pill.later { color: var(--muted); border-style: dashed; }
+
+/* Reading guide */
+.guide { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.guide > div { display: grid; gap: 6px; align-content: start; padding: 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
+.guide b { font-weight: 600; }
+.guide small { color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+@media (max-width: 760px) { .guide { grid-template-columns: 1fr; } }
+
+/* Beginner callout */
+.basics { border: 1px solid var(--learn); background: var(--learn-wash); border-radius: 10px; padding: 16px 18px; display: grid; gap: 8px; max-width: 78ch; }
+.basics .label { font: 500 0.72rem/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--learn); }
+.basics p { font-size: 0.95rem; }
+.basics p + p { margin-top: 2px; }
+
+/* Milestone track */
+.track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.ms { border-top: 3px solid var(--line); padding-top: 12px; display: grid; gap: 6px; align-content: start; }
+.ms.now { border-color: var(--accent); }
+.ms.done { border-color: var(--done); }
+.ms b { font: 500 0.8rem/1.2 var(--mono); color: var(--muted); }
+.ms span { font-weight: 600; }
+.ms small { color: var(--muted); font-size: 0.85rem; line-height: 1.45; }
+@media (max-width: 640px) { .track { grid-template-columns: 1fr 1fr; } }
+
+/* Diagram panels */
+figure { margin: 0; display: grid; gap: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; overflow-x: auto; }
+.panel svg { display: block; width: 100%; min-width: 760px; height: auto; }
+.panel.narrow svg { min-width: 520px; }
+figcaption { color: var(--muted); font-size: 0.9rem; max-width: 75ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.85rem; color: var(--muted); }
+.legend i { display: inline-block; width: 22px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; border: 1.5px solid var(--line); }
+.legend i.done { background: var(--done-wash); border-color: var(--done); }
+.legend i.now { background: var(--accent-wash); border-color: var(--accent); }
+.legend i.later { background: var(--surface); border-style: dashed; border-color: var(--muted); }
+.legend i.ext { background: var(--code-bg); border-color: var(--line); }
+
+/* SVG node styles: every colour comes from tokens */
+svg text { fill: var(--fg); font-family: var(--sans); font-size: 13px; }
+svg .t-title { font-weight: 600; font-size: 13.5px; }
+svg .t-sub { fill: var(--muted); font-size: 11.5px; }
+svg .t-tag { fill: var(--muted); font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.04em; }
+svg .t-edge { fill: var(--muted); font-size: 11.5px; font-style: italic; }
+svg .n rect { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .n.done rect { fill: var(--done-wash); stroke: var(--done); stroke-dasharray: none; }
+svg .n.now rect { fill: var(--accent-wash); stroke: var(--accent); stroke-width: 2; stroke-dasharray: none; }
+svg .n.ext rect { fill: var(--code-bg); stroke: var(--line); stroke-dasharray: none; }
+svg .e { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+svg .e.dash { stroke-dasharray: 4 4; }
+svg .e.accent { stroke: var(--accent); stroke-width: 2; }
+svg .arrow { fill: var(--muted); }
+svg .arrow.accent { fill: var(--accent); }
+svg .zone { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+svg .badge circle { fill: var(--fg); }
+svg .badge text { fill: var(--bg); font-family: var(--mono); font-size: 10.5px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+
+/* Step-by-step walkthrough under each diagram */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; }
+.steps li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: start; }
+.steps .k { width: 22px; height: 22px; border-radius: 50%; background: var(--fg); color: var(--bg); font: 500 0.7rem/22px var(--mono); text-align: center; margin-top: 1px; }
+.steps b { font-weight: 600; }
+.steps p { font-size: 0.93rem; color: var(--fg); }
+.steps p span { color: var(--muted); }
+@media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+
+/* Two-column grid */
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+@media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.card ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+.note { font-size: 0.9rem; color: var(--muted); }
+
+/* Finding ladder */
+.ladder { display: grid; }
+.rung { display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px; align-items: start; padding: 16px 0; border-top: 1px solid var(--line); }
+.rung:last-child { border-bottom: 1px solid var(--line); }
+.rung .num { font: 500 1.6rem/1 var(--serif); color: var(--accent); }
+.rung.later .num { color: var(--muted); }
+.rung h3 { margin-bottom: 4px; }
+.rung p { color: var(--muted); font-size: 0.93rem; }
+.err { font: 400 0.8rem/1.5 var(--mono); background: var(--code-bg); border-radius: 6px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--fg); }
+.err b { color: var(--warn); font-weight: 500; }
+@media (max-width: 720px) { .rung { grid-template-columns: 40px minmax(0, 1fr); } .rung .err { grid-column: 2; } }
+
+/* Tables */
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.92rem; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 0.75rem/1.3 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); background: var(--code-bg); }
+tr:last-child td { border-bottom: none; }
+@media (max-width: 600px) {
+  #evidence table, #rule table { min-width: 0; }
+  #evidence th, #evidence td, #rule th, #rule td { padding: 8px 6px; }
+  #evidence th, #rule th { overflow-wrap: anywhere; }
+}
+td.tag { white-space: nowrap; font-family: var(--mono); font-size: 0.82rem; color: var(--muted); }
+td.num { text-align: right; font-family: var(--mono); font-size: 0.85rem; white-space: nowrap; }
+
+pre { margin: 0; font: 400 0.84rem/1.6 var(--mono); background: var(--code-bg); border-radius: 10px; padding: 16px 18px; overflow-x: auto; color: var(--fg); }
+pre .c { color: var(--muted); }
+pre .new { color: var(--accent); font-weight: 500; }
+
+/* Decisions */
+.decisions { display: grid; gap: 12px; }
+.decision { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; padding: 16px 18px; border: 1px solid var(--line); border-left: 4px solid var(--warn); border-radius: 8px; background: var(--surface); }
+.decision.settled { border-left-color: var(--done); }
+.decision .q { font-weight: 600; }
+.decision .rec { grid-column: 2; color: var(--muted); font-size: 0.93rem; }
+.decision .k { font: 500 0.8rem/1.6 var(--mono); color: var(--warn); }
+.decision.settled .k { color: var(--done); }
+
+/* Glossary */
+dl.glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 0; }
+dl.glossary div { padding: 12px 0; border-top: 1px solid var(--line); scroll-margin-top: 24px; }
+dl.glossary div:target { background: var(--learn-wash); outline: 1px solid var(--learn); border-radius: 6px; padding-inline: 10px; }
+dl.glossary dt { font-weight: 600; }
+dl.glossary dd { margin: 2px 0 0; color: var(--muted); font-size: 0.93rem; }
+@media (max-width: 760px) { dl.glossary { grid-template-columns: 1fr; } }
+
+footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 20px; }
+
+figure > .panel { padding-inline: 14px; }
+.panel[tabindex]:focus-visible { outline-offset: 3px; }
+details.card { display: block; padding: 12px 16px; }
+details.card summary { cursor: pointer; font-weight: 600; }
+details.card[open] summary { margin-bottom: 10px; }
+section li a, td a { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="arrow" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="arrow accent" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="Contents">
+  <div class="eyebrow">Contents</div>
+  <ol><li><a href="#overview">Overview</a></li><li><a href="#decision">The decision</a></li><li><a href="#data">The data</a></li><li><a href="#baselines">The baselines</a></li><li><a href="#gate">The gate</a></li><li><a href="#agent">The agent</a></li><li><a href="#can">What it can do</a></li><li><a href="#cannot">What it cannot do</a></li><li><a href="#wrong">Where I was wrong</a></li><li><a href="#next">What I would do next</a></li><li><a href="#try">Try it</a></li></ol>
+  <span class="pill approved toc-status">M1–M4 complete</span>
+</nav>
+
+<div class="page">
+
+<header class="top" id="overview">
+  <div class="eyebrow">Project 02 · Ligand · Case study</div>
+  <h1>A compound workbench that mostly says no</h1>
+  <p class="lede">Ligand helps a discovery scientist choose which compounds to put in the next experiment against wild-type EGFR. It gives a potency estimate for a compound that resembles something it has measured, and for everything else it returns the measured analogues it has and no number. Most of the engineering went into knowing which case you are in.</p>
+  <div class="meta"><span class="pill approved">M1–M4 complete</span><span>13 Nov 2026</span><span>Python · RDKit · ChEMBL · a bounded LLM agent</span></div>
+  <div class="card" style="border-left:4px solid var(--accent)">
+    <h3 style="margin:0">What Ligand promises</h3>
+    <p>Ligand estimates potency for a compound that belongs to a chemotype it holds, measured under one assay protocol. For anything else it returns the measured analogues it does have, names the chemotypes it holds, and gives no number. It never reports a compound as inactive.</p>
+    <p class="note">Every clause of that is a measurement rather than an intention, and each one is checked in the sections below.</p>
+  </div>
+</header>
+
+<section id="decision">
+  <div class="section-head">
+    <div class="eyebrow">1</div>
+    <h2>The decision it supports</h2>
+  </div>
+  <p class="prose">A medicinal chemist has room for a handful of compounds in the next screening run. They want to know which are worth the slot, and what is already known about each one. That is the whole scope: <b>one target, one protein form, one assay protocol, one endpoint</b>.</p>
+  <p class="prose">Narrowing it that far was the first real decision. Pooling EGFR measurements across assay formats would have produced a bigger dataset and a worse one, because the same compound measured under different conditions can differ by more than a hundredfold. That is not a hypothetical: it is measured below.</p>
+  <div class="basics">
+    <div class="label">In plain terms · what an IC50 is</div>
+    <p>The concentration of a compound that halves an enzyme's activity under stated conditions. Lower means more potent. It is reported here as pIC50, the negative log of the molar concentration, so larger means more potent and a difference of 1.0 is a tenfold change.</p>
+  </div>
+</section>
+
+<section id="data">
+  <div class="section-head">
+    <div class="eyebrow">2</div>
+    <h2>The data, and what it cost to trust it</h2>
+  </div>
+  <p class="prose">Three ChEMBL searches found <b>503 assays</b> for human EGFR. Thirteen were reviewed by hand against the papers behind them; three matched the reference protocol closely enough to pool. Every activity row in those thirteen was audited: <b>245 rows</b>, each given one disposition and a reason, against a snapshot frozen with checksums so the audit can be rerun years later and get the same answer.</p>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="From records to cohort">
+    <table>
+      <thead><tr><th></th><th>Count</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr><td class="tag">Discovered</td><td class="num">503</td><td>assays matching the search terms</td></tr>
+        <tr><td class="tag">Reviewed</td><td class="num">13</td><td>read against their source methods by hand</td></tr>
+        <tr><td class="tag">Audited</td><td class="num">245</td><td>activity rows, each with a disposition and reasons</td></tr>
+        <tr><td class="tag">Cohort</td><td class="num">82</td><td>analogues across four chemotypes, one protocol</td></tr>
+        <tr><td class="tag">Training</td><td class="num">48</td><td>traced to a published compound table, 43 exact values and 5 measured failures</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose">The gap between 82 and 48 is the point. A compound only trains if its value was traced to a table in the paper, not merely to a database row. Thirty-four compounds sit in the cohort without that provenance because their papers are paywalled, and they are kept out of the set the gate is calibrated on.</p>
+
+  <div class="basics">
+    <div class="label">In plain terms · why a database row is not a source</div>
+    <p>ChEMBL is curated from papers, and curation can lose context. Two values in this cohort disagree between ChEMBL and the authors' own supplementary file; one compound exists in ChEMBL under an assay whose paper never lists it. Each was caught by reading the table, and each is recorded rather than quietly dropped.</p>
+  </div>
+
+  <h3 style="margin:8px 0 0">The cohort has no failures, which turned out to matter</h3>
+  <p class="prose">Published medicinal chemistry is mostly compounds that worked. The audit originally discarded censored measurements — results reported as “greater than 10,000 nM”, meaning the compound did nothing — because they are not numbers you can average. That left a cohort in which <b>nothing had ever failed</b>, so nothing built on it could recognise failure.</p>
+  <p class="prose">Keeping them changed the label type throughout: a label is now a value <em>and</em> a relation, and a limit never enters a mean. It also surfaced a bug immediately. The first run set the system's “weakest measured potency” to the failures' own bound, reading “weaker than 10 µM” as “exactly 10 µM” — precisely the contamination the decision was meant to prevent.</p>
+</section>
+
+<section id="baselines">
+  <div class="section-head">
+    <div class="eyebrow">3</div>
+    <h2>Two baselines, and the dull one kept winning</h2>
+  </div>
+  <p class="prose">Two rules, compared by holding out each chemical series in turn: predict the <b>training median</b> for everything, or copy the potency of the <b>nearest measured analogue</b> by fingerprint similarity.</p>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Baseline comparison">
+    <table>
+      <thead><tr><th>Held-out series</th><th>Median MAE</th><th>Neighbor MAE</th></tr></thead>
+      <tbody>
+        <tr><td class="tag">Indazoles</td><td class="num">0.713</td><td class="num">0.722</td></tr>
+        <tr><td class="tag">Pyrazolopyrimidines</td><td class="num">1.261</td><td class="num">1.047</td></tr>
+        <tr><td class="tag">Reversible aminopyrimidines</td><td class="num">1.621</td><td class="num">1.197</td></tr>
+        <tr><td class="tag">Pyridinylimidazoles</td><td class="num">0.580</td><td class="num">1.016</td></tr>
+        <tr><td class="tag"><b>Pooled</b></td><td class="num"><b>0.949</b></td><td class="num"><b>0.987</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose">For four milestones the median — a rule with no chemistry in it at all — matched or beat the structure-based one. Predicting the middle of the training set is hard to beat when every test compound is far from everything you have measured, and treating that as the bar to clear shaped every decision after it.</p>
+  <div class="basics">
+    <div class="label">In plain terms · why a trivial baseline is worth keeping</div>
+    <p>If a sophisticated method cannot beat "always guess the average", the sophistication is decoration. Reporting both side by side for the life of the project meant that question was never quietly dropped.</p>
+  </div>
+</section>
+
+<section id="gate">
+  <div class="section-head">
+    <div class="eyebrow">4</div>
+    <h2>The gate: knowing when to say nothing</h2>
+  </div>
+  <p class="prose">The obvious way to make a model safer is to let it decline when a compound is unlike its training data. Before building that, I checked whether the premise held in this data. It does not: across the held-out predictions, the similarity of a compound's nearest analogue had <b>no useful relationship with how wrong the prediction was</b> (Spearman −0.04).</p>
+  <p class="prose">What the data does support is narrower and sharper. Measured across all 3,321 pairs in the cohort:</p>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Similarity structure">
+    <table>
+      <thead><tr><th></th><th>Pairs</th><th>Range</th><th>Clearing the 0.70 threshold</th></tr></thead>
+      <tbody>
+        <tr><td class="tag">Within a chemotype</td><td class="num">901</td><td class="num">0.126 – 0.926</td><td class="num">233</td></tr>
+        <tr><td class="tag">Across chemotypes</td><td class="num">2,420</td><td class="num">0.050 – 0.468</td><td class="num"><b>0</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose"><b>Not one cross-chemotype pair reaches the threshold.</b> So the gate is not grading similarity on a scale — it is a membership test, asking whether a compound belongs to a family already measured. That makes coverage a count of families rather than a quantity to improve gradually, and it is why Ligand currently answers for three chemotypes and declines everything else.</p>
+  <p class="prose">Tested on a chemical series it had never seen, thirteen quinoxalines from a later paper, the gate declined all thirteen. Before the gate existed, both baselines had contradicted all seven of that paper's “inactive” results. After it, none reached a user.</p>
+  <div class="basics">
+    <div class="label">In plain terms · a refusal is a product feature</div>
+    <p>A tool that answers every question is easy to build and easy to distrust. A tool that answers a third of them, and tells you which third and why, is one a chemist can decide how much to lean on. The whole system is arranged so that a refusal is decided by code against measured evidence, upstream of anything that writes prose.</p>
+  </div>
+</section>
+
+<section id="agent">
+  <div class="section-head">
+    <div class="eyebrow">5</div>
+    <h2>The agent, and the workflow that beat it</h2>
+  </div>
+  <p class="prose">An LLM agent assembles the shortlist through three typed tools: validate structures, score them through the gate, look up the evidence. The gate runs <em>inside</em> the scoring tool, so a refusal reaches the agent already decided and no wording can turn it into a number. The submitted shortlist is then checked against the tool results: a potency that was never scored, a citation never looked up, a dropped row or a claim of inactivity fails the run and keeps the trace.</p>
+  <p class="prose">It is compared against a fixed workflow that calls the same tools in a fixed order with no model at all. Three requests, the agent run three times each.</p>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Agent against the fixed workflow">
+    <table>
+      <thead><tr><th>Workflow</th><th>Runs</th><th>Outcomes</th><th>Refusals preserved</th><th>Faithful runs</th><th>Latency</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td class="tag">Fixed</td><td class="num">3</td><td class="num">18 / 18</td><td class="num">9 / 9</td><td class="num">3 / 3</td><td class="num">3 ms</td><td class="num">$0.0000</td></tr>
+        <tr><td class="tag">Agent</td><td class="num">9</td><td class="num">54 / 54</td><td class="num">27 / 27</td><td class="num">8 / 9</td><td class="num">10,944 ms</td><td class="num">$0.0128</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose">The agent never got the science wrong — every outcome matched the gate, every refusal survived, no potency was invented and nothing was called inactive. It also added nothing the tools were not already doing, took about three thousand times longer and cost money. <b>On this task the fixed workflow wins</b>, and that was written down as an acceptable outcome before either was built.</p>
+  <div class="basics">
+    <div class="label">In plain terms · why build the agent at all, then</div>
+    <p>Because "an LLM would help here" is a claim, and the cheap way to test it is to build the boring version first and see whether the clever one beats it. The answer was no for this workflow, which is worth more than a demonstration that always works: it says where the model belongs and where it is decoration.</p>
+  </div>
+</section>
+
+<section id="can">
+  <div class="section-head">
+    <div class="eyebrow">6</div>
+    <h2>What it can do</h2>
+  </div>
+  <p class="prose">Inside a chemotype it holds, the order Ligand produces corresponds to measured potency. Leave-one-out over the training cohort, keeping the 39 compounds the gate answers for:</p>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Ranking inside each chemotype">
+    <table>
+      <thead><tr><th>Chemotype</th><th>Compounds</th><th>Spearman</th><th>Mean error (pIC50)</th></tr></thead>
+      <tbody>
+        <tr><td class="tag">Pyrazolopyrimidines</td><td class="num">18</td><td class="num">+0.412</td><td class="num">0.464</td></tr>
+        <tr><td class="tag">Indazoles</td><td class="num">15</td><td class="num">+0.302</td><td class="num">0.886</td></tr>
+        <tr><td class="tag">Reversible aminopyrimidines</td><td class="num">6</td><td class="num">+0.441</td><td class="num">0.748</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose">Pooled across all three the figure is <b>+0.601</b>, and that number flatters by about a third: part of the agreement in a pooled list comes from placing a <em>family</em> correctly rather than a <em>compound</em>. A researcher is always already inside one family, so the per-chemotype figures are the ones that describe what they would experience. They are weak to moderate — the order is informative, not reliable.</p>
+  <p class="prose">Enrichment tells the same story once it is measured against its ceiling. Two thirds of the cohort is already potent, so at the conventional cut-off no ranking can beat chance by more than 1.50×, and scoring exactly 1.50× proves little. At a stricter definition of active, 10 nM or better, the base rate falls to 31%, the ceiling rises to 3.25×, and the top five come in at <b>1.95×</b>.</p>
+  <div class="basics">
+    <div class="label">In plain terms · ranking matters more than accuracy here</div>
+    <p>A chemist does not need the predicted number to be right. They need the good compounds near the top. A system can be wrong about every potency by the same amount and still order them perfectly, which would be useful; or have a respectable average error and shuffle the order, which would not. So the order is what gets measured.</p>
+  </div>
+  <p class="prose note">This is leave-one-out inside the cohort. It answers “given everything else measured, could Ligand have called this one?” — the question the gate's promise rests on. It is not a test of new chemistry; that question was answered by the quinoxalines, and the answer was no.</p>
+</section>
+
+<section id="cannot">
+  <div class="section-head">
+    <div class="eyebrow">7</div>
+    <h2>What it cannot do</h2>
+  </div>
+  <div class="card"><ul>
+    <li><b>Serve unfamiliar chemistry.</b> Three chemotypes, and nothing outside them reaches the gate's threshold. A new series gets measured analogues and no number.</li>
+    <li><b>Recognise an inactive compound.</b> The cohort holds five measured failures, far too few to tell weak from inactive, so Ligand never says a compound is inactive.</li>
+    <li><b>Travel between laboratories.</b> Every measurement comes from one protocol, and shared control compounds shift 4.8× to 176× between labs — larger than the model's own error.</li>
+    <li><b>Claim independence.</b> The three training chemotypes come from one research group. Coverage and independence are different problems, and only the first has been addressed.</li>
+    <li><b>Generalise across families.</b> Four series holdouts, and nothing transfers.</li>
+  </ul></div>
+  <p class="prose">Most of these are properties of the available data rather than of the code, which is the honest summary of the project: the hard part was establishing what public measurements can support, and the answer was narrower than it first looked.</p>
+</section>
+
+<section id="wrong">
+  <div class="section-head">
+    <div class="eyebrow">8</div>
+    <h2>Where I was wrong</h2>
+    <p class="prose">Each of these was caught by a measurement rather than by review, which is the argument for building the measurements first.</p>
+  </div>
+  <div class="ladder">
+    <div class="rung">
+      <div class="num">1</div>
+      <div>
+        <h3>The gate's acceptance rule was ill-posed</h3>
+        <p>It chose the lowest similarity threshold whose compounds were predicted well enough. Every candidate below 0.655 selected the same compounds and reported the same error, so the rule returned a threshold on evidence that described only close analogues. Fixed by restricting candidates to the range the calibration actually covers.</p>
+      </div>
+      <div class="err">rule would have returned
+  <b>0.20</b>
+evidence only covered
+  0.655 and above</div>
+    </div>
+    <div class="rung">
+      <div class="num">2</div>
+      <div>
+        <h3>I predicted the added failures would reach almost nothing</h3>
+        <p>Inside the cohort they became the nearest analogue for 2 of 43 compounds, as expected. On the held series they became the nearest for 12 of 13, because nothing there is close to anything either way and at that distance the ranking is near arbitrary.</p>
+      </div>
+      <div class="err">nearest analogue is a failure
+  training     2 / 43
+  held series  <b>12 / 13</b></div>
+    </div>
+    <div class="rung">
+      <div class="num">3</div>
+      <div>
+        <h3>A check of mine rejected correct work</h3>
+        <p>The agent cited a ChEMBL assay identifier that the evidence tool had returned, and the validator refused it because its list of citable fields was incomplete. The agent was right and the guard was wrong — the failure mode that quietly erodes trust in a guard.</p>
+      </div>
+      <div class="err">rejected a valid citation
+  assay_id missing from
+  the allowed set</div>
+    </div>
+    <div class="rung">
+      <div class="num">4</div>
+      <div>
+        <h3>Numbers typed into prose drifted twice</h3>
+        <p>Every figure computed in code stayed correct for five milestones. Figures typed into a README and into two generated reports went stale when the cohort grew, because nothing was checking them. Both are now verified by tests that read the prose back and compare it with the data.</p>
+      </div>
+      <div class="err">drifted
+  "43 training analogues"
+  while the cohort held <b>48</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="next">
+  <div class="section-head">
+    <div class="eyebrow">9</div>
+    <h2>What I would do next</h2>
+  </div>
+  <div class="card"><ul>
+    <li><b>Get two paywalled compound tables.</b> A fourth chemotype already sits in the cohort without publication provenance, so it cannot train and the gate cannot answer for it. This is a library request, not an engineering task, and it is the cheapest real improvement available.</li>
+    <li><b>Add an independent protocol group.</b> Keep it separate and never pooled, and measure how far a prediction travels between laboratories. This is the largest open question about whether any of this is useful outside one group's bench.</li>
+    <li><b>Find measured inactives.</b> Until the cohort contains compounds that genuinely failed, nothing built on it can learn to recognise failure, and the weak end stays a refusal.</li>
+    <li><b>Write a fresh held-out series</b> before claiming anything new. The quinoxalines have been used twice and are spent.</li>
+  </ul></div>
+  <p class="prose">A learned model is deliberately not on that list. With four chemotypes from one group and nothing transferring between families, the binding constraint is the evidence, not the algorithm.</p>
+</section>
+
+<section id="try">
+  <div class="section-head">
+    <div class="eyebrow">10</div>
+    <h2>Try it</h2>
+  </div>
+  <pre>git clone &lt;repo&gt; &amp;&amp; cd ligand
+
+<span class="c"># rebuild the audit and the cohort from the frozen snapshot</span>
+uv run --offline ligand audit
+uv run --offline python scripts/egfr_coverage.py
+
+<span class="c"># what chemistry it holds, and whether it can rank</span>
+uv run --python 3.12 --script scripts/egfr_coverage_map.py
+uv run --python 3.12 --script scripts/egfr_retrospective.py
+
+<span class="c"># screen a messy spreadsheet and export a shortlist</span>
+uv run --python 3.12 --script scripts/egfr_screen.py data/screens/example-screen.csv</pre>
+  <p class="prose">Every report regenerates byte for byte from the frozen snapshot. The whole project's model spend, including the agent comparison, is <b>$0.036</b>.</p>
+  <p class="prose"><a href="plans/plan-01-scope-audit.html">Plan 01</a> · <a href="plans/plan-02-abstention.html">02</a> · <a href="plans/plan-03-censored-labels.html">03</a> · <a href="plans/plan-04-coverage.html">04</a> · <a href="plans/plan-05-agent.html">05</a> · <a href="plans/plan-06-evaluate.html">06</a> · <a href="research-brief.md">Research brief</a></p>
+</section>
+
+</div>
+</div>
+
+<script>
+// Highlight the contents entry for the section currently in view.
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  var targets = Object.keys(byId).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+  var visible = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    var current = targets.filter(function (t) { return visible[t.id]; }).pop();
+    if (!current) return;
+    links.forEach(function (a) { a.classList.remove('active'); });
+    byId[current.id].classList.add('active');
+  }, { rootMargin: '0px 0px -65% 0px' });
+  targets.forEach(function (t) { io.observe(t); });
+})();
+</script>
+</body>
+</html>

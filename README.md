@@ -4,7 +4,7 @@ Ligand is a compound-screening workbench for discovery research.
 
 > **What Ligand promises.** Ligand estimates potency for a compound that belongs to a chemotype it holds, measured under one assay protocol. For anything else it returns the measured analogues it does have, names the chemotypes it holds, and gives no number. It never reports a compound as inactive.
 
-Every clause of that promise is a measurement, checked in the [coverage map](reports/egfr-coverage-map.md). Today the gate can answer for three chemotypes: indazoles, pyrazolopyrimidines and reversible aminopyrimidines.
+**Start with the [case study](docs/case-study.html)**, which covers the whole project in about ten minutes. Every clause of the promise above is a measurement, checked in the [coverage map](reports/egfr-coverage-map.md). Today the gate can answer for three chemotypes: indazoles, pyrazolopyrimidines and reversible aminopyrimidines.
 
 The target is wild-type EGFR, chosen in the first milestone by comparing public ChEMBL assays for EGFR, BRAF and CDK2 to find one protein form and assay context that could support a predictive baseline. The cohort now holds 82 analogues across four chemotypes, measured under a single protocol. Each build step has an HTML plan that was approved before any code was written: [01 scope and audit](docs/plans/plan-01-scope-audit.html), [02 the coverage gate](docs/plans/plan-02-abstention.html), [03 censored labels](docs/plans/plan-03-censored-labels.html), [04 chemical coverage](docs/plans/plan-04-coverage.html), [05 the research agent](docs/plans/plan-05-agent.html).
 
@@ -107,6 +107,22 @@ A fixed workflow calls the same tools in a fixed order with no model, and is the
 The agent never got the science wrong: every outcome matched the gate and every refusal survived. The one rejected run wrote a similarity into a field typed for identifiers, which is a formatting slip rather than a fabrication. **On this task the fixed workflow wins**, which Plan 05 recorded as a legitimate outcome before either was built. [Comparison](reports/agent-vs-fixed.md) · [Requests](data/requests) · [Traces](runs/traces)
 
 The agent needs an OpenRouter key in `ligand/.env`, which is git-ignored. Spending is capped at $5 in `scripts/agent/client.py` and a run that would exceed it does not start; the comparison above cost $0.036 in total. Every call is cached, so repeating a run is free, and a cached re-run will not overwrite the trace that holds the live timing.
+
+## Screen a spreadsheet
+
+```sh
+uv run --python 3.12 --script scripts/egfr_screen.py data/screens/example-screen.csv
+```
+
+[Plan 06](docs/plans/plan-06-evaluate.html) adds the demonstration. A CSV arrives with whatever columns the sender chose; the command finds the structure column, or stops and names the columns it did find rather than screening the wrong one. On the example spreadsheet, 5 of 14 rows get an estimate and the other 9 appear below them with the reason attached: nothing is dropped. [Shortlist](reports/egfr-shortlist.md) · [As CSV](reports/egfr-shortlist.csv)
+
+## Can it rank?
+
+```sh
+uv run --python 3.12 --script scripts/egfr_retrospective.py
+```
+
+A scientist does not need an accurate potency, they need the right compounds at the top. Inside a chemotype Ligand holds, the order it produces correlates with measured potency at Spearman +0.30 to +0.44 — informative rather than reliable. Pooling the three chemotypes gives +0.601, and that figure flatters by about a third, because part of the agreement comes from placing a family rather than a compound. Enrichment is reported beside the ceiling the base rate allows. [Retrospective](reports/egfr-retrospective.md)
 
 ## Tests
 

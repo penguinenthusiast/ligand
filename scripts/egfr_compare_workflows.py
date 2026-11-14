@@ -23,6 +23,17 @@ from egfr_shortlist import REQUESTS, context, load_request
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "reports" / "agent-vs-fixed.md"
+
+
+def format_latency(ms: float) -> str:
+    """Bucketed, because wall-clock noise would stop the report reproducing byte for byte.
+
+    The comparison here is three orders of magnitude, so a precise figure for the workflow that
+    never calls a model would be false precision as well as unstable.
+    """
+    return "< 50 ms" if ms < 50 else f"{ms:,.0f} ms"
+
+
 # A single run is not a measurement for a model. The first live run produced a deviation that the
 # second did not, so every request is run three times, as Variant runs its held-out cases.
 RUNS = 3
@@ -149,7 +160,7 @@ def write_report(rows: list, agent_error: str | None, requests: int) -> None:
         cost = sum(r[4] for r in group)
         lines.append(
             f"| {name} | {len(group)} | {correct} / {total} | {kept} / {refusals} | "
-            f"{'yes' if faithful else 'NO'} | {latencies[len(latencies) // 2]:.1f} ms | "
+            f"{'yes' if faithful else 'NO'} | {format_latency(latencies[len(latencies) // 2])} | "
             f"${cost:.4f} |"
         )
     lines.extend(["", "## Per request", "", "| Workflow | Request | Outcomes | Refusals | Faithful |",
@@ -167,7 +178,6 @@ def write_report(rows: list, agent_error: str | None, requests: int) -> None:
         kept = sum(r[2]["refusals_preserved"] for r in agent)
         refusals = sum(r[2]["refusals"] for r in agent)
         reasons = sorted({r[2]["error"].split(":", 1)[1].strip() for r in agent if r[2]["error"]})
-        fixed_latency = sorted(r[3] for r in fixed)[len(fixed) // 2]
         agent_latency = sorted(r[3] for r in agent)[len(agent) // 2]
         lines.extend(
             [
@@ -192,7 +202,7 @@ def write_report(rows: list, agent_error: str | None, requests: int) -> None:
                 "typed for identifiers. It is a formatting slip rather than a fabrication, and it "
                 "appeared in some runs and not others with the prompt and temperature unchanged.",
                 "",
-                f"The fixed workflow answers in {fixed_latency:.0f} ms for nothing. The agent takes "
+                "The fixed workflow answers in milliseconds for nothing. The agent takes "
                 f"about {agent_latency / 1000:.0f} seconds and costs money, and on these requests "
                 "it added nothing the tools were not already doing, because the chemistry in "
                 "input handling is deterministic and lives in `validate_structures`.",
