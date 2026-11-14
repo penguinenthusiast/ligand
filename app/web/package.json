@@ -7,7 +7,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "build:fixtures": "VITE_FIXTURES=1 vite build --outDir dist-static"
+    "build:fixtures": "VITE_FIXTURES=1 vite build --base=./ --outDir dist-static && node tools/artifact-page.mjs dist-static"
   },
   "type": "module",
   "dependencies": {

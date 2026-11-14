@@ -148,7 +148,7 @@ uv run python scripts/build_fixtures.py
 cd app/web && npm run build:fixtures
 ```
 
-Decision D34: hosting the live API needs a machine with RDKit and the cohort snapshot, so the three screens also build as a static copy that serves the API's own frozen answers from `app/web/src/fixtures/`. The fixtures are measured output rather than a mock-up, a test fails if they stop matching what the API returns, and the interface says plainly that your own spreadsheet cannot be screened there.
+Decision D34: hosting the live API needs a machine with RDKit and the cohort snapshot, so the screens also build as a static copy that serves the API's own frozen answers from `app/web/src/fixtures/`. The second command also writes `dist-static/page.html`, the same page as a fragment, for hosts that supply their own document skeleton. The fixtures are measured output rather than a mock-up, a test fails if they stop matching what the API returns, and the interface says plainly that your own spreadsheet cannot be screened there.
 
 ## Tests
 
