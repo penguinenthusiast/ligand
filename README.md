@@ -160,6 +160,6 @@ uv run python -m unittest discover -s tests
 cd app/web && npm test
 ```
 
-The first command runs all 103 Python tests in the project environment, which now carries RDKit and FastAPI for the API. Run `uv run --offline python -m unittest discover -s tests` instead and the tests whose scripts pin dependencies in their own headers will skip. The second runs the 8 interface tests, which check that only an estimate ever renders a potency figure.
+The first command runs all 106 Python tests in the project environment, which now carries RDKit and FastAPI for the API. Run `uv run --offline python -m unittest discover -s tests` instead and the tests whose scripts pin dependencies in their own headers will skip. The second runs the 8 interface tests, which check that only an estimate ever renders a potency figure.
 
 Two of the API tests are the ones worth reading. One compares the screening response with `reports/egfr-shortlist.csv` row for row, and one re-reads the coverage map with its own parser and compares every figure the interface shows. Between them they fail the build the moment the workbench and the measurements disagree, which is the one failure this project has actually suffered: a true number, correctly computed, then retyped into prose and left behind when the data moved.

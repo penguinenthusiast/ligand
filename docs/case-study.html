@@ -244,8 +244,8 @@ section li a, td a { overflow-wrap: anywhere; }
 <div class="shell">
 <nav class="toc" aria-label="Contents">
   <div class="eyebrow">Contents</div>
-  <ol><li><a href="#overview">Overview</a></li><li><a href="#decision">The decision</a></li><li><a href="#data">The data</a></li><li><a href="#baselines">The baselines</a></li><li><a href="#gate">The gate</a></li><li><a href="#agent">The agent</a></li><li><a href="#can">What it can do</a></li><li><a href="#cannot">What it cannot do</a></li><li><a href="#wrong">Where I was wrong</a></li><li><a href="#next">What I would do next</a></li><li><a href="#try">Try it</a></li></ol>
-  <span class="pill approved toc-status">M1–M4 complete</span>
+  <ol><li><a href="#overview">Overview</a></li><li><a href="#decision">The decision</a></li><li><a href="#data">The data</a></li><li><a href="#baselines">The baselines</a></li><li><a href="#gate">The gate</a></li><li><a href="#agent">The agent</a></li><li><a href="#can">What it can do</a></li><li><a href="#cannot">What it cannot do</a></li><li><a href="#workbench">The workbench</a></li><li><a href="#wrong">Where I was wrong</a></li><li><a href="#next">What I would do next</a></li><li><a href="#try">Try it</a></li></ol>
+  <span class="pill approved toc-status">M1–M5 complete</span>
 </nav>
 
 <div class="page">
@@ -254,7 +254,7 @@ section li a, td a { overflow-wrap: anywhere; }
   <div class="eyebrow">Project 02 · Ligand · Case study</div>
   <h1>A compound workbench that mostly says no</h1>
   <p class="lede">Ligand helps a discovery scientist choose which compounds to put in the next experiment against wild-type EGFR. It gives a potency estimate for a compound that resembles something it has measured, and for everything else it returns the measured analogues it has and no number. Most of the engineering went into knowing which case you are in.</p>
-  <div class="meta"><span class="pill approved">M1–M4 complete</span><span>13 Nov 2026</span><span>Python · RDKit · ChEMBL · a bounded LLM agent</span></div>
+  <div class="meta"><span class="pill approved">M1–M5 complete</span><span>14 Nov 2026</span><span>Python · RDKit · ChEMBL · FastAPI · React · a bounded LLM agent</span></div>
   <div class="card" style="border-left:4px solid var(--accent)">
     <h3 style="margin:0">What Ligand promises</h3>
     <p>Ligand estimates potency for a compound that belongs to a chemotype it holds, measured under one assay protocol. For anything else it returns the measured analogues it does have, names the chemotypes it holds, and gives no number. It never reports a compound as inactive.</p>
@@ -417,9 +417,41 @@ section li a, td a { overflow-wrap: anywhere; }
   <p class="prose">Most of these are properties of the available data rather than of the code, which is the honest summary of the project: the hard part was establishing what public measurements can support, and the answer was narrower than it first looked.</p>
 </section>
 
-<section id="wrong">
+<section id="workbench">
   <div class="section-head">
     <div class="eyebrow">8</div>
+    <h2>The workbench, and the rule that shaped it</h2>
+    <p class="prose">Everything above is a measurement. An interface exists to put those measurements in front of someone who is not me, and that turned out to be an architectural constraint rather than a presentation problem.</p>
+  </div>
+  <div class="card" style="border-left:4px solid var(--accent)">
+    <h3 style="margin:0">No chemistry in the API</h3>
+    <p>Three endpoints sit over the pipeline the earlier milestones built. They parse a request, call a function that already exists, and serialise what comes back. No similarity is computed there and no threshold is applied there. Every figure on the coverage map is parsed out of a committed report rather than typed into the interface, and a test fails the build if the two disagree.</p>
+    <p class="note">The rule is not stylistic. A second implementation would agree with the measurements on the day it was written and drift afterwards, which is the one failure this project has actually suffered — twice in prose, and once in the interface itself, below.</p>
+  </div>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="The three screens">
+    <table>
+      <thead><tr><th>Screen</th><th>What it shows</th><th>What holds it to the data</th></tr></thead>
+      <tbody>
+        <tr><td class="tag">Coverage map</td><td>Four islands, sized by how many compounds each chemotype holds, three of them lit and one dark</td><td>Every count, pair statistic and threshold is read from the committed reports at startup; the server refuses to start if one cannot be parsed</td></tr>
+        <tr><td class="tag">Screening intake</td><td>Your spreadsheet resolving row by row, with the detected structure column named</td><td>The same column detector and gate the command line runs; the upload is read in memory and never written to disk</td></tr>
+        <tr><td class="tag">Shortlist</td><td>Estimates first, then the refusals, then the rows that never became compounds</td><td>The CSV you download is the bytes <code>write_csv</code> produces, from one shared description of a row</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="basics">
+    <div class="label">The gate's discipline, carried into the interface</div>
+    <p>Four kinds of answer come back and only one has a potency figure. They are typed as four separate shapes rather than one shape with optional fields, so the compiler refuses code that reads a number off a refusal — the failure that would otherwise show a blank, or a zero, where "we have nothing close enough" belongs. The server enforces the same thing from its side: an estimate cannot be serialised without its analogue, its distance and its citation.</p>
+  </div>
+  <div class="card">
+    <h3 style="margin:0">The threshold is shown, not offered</h3>
+    <p>A slider on the 0.70 shoreline would be the most impressive-looking feature in the whole workbench, and it is deliberately absent. The threshold was frozen before the held-out series was ever scored; letting a viewer move it afterwards would quietly undo the pre-registration that makes the gate worth believing. It would also do very little, because the threshold is a membership test rather than a grade — nothing happens between 0.3 and 0.7, and then everything happens at once.</p>
+  </div>
+  <p class="prose">The shortlist also volunteers the limit of its own method. Three rows of the example screen come back at the same 23 nM because all three borrow from the same measured compound, and the page says so in as many words rather than jittering the figures into a more convincing spread.</p>
+</section>
+
+<section id="wrong">
+  <div class="section-head">
+    <div class="eyebrow">9</div>
     <h2>Where I was wrong</h2>
     <p class="prose">Each of these was caught by a measurement rather than by review, which is the argument for building the measurements first.</p>
   </div>
@@ -459,18 +491,28 @@ evidence only covered
       <div class="num">4</div>
       <div>
         <h3>Numbers typed into prose drifted twice</h3>
-        <p>Every figure computed in code stayed correct for five milestones. Figures typed into a README and into two generated reports went stale when the cohort grew, because nothing was checking them. Both are now verified by tests that read the prose back and compare it with the data.</p>
+        <p>Every figure computed by the measurement scripts stayed correct. Figures typed into a README and into two generated reports went stale when the cohort grew, because nothing was checking them. Both are now verified by tests that read the prose back and compare it with the data.</p>
       </div>
       <div class="err">drifted
   "43 training analogues"
   while the cohort held <b>48</b></div>
+    </div>
+    <div class="rung">
+      <div class="num">5</div>
+      <div>
+        <h3>I reimplemented cohort logic in the interface, and it was plausible and wrong</h3>
+        <p>Counting a chemotype's exact values and measured limits looked like arithmetic over the activity ledger, so I wrote that count into the API. It reported 28 exact values and 14 limits for a family holding 28 compounds, because deciding which ledger rows become compounds is cohort logic that lives in <code>read_compounds</code>. Asking the existing loader instead is both correct and the rule the interface was supposed to be following. A check that the two counts must add up to the chemotype's size now runs at startup.</p>
+      </div>
+      <div class="err">pyridinylimidazoles
+  counted  28 + <b>14</b>
+  holds    28 compounds</div>
     </div>
   </div>
 </section>
 
 <section id="next">
   <div class="section-head">
-    <div class="eyebrow">9</div>
+    <div class="eyebrow">10</div>
     <h2>What I would do next</h2>
   </div>
   <div class="card"><ul>
@@ -484,7 +526,7 @@ evidence only covered
 
 <section id="try">
   <div class="section-head">
-    <div class="eyebrow">10</div>
+    <div class="eyebrow">11</div>
     <h2>Try it</h2>
   </div>
   <pre>git clone &lt;repo&gt; &amp;&amp; cd ligand
@@ -498,9 +540,14 @@ uv run --python 3.12 --script scripts/egfr_coverage_map.py
 uv run --python 3.12 --script scripts/egfr_retrospective.py
 
 <span class="c"># screen a messy spreadsheet and export a shortlist</span>
-uv run --python 3.12 --script scripts/egfr_screen.py data/screens/example-screen.csv</pre>
-  <p class="prose">Every report regenerates byte for byte from the frozen snapshot. The whole project's model spend, including the agent comparison, is <b>$0.036</b>.</p>
-  <p class="prose"><a href="plans/plan-01-scope-audit.html">Plan 01</a> · <a href="plans/plan-02-abstention.html">02</a> · <a href="plans/plan-03-censored-labels.html">03</a> · <a href="plans/plan-04-coverage.html">04</a> · <a href="plans/plan-05-agent.html">05</a> · <a href="plans/plan-06-evaluate.html">06</a> · <a href="research-brief.md">Research brief</a></p>
+uv run --python 3.12 --script scripts/egfr_screen.py data/screens/example-screen.csv
+
+<span class="c"># or open the same thing in a browser</span>
+uv run uvicorn app.api.main:app --reload
+cd app/web &amp;&amp; npm install &amp;&amp; npm run dev</pre>
+  <p class="prose">Every report regenerates byte for byte from the frozen snapshot. The whole project's model spend, including the agent comparison, is <b>$0.036</b>, and the workbench added nothing to it: the shipped path makes no model call.</p>
+  <p class="prose"><b>106</b> Python tests and <b>8</b> interface tests run offline. Two of them are the ones I would point at first: one compares the API's screening response with the committed shortlist CSV row for row, and one re-reads the coverage map with its own parser and checks every figure the interface shows. Between them they fail the build the moment the workbench and the measurements disagree.</p>
+  <p class="prose"><a href="plans/plan-01-scope-audit.html">Plan 01</a> · <a href="plans/plan-02-abstention.html">02</a> · <a href="plans/plan-03-censored-labels.html">03</a> · <a href="plans/plan-04-coverage.html">04</a> · <a href="plans/plan-05-agent.html">05</a> · <a href="plans/plan-06-evaluate.html">06</a> · <a href="plans/plan-07-workbench.html">07</a> · <a href="research-brief.md">Research brief</a></p>
 </section>
 
 </div>

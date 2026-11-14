@@ -127,6 +127,19 @@ class ReadmeTests(unittest.TestCase):
         self.assertIsNotNone(training, "the README should state the training cohort size")
         self.assertEqual(int(training.group(1)), len(load_training(ledger)))
 
+    def test_the_readme_states_the_real_test_count(self):
+        """Counting the suite in prose invites the same drift as counting the cohort did."""
+        import re
+
+        written = sum(
+            len(re.findall(r"\n    def test_", path.read_text(encoding="utf-8")))
+            for path in sorted((ROOT / "tests").glob("test_*.py"))
+        )
+        text = (ROOT / "README.md").read_text(encoding="utf-8")
+        claimed = re.search(r"runs all (\d+) Python tests", text)
+        self.assertIsNotNone(claimed, "the README should state how many tests there are")
+        self.assertEqual(int(claimed.group(1)), written)
+
 
 @unittest.skipUnless(HAS_DEPS, REASON)
 class PromiseTests(unittest.TestCase):

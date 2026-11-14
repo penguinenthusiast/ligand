@@ -202,6 +202,25 @@ class CaseStudyTests(unittest.TestCase):
         ]
         self.assertEqual(sum(1 for r in cross if float(r["tanimoto"]) >= threshold), 0)
 
+    def test_the_stated_test_counts_match_the_suites(self):
+        """A count in prose is exactly the kind of figure that goes stale here."""
+        python = sum(
+            len(re.findall(r"\n    def test_", path.read_text(encoding="utf-8")))
+            for path in sorted((ROOT / "tests").glob("test_*.py"))
+        )
+        self.assertEqual(int(self._claim(r"<b>(\d+)</b> Python tests")), python)
+
+        web = sorted((ROOT / "app" / "web" / "src").rglob("*.test.tsx"))
+        if not web:
+            self.skipTest("the interface tests are not installed")
+        cases = sum(len(re.findall(r"\n  it\(", path.read_text(encoding="utf-8"))) for path in web)
+        self.assertEqual(int(self._claim(r"<b>(\d+)</b> interface tests")), cases)
+
+    def test_it_states_the_workbench_rule(self):
+        """The architectural claim is the point of the section; it must survive edits."""
+        self.assertIn("No chemistry in the API", self.text)
+        self.assertIn('id="workbench"', self.text)
+
     def test_the_promise_is_restated(self):
         self.assertIn("never reports a compound as inactive", self.text)
 
