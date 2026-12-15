@@ -228,8 +228,56 @@ details.card summary { cursor: pointer; font-weight: 600; }
 details.card[open] summary { margin-bottom: 10px; }
 section li a, td a { overflow-wrap: anywhere; }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700;800&amp;family=Zen+Maru+Gothic:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="bathhouse/reader.css">
+<script defer src="bathhouse/reader.js"></script>
 </head>
-<body>
+<body data-room="ligand">
+<!-- bathhouse:begin -->
+<div id="study-start" class="bh-cover" data-project="ligand">
+  <div class="bh-landscape" aria-hidden="true">
+    <div class="bh-painting">
+      <img class="bh-art" src="bathhouse/apothecary.jpg" fetchpriority="high" alt="">
+      <canvas class="bh-air" width="1200" height="675"></canvas>
+      <img class="bh-friend" alt="" src="bathhouse/bucket.png">
+      <img class="bh-visitor" alt="" src="bathhouse/kappa.png">
+    </div>
+  </div>
+  <div class="bh-bar">
+    <a class="bh-home" href="#study-start"><svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span>The apothecary</span></a>
+    <span class="bh-current">Ligand</span>
+    <button class="bh-contents" aria-haspopup="dialog" aria-label="Contents" data-open="chapters"><svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 2 2 5v14q5-3 10 0 5-3 10 0V5q-5-3-10 1v13"/></svg><span>Contents</span></button>
+    <button class="bh-quiet" aria-pressed="false" aria-label="Quiet mode"><svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.3A9.2 9.2 0 0 1 9.7 3.2 9.2 9.2 0 1 0 20.8 14.3ZM17 2v7m-3.5-3.5h7"/></svg><span>Quiet mode</span></button>
+    <i class="bh-progress"></i>
+  </div>
+  <div class="bh-copy">
+    <div class="bh-eyeline"><i></i>Case study 02 &nbsp;·&nbsp; Drug discovery</div>
+    <div class="bh-title">Ligand<svg class="bh-seal" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 30c-6-12-22-12-22-1 0 9 13 8 22 1 9 7 22 8 22-1 0-11-16-11-22 1z"/><path d="M29 33l-7 22M35 33l7 22"/></svg></div>
+    <svg class="bh-swash" aria-hidden="true" viewBox="0 0 310 13"><path d="M0 7Q8 2 24 3L206 1l96 3-59 1 67 3-118-1 45 3-163-1-53 3Z"/><path d="M12 11L278 8 42 12Z"/></svg>
+    <p>When is a new compound similar enough to one we’ve measured to make a prediction we can trust?</p>
+    <div class="bh-actions"><a href="#short-version">Start reading <svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a><a href="#agent">See results <svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+  </div>
+  <button class="bh-host" data-open="guide" aria-haspopup="dialog"><img alt="" src="bathhouse/moth-spirit.png"><span><svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1Q12 12 1 12Q12 12 12 23Q12 12 23 12Q12 12 12 1Z"/></svg> Ask the herbalist</span></button>
+  <svg class="bh-edge" viewBox="0 0 1440 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10q55-6 135-4l-9 1 89-2 80 2 73-2 116 5-32-2 192 5 90-2 17 1 48-4 79-1 50-3 94 2-14-1 109 3 57-2 122 5-15-2 159 1v16H0Z"/></svg>
+</div>
+<div class="bh-summary" id="short-version">
+  <div class="bh-intro"><div class="bh-label"><svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1Q12 12 1 12Q12 12 12 23Q12 12 23 12Q12 12 12 1Z"/></svg> The short version</div><h2>The same decisions, much less time</h2><p>A fixed sequence of steps and an AI agent agreed on when to give an estimate. The fixed workflow was faster and had no AI fees, so it stayed.</p></div>
+  <div class="bh-figure"><div class="bh-label">Time to complete a request</div><div class="bh-clocks"><div><svg viewBox="0 0 72 77" aria-hidden="true"><path d="M29 3h14m-7 0v8M12 15l5 6M9 18l7-6"/><circle cx="36" cy="43" r="30"/><circle class="bh-ticks" cx="36" cy="43" r="25"/><path d="M36 43L36 23"/><circle cx="36" cy="43" r="2"/></svg><div><span>Fixed steps</span><b>3 ms</b></div></div><div><svg viewBox="0 0 72 77" aria-hidden="true"><path d="M29 3h14m-7 0v8M12 15l5 6M9 18l7-6"/><circle cx="36" cy="43" r="30"/><circle class="bh-ticks" cx="36" cy="43" r="25"/><path d="M36 43L54 35"/><circle cx="36" cy="43" r="2"/></svg><div><span>AI agent</span><b>10,944 ms</b></div></div></div>
+    <details><summary>How to read this figure</summary><p>A millisecond is one thousandth of a second. The fixed workflow finished in 3 milliseconds. The agent took just under 11 seconds. Both preserved every decision to withhold an estimate.</p></details>
+  </div>
+</div>
+<dialog class="bh-dialog" id="chapters" aria-labelledby="bh-contents-title">
+  <form method="dialog"><button aria-label="Close"><svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+  <div class="bh-label">Case study 02 &nbsp;·&nbsp; Ligand</div><h2 id="bh-contents-title">Contents</h2>
+  <nav aria-label="Jump to chapter"><a class="bh-first" href="#short-version"><svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1Q12 12 1 12Q12 12 12 23Q12 12 23 12Q12 12 12 1Z"/></svg> The short version</a><ol><li><a href="#overview"><small>00</small>Overview</a></li><li><a href="#decision"><small>01</small>The decision</a></li><li><a href="#data"><small>02</small>The data</a></li><li><a href="#baselines"><small>03</small>The baselines</a></li><li><a href="#gate"><small>04</small>The gate</a></li><li><a href="#agent"><small>05</small>The agent</a></li><li><a href="#can"><small>06</small>What it can do</a></li><li><a href="#cannot"><small>07</small>Limits</a></li><li><a href="#workbench"><small>08</small>The workbench</a></li><li><a href="#wrong"><small>09</small>Where I was wrong</a></li><li><a href="#next"><small>10</small>Next steps</a></li><li><a href="#try"><small>11</small>Try it</a></li></ol></nav>
+  <button class="bh-ask" data-open="guide"><img src="bathhouse/moth-spirit.png" alt="">Ask the herbalist <svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+</dialog>
+<dialog class="bh-dialog" id="guide" aria-labelledby="bh-guide-title">
+  <form method="dialog"><button aria-label="Close"><svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+  <div class="bh-guide-head"><img src="bathhouse/moth-spirit.png" alt=""><div><div class="bh-label">Ligand</div><h2 id="bh-guide-title">A reader’s guide</h2></div></div>
+  <dl><div><dt>Compound</dt><dd>A substance researchers are studying. Ligand compares its structure with examples already measured.</dd></div><div><dt>Potency</dt><dd>How much of a substance it takes to produce a defined effect in a particular test.</dd></div><div><dt>Gate</dt><dd>The rule that decides whether the available examples are close enough to support an estimate.</dd></div><div><dt>Agent</dt><dd>An AI system that chooses which tools to call. A fixed workflow follows the same sequence every time.</dd></div></dl><nav class="bh-jumps" aria-label="Reading shortcuts"><a href="#gate">How it works <svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><a href="#agent">Results <svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><a href="#cannot">Limits <svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></nav>
+</dialog>
+<!-- bathhouse:end -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -335,6 +383,7 @@ section li a, td a { overflow-wrap: anywhere; }
     <div class="eyebrow">4</div>
     <h2>The gate: knowing when to say nothing</h2>
   </div>
+<!-- note:begin --><aside class="bh-note"><img loading="lazy" alt="" src="bathhouse/bucket.png"><div><strong>How the test works</strong>The gate checks whether a compound belongs to a familiar chemical family. Passing that check still leaves room for a prediction to be wrong.</div></aside><!-- note:end -->
   <p class="prose">The obvious way to make a model safer is to let it decline when a compound is unlike its training data. Before building that, I checked whether the premise held in this data. It does not: across the held-out predictions, the similarity of a compound's nearest analogue had <b>no useful relationship with how wrong the prediction was</b> (Spearman −0.04).</p>
   <p class="prose">What the data does support is narrower and sharper. Measured across all 3,321 pairs in the cohort:</p>
   <div class="tablewrap" tabindex="0" role="region" aria-label="Similarity structure">
@@ -359,6 +408,7 @@ section li a, td a { overflow-wrap: anywhere; }
     <div class="eyebrow">5</div>
     <h2>The agent, and the workflow that beat it</h2>
   </div>
+<!-- note:begin --><aside class="bh-note"><img loading="lazy" alt="" src="bathhouse/moth-spirit.png"><div><strong>Reading the results</strong>Read the refusals column first. Both approaches kept every refusal. Now compare latency, the time each took to respond.</div></aside><!-- note:end -->
   <p class="prose">An LLM agent assembles the shortlist through three typed tools: validate structures, score them through the gate, look up the evidence. The gate runs <em>inside</em> the scoring tool, so a refusal reaches the agent already decided and no wording can turn it into a number. The submitted shortlist is then checked against the tool results: a potency that was never scored, a citation never looked up, a dropped row or a claim of inactivity fails the run and keeps the trace.</p>
   <p class="prose">It is compared against a fixed workflow that calls the same tools in a fixed order with no model at all. Three requests, the agent run three times each.</p>
   <div class="tablewrap" tabindex="0" role="region" aria-label="Agent against the fixed workflow">
@@ -407,6 +457,7 @@ section li a, td a { overflow-wrap: anywhere; }
     <div class="eyebrow">7</div>
     <h2>What it cannot do</h2>
   </div>
+<!-- note:begin --><aside class="bh-note"><img loading="lazy" alt="" src="bathhouse/kappa.png"><div><strong>What to keep in mind</strong>A blank estimate means the tool lacks enough familiar examples. The compound could still work.</div></aside><!-- note:end -->
   <div class="card"><ul>
     <li><b>Serve unfamiliar chemistry.</b> Three chemotypes, and nothing outside them reaches the gate's threshold. A new series gets measured analogues and no number.</li>
     <li><b>Recognise an inactive compound.</b> The cohort holds five measured failures, far too few to tell weak from inactive, so Ligand never says a compound is inactive.</li>
